@@ -1334,12 +1334,43 @@
             return pool.slice(0, Math.min(count, pool.length));
         }
 
-        function getMinWidgetSize(type) {
-            return MIN_WIDGET_SIZES[type] || { w: 220, h: 180 };
+        function renderWallpaperCardsHtml(wallpapersList, activeScreen = null) {
+            const scr = activeScreen || getActiveScreen();
+            const activeUrl = scr && scr.bgType !== 'video' ? (scr.customBgUrl || '').trim() : '';
+            return (wallpapersList || []).map(wp => {
+                const isActive = Boolean(activeUrl && activeUrl === wp.url);
+                return `
+                    <div class="daily-wallpaper-card ${isActive ? 'is-active' : ''}">
+                        <button type="button" data-daily-wp-url="${escapeHtml(wp.url)}" class="group text-left w-full flex flex-col focus:outline-none">
+                            <div class="daily-wallpaper-thumb-wrap">
+                                <img src="${escapeHtml(wp.url)}"
+                                     data-primary-url="${escapeHtml(wp.url)}"
+                                     data-fallback-url="${escapeHtml(wp.fallbackUrl || '')}"
+                                     alt="${escapeHtml(wp.title)}"
+                                     loading="lazy" />
+                                <div class="daily-wallpaper-retry-overlay">
+                                    <i data-lucide="image-off" class="w-4 h-4"></i>
+                                    <span class="text-[10px] font-bold">Preview unavailable</span>
+                                    <span data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white text-teal-800 text-[10px] font-extrabold shadow-2xs">Retry</span>
+                                </div>
+                            </div>
+                            <div class="daily-wallpaper-footer">
+                                <span class="text-[10px] font-extrabold text-slate-800 truncate">${escapeHtml(wp.title)}</span>
+                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 shrink-0">${escapeHtml(wp.tag || 'Science')}</span>
+                            </div>
+                        </button>
+                    </div>
+                `;
+            }).join('');
         }
 
         function isScrollableTextWidget(type) {
             return type === 'agenda' || type === 'textbox';
+        }
+
+        function getMinWidgetSize(type) {
+            const key = String(type || '').toLowerCase();
+            return MIN_WIDGET_SIZES[key] || { w: 200, h: 160 };
         }
 
         function clampWidgetRect(widget) {
@@ -1881,6 +1912,7 @@
                 const beforeLen = Array.isArray(t.agendas) ? t.agendas.length : 0;
                 ensureTeacherAgendas(t);
                 if (beforeLen === 0) changed = true;
+                ensureTeacherVideoPresets(t);
             });
 
             filteredScreens.forEach(s => {
@@ -4102,6 +4134,40 @@
             return null;
         }
 
+        function ensureTeacherVideoPresets(teacher) {
+            if (!teacher || typeof teacher !== 'object') return [];
+            if (!Array.isArray(teacher.videoPresets) || teacher.videoPresets.length !== 4) {
+                const existing = Array.isArray(teacher.videoPresets) ? teacher.videoPresets : [];
+                teacher.videoPresets = Array.from({ length: 4 }, (_, idx) => {
+                    const item = existing[idx] && typeof existing[idx] === 'object' ? existing[idx] : {};
+                    return {
+                        id: String(item.id || `vpreset_${idx + 1}`),
+                        title: String(item.title || '').trim(),
+                        url: String(item.url || '').trim()
+                    };
+                });
+            }
+            return teacher.videoPresets;
+        }
+
+        function getVideoThumbnailInfo(url) {
+            const clean = String(url || '').trim();
+            if (!clean) return { type: 'empty', src: '', fallbackSrc: '' };
+            const ytId = parseYouTubeId(clean);
+            if (ytId) {
+                return {
+                    type: 'youtube',
+                    src: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+                    fallbackSrc: `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`
+                };
+            }
+            return {
+                type: 'direct',
+                src: clean,
+                fallbackSrc: ''
+            };
+        }
+
         function parseVideoStartSeconds(rawInput) {
             const raw = String(rawInput || '').trim();
             if (!raw) return 0;
@@ -6156,37 +6222,117 @@
 
             document.getElementById('openBgModalBtn')?.addEventListener('click', () => {
                 const screen = getActiveScreen();
-                if (!screen) return;
+                const teacher = getActiveTeacher();
+                if (!screen || !teacher) return;
+
+                const videoPresets = ensureTeacherVideoPresets(teacher);
+                let activePresetSlotIdx = null;
+                let editingPresetSlotIdx = null;
 
                 const todayKey = getDateKey();
                 let previewOffset = 0;
                 let activeTopicId = null;
 
-                const renderWallpaperCardsHtml = (items) => {
-                    return items.map(wp => {
-                        const currentBg = (screen.customBgUrl || '').trim();
-                        const isSelected = screen.bgType !== 'video' && (currentBg === wp.url || (wp.fallbackUrl && currentBg === wp.fallbackUrl));
-                        return `
-                            <div class="daily-wallpaper-card ${isSelected ? 'is-active' : ''}" data-wp-card-id="${escapeHtml(wp.id)}">
-                                <button type="button" data-daily-wp-url="${escapeHtml(wp.url)}" data-daily-wp-fallback="${escapeHtml(wp.fallbackUrl || '')}" class="block w-full text-left focus:outline-none">
-                                    <div class="daily-wallpaper-thumb-wrap">
-                                        <img src="${escapeHtml(wp.url)}"
-                                             alt="${escapeHtml(wp.title)}"
-                                             loading="lazy"
-                                             data-primary-url="${escapeHtml(wp.url)}"
-                                             data-fallback-url="${escapeHtml(wp.fallbackUrl || '')}"
-                                             class="hover:scale-105 transition-transform duration-300" />
-                                        <div class="daily-wallpaper-retry-overlay">
-                                            <span class="text-[9px] font-extrabold">Unavailable</span>
-                                            <span role="button" tabindex="0" data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white border border-teal-200 text-[9px] font-bold text-teal-700 hover:bg-teal-50 shadow-2xs">Retry</span>
-                                        </div>
+                const renderVideoPresetGridHtml = () => {
+                    return videoPresets.map((slot, idx) => {
+                        const hasUrl = Boolean((slot.url || '').trim());
+                        const thumb = getVideoThumbnailInfo(slot.url);
+                        const isCurrentlyPlaying = hasUrl && screen.bgType === 'video' && (screen.bgVideoUrl || '').trim() === slot.url.trim();
+                        const isMenuOpen = activePresetSlotIdx === idx;
+                        const isEditing = editingPresetSlotIdx === idx;
+                        const displayTitle = slot.title || (hasUrl ? `Preset Video ${idx + 1}` : `Empty Slot ${idx + 1}`);
+
+                        if (isEditing) {
+                            return `
+                                <div data-vpreset-card="${idx}" class="p-2.5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-400 flex flex-col justify-between gap-1.5 min-h-[118px]">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[10px] font-extrabold text-indigo-800">Slot ${idx + 1} Video Link</span>
+                                        <button type="button" data-vpreset-cancel-edit="${idx}" class="p-0.5 rounded-md text-slate-400 hover:text-slate-700">
+                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        </button>
                                     </div>
-                                    <div class="daily-wallpaper-footer">
-                                        <span class="text-[10px] font-bold text-slate-800 truncate min-w-0">${escapeHtml(wp.title)}</span>
-                                        <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 shrink-0">${escapeHtml(wp.tag)}</span>
+                                    <input type="text" data-vpreset-url-input="${idx}" value="${escapeHtml(slot.url)}" placeholder="YouTube or .mp4 URL..." class="w-full px-2 py-1 rounded-lg bg-white border border-indigo-200 text-[11px] outline-none focus:border-indigo-500" />
+                                    <input type="text" data-vpreset-title-input="${idx}" value="${escapeHtml(slot.title)}" placeholder="Label (optional, e.g. Coral Reef)" class="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 text-[10px] outline-none focus:border-indigo-500" />
+                                    <div class="flex items-center gap-1 pt-0.5">
+                                        <button type="button" data-vpreset-save-edit="${idx}" class="flex-1 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold transition">Save Preset</button>
+                                        <button type="button" data-vpreset-cancel-edit="${idx}" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600 transition">Cancel</button>
                                     </div>
+                                </div>
+                            `;
+                        }
+
+                        if (isMenuOpen) {
+                            return `
+                                <div data-vpreset-card="${idx}" class="p-2.5 rounded-2xl bg-slate-900 text-white border border-slate-700 flex flex-col justify-between gap-1.5 min-h-[118px] shadow-md">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-extrabold text-indigo-300 truncate">${escapeHtml(displayTitle)}</span>
+                                        <button type="button" data-vpreset-close-menu="${idx}" class="p-0.5 rounded-md text-slate-400 hover:text-white shrink-0">
+                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                    <div class="flex flex-col gap-1 my-auto">
+                                        ${hasUrl ? `
+                                            <button type="button" data-vpreset-play="${idx}" class="w-full py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-extrabold flex items-center justify-center gap-1 transition">
+                                                <i data-lucide="play" class="w-3 h-3"></i>
+                                                <span>Play as Background</span>
+                                            </button>
+                                        ` : ''}
+                                        <button type="button" data-vpreset-edit="${idx}" class="w-full py-1.5 px-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold flex items-center justify-center gap-1 transition">
+                                            <i data-lucide="link" class="w-3 h-3"></i>
+                                            <span>${hasUrl ? 'Edit Video Link' : 'Input Video Link'}</span>
+                                        </button>
+                                        ${hasUrl ? `
+                                            <button type="button" data-vpreset-remove="${idx}" class="w-full py-1 px-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 text-[10px] font-bold flex items-center justify-center gap-1 transition">
+                                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                                <span>Remove Video Link</span>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }
+
+                        if (!hasUrl) {
+                            return `
+                                <button type="button" data-vpreset-open="${idx}" class="group p-3 rounded-2xl border-2 border-dashed border-slate-200 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/40 flex flex-col items-center justify-center text-center gap-1.5 min-h-[118px] transition">
+                                    <div class="w-8 h-8 rounded-xl bg-white group-hover:bg-indigo-600 text-slate-400 group-hover:text-white border border-slate-200 group-hover:border-indigo-600 flex items-center justify-center shadow-2xs transition">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="text-[11px] font-extrabold text-slate-700 group-hover:text-indigo-800">Add Preset Video ${idx + 1}</div>
+                                    <div class="text-[10px] text-slate-400">Click to paste link</div>
                                 </button>
-                            </div>
+                            `;
+                        }
+
+                        let thumbVisualHtml = '';
+                        if (thumb.type === 'youtube') {
+                            thumbVisualHtml = `
+                                <img src="${escapeHtml(thumb.src)}"
+                                     data-fallback-src="${escapeHtml(thumb.fallbackSrc)}"
+                                     alt="${escapeHtml(displayTitle)}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            `;
+                        } else {
+                            thumbVisualHtml = `
+                                <video src="${escapeHtml(thumb.src)}#t=0.5" muted preload="metadata" playsinline class="w-full h-full object-cover"></video>
+                            `;
+                        }
+
+                        return `
+                            <button type="button" data-vpreset-open="${idx}" class="group relative overflow-hidden rounded-2xl border ${isCurrentlyPlaying ? 'border-indigo-600 ring-2 ring-indigo-500/35' : 'border-slate-200 hover:border-indigo-400'} bg-slate-900 text-left flex flex-col justify-between min-h-[118px] shadow-xs transition">
+                                <div class="absolute inset-0 bg-slate-900">
+                                    ${thumbVisualHtml}
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-slate-950/15"></div>
+                                </div>
+                                <div class="relative z-10 flex items-center justify-between p-2">
+                                    <span class="px-1.5 py-0.5 rounded-md bg-black/55 backdrop-blur-xs text-[9px] font-extrabold text-white">Slot ${idx + 1}</span>
+                                    ${isCurrentlyPlaying ? '<span class="px-1.5 py-0.5 rounded-md bg-indigo-600 text-[9px] font-extrabold text-white">Playing</span>' : '<span class="w-6 h-6 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-xs group-hover:scale-110 transition"><i data-lucide="play" class="w-3 h-3 ml-0.5"></i></span>'}
+                                </div>
+                                <div class="relative z-10 p-2 pt-4">
+                                    <div class="text-[11px] font-extrabold text-white truncate drop-shadow-xs">${escapeHtml(displayTitle)}</div>
+                                    <div class="text-[9px] text-white/75 truncate">${escapeHtml(slot.url)}</div>
+                                </div>
+                            </button>
                         `;
                     }).join('');
                 };
@@ -6248,35 +6394,6 @@
                                         ${renderTopicBannersHtml()}
                                     </div>
                                 </div>
-
-                                <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-1.5">
-                                            <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-600"></i>
-                                            <span class="font-bold text-slate-800">Ad-Free Video Background</span>
-                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">No Ads</span>
-                                        </div>
-                                        ${screen.bgType === 'video' ? `
-                                            <button type="button" id="clearVideoBgBtn" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[10px] font-bold text-rose-700 transition">Turn Off Video</button>
-                                        ` : ''}
-                                    </div>
-
-                                    <div class="flex gap-1.5">
-                                        <input id="bgVideoUrlInput" type="text" value="${escapeHtml(screen.bgVideoUrl || '')}" placeholder="YouTube URL/ID or direct .mp4 / .webm link..." class="flex-1 px-2.5 py-2 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-xs" />
-                                        <button type="button" id="applyVideoBgBtn" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">Set Video</button>
-                                    </div>
-
-                                    <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/70">
-                                        <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
-                                            <input id="bgVideoDimCheckbox" type="checkbox" ${screen.bgVideoDim !== false ? 'checked' : ''} class="accent-indigo-600 w-3.5 h-3.5" />
-                                            <span>Subtle dim overlay for widget readability</span>
-                                        </label>
-                                        <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
-                                            <input id="bgVideoMutedCheckbox" type="checkbox" ${screen.bgVideoMuted !== false ? 'checked' : ''} class="accent-indigo-600 w-3.5 h-3.5" />
-                                            <span>Mute audio</span>
-                                        </label>
-                                    </div>
-                                </div>
                             </div>
 
                             <div id="bgTopicSubView" class="hidden space-y-3">
@@ -6317,6 +6434,45 @@
                                 <div class="sm:col-span-2">
                                     <label class="block font-bold text-slate-700 mb-1">Custom Online Image URL</label>
                                     <input id="bgCustomUrlInput" type="text" value="${escapeHtml(screen.customBgUrl || '')}" placeholder="https://images.unsplash.com/..." class="w-full px-2.5 py-2 rounded-xl border border-slate-200 outline-none focus:border-teal-500" />
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5">
+                                        <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                        <span class="font-bold text-slate-800">Ad-Free Video Background</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">No Ads</span>
+                                    </div>
+                                    ${screen.bgType === 'video' ? `
+                                        <button type="button" id="clearVideoBgBtn" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[10px] font-bold text-rose-700 transition">Turn Off Video</button>
+                                    ` : ''}
+                                </div>
+
+                                <div class="flex gap-1.5">
+                                    <input id="bgVideoUrlInput" type="text" value="${escapeHtml(screen.bgVideoUrl || '')}" placeholder="YouTube URL/ID or direct .mp4 / .webm link..." class="flex-1 px-2.5 py-2 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-xs" />
+                                    <button type="button" id="applyVideoBgBtn" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">Set Video</button>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                                        <input id="bgVideoDimCheckbox" type="checkbox" ${screen.bgVideoDim !== false ? 'checked' : ''} class="accent-indigo-600 w-3.5 h-3.5" />
+                                        <span>Subtle dim overlay for widget readability</span>
+                                    </label>
+                                    <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 cursor-pointer">
+                                        <input id="bgVideoMutedCheckbox" type="checkbox" ${screen.bgVideoMuted !== false ? 'checked' : ''} class="accent-indigo-600 w-3.5 h-3.5" />
+                                        <span>Mute audio</span>
+                                    </label>
+                                </div>
+
+                                <div class="pt-1">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-[11px] font-bold text-slate-700">Saved Video Presets (2×2)</span>
+                                        <span class="text-[10px] font-semibold text-slate-400">Tap a card to play, edit, or remove</span>
+                                    </div>
+                                    <div id="videoPresetsGrid" class="grid grid-cols-2 gap-2">
+                                        ${renderVideoPresetGridHtml()}
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -6417,7 +6573,7 @@
                     if (descEl) descEl.textContent = topic.description;
                     if (countEl) countEl.textContent = `${topic.wallpapers.length} wallpapers`;
                     if (subGrid) {
-                        subGrid.innerHTML = renderWallpaperCardsHtml(topic.wallpapers);
+                        subGrid.innerHTML = renderWallpaperCardsHtml(topic.wallpapers, screen);
                         wireWallpaperCardsInContainer(subGrid);
                     }
 
@@ -6434,7 +6590,7 @@
                     const subView = document.getElementById('bgTopicSubView');
                     const grid = document.getElementById('dailyWallpapersGrid');
                     if (grid) {
-                        grid.innerHTML = renderWallpaperCardsHtml(getDailyWallpapersForDate(todayKey, 9, previewOffset));
+                        grid.innerHTML = renderWallpaperCardsHtml(getDailyWallpapersForDate(todayKey, 9, previewOffset), screen);
                         wireWallpaperCardsInContainer(grid);
                     }
                     subView?.classList.add('hidden');
@@ -6473,7 +6629,7 @@
                         previewOffset += 1;
                         const grid = document.getElementById('dailyWallpapersGrid');
                         if (grid) {
-                            grid.innerHTML = renderWallpaperCardsHtml(getDailyWallpapersForDate(todayKey, 9, previewOffset));
+                            grid.innerHTML = renderWallpaperCardsHtml(getDailyWallpapersForDate(todayKey, 9, previewOffset), screen);
                             wireWallpaperCardsInContainer(grid);
                             refreshIcons();
                         }
@@ -6565,6 +6721,140 @@
                         closeModal();
                         showToast('Video background turned off.');
                     });
+
+                    const refreshVideoPresetsGrid = () => {
+                        const gridEl = document.getElementById('videoPresetsGrid');
+                        if (!gridEl) return;
+                        gridEl.innerHTML = renderVideoPresetGridHtml();
+                        wireVideoPresetGridEvents();
+                        refreshIcons();
+                    };
+
+                    const wireVideoPresetGridEvents = () => {
+                        const gridEl = document.getElementById('videoPresetsGrid');
+                        if (!gridEl) return;
+
+                        gridEl.querySelectorAll('img[data-fallback-src]').forEach(img => {
+                            img.addEventListener('error', () => {
+                                const fb = img.getAttribute('data-fallback-src');
+                                if (fb && img.src !== fb) {
+                                    img.src = fb;
+                                }
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-open]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                const idx = Number(btn.getAttribute('data-vpreset-open'));
+                                activePresetSlotIdx = idx;
+                                editingPresetSlotIdx = null;
+                                refreshVideoPresetsGrid();
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-close-menu]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                activePresetSlotIdx = null;
+                                refreshVideoPresetsGrid();
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-play]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                const idx = Number(btn.getAttribute('data-vpreset-play'));
+                                const slot = videoPresets[idx];
+                                if (!slot || !slot.url) return;
+                                activePresetSlotIdx = null;
+                                editingPresetSlotIdx = null;
+                                activateVideoBg(slot.url);
+                                refreshVideoPresetsGrid();
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-edit]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                const idx = Number(btn.getAttribute('data-vpreset-edit'));
+                                editingPresetSlotIdx = idx;
+                                activePresetSlotIdx = null;
+                                refreshVideoPresetsGrid();
+                                setTimeout(() => {
+                                    const inp = gridEl.querySelector(`[data-vpreset-url-input="${idx}"]`);
+                                    inp?.focus();
+                                    inp?.select();
+                                }, 15);
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-cancel-edit]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                editingPresetSlotIdx = null;
+                                refreshVideoPresetsGrid();
+                            });
+                        });
+
+                        const commitPresetSlotEdit = (idx) => {
+                            const urlInp = gridEl.querySelector(`[data-vpreset-url-input="${idx}"]`);
+                            const titleInp = gridEl.querySelector(`[data-vpreset-title-input="${idx}"]`);
+                            const nextUrl = (urlInp?.value || '').trim();
+                            const nextTitle = (titleInp?.value || '').trim();
+                            if (!nextUrl) {
+                                showToast('Paste a YouTube or direct video link first.');
+                                urlInp?.focus();
+                                return;
+                            }
+                            videoPresets[idx].url = nextUrl;
+                            videoPresets[idx].title = nextTitle || `Preset Video ${idx + 1}`;
+                            editingPresetSlotIdx = null;
+                            activePresetSlotIdx = null;
+                            scheduleWorkspaceSave();
+                            refreshVideoPresetsGrid();
+                            showToast(`Saved "${videoPresets[idx].title}" to Slot ${idx + 1}.`);
+                        };
+
+                        gridEl.querySelectorAll('[data-vpreset-save-edit]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                commitPresetSlotEdit(Number(btn.getAttribute('data-vpreset-save-edit')));
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-url-input], [data-vpreset-title-input]').forEach(inp => {
+                            inp.addEventListener('click', (e) => e.stopPropagation());
+                            inp.addEventListener('keydown', (e) => {
+                                e.stopPropagation();
+                                if (e.key === 'Enter') {
+                                    e.preventDefault();
+                                    const idx = Number(inp.getAttribute('data-vpreset-url-input') ?? inp.getAttribute('data-vpreset-title-input'));
+                                    commitPresetSlotEdit(idx);
+                                } else if (e.key === 'Escape') {
+                                    e.preventDefault();
+                                    editingPresetSlotIdx = null;
+                                    refreshVideoPresetsGrid();
+                                }
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-remove]').forEach(btn => {
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                const idx = Number(btn.getAttribute('data-vpreset-remove'));
+                                videoPresets[idx].url = '';
+                                videoPresets[idx].title = '';
+                                activePresetSlotIdx = null;
+                                editingPresetSlotIdx = null;
+                                scheduleWorkspaceSave();
+                                refreshVideoPresetsGrid();
+                                showToast(`Cleared Preset Slot ${idx + 1}.`);
+                            });
+                        });
+                    };
+
+                    wireVideoPresetGridEvents();
                 }, 20);
             });
 
