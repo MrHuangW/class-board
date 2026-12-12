@@ -694,37 +694,6 @@
             { id: 'theme-scenic-sunset', label: 'Pastel Sunset' }
         ];
 
-        const AMBIENT_VIDEO_PRESETS = [
-            {
-                id: 'vid_forest_stream',
-                title: 'Forest Stream & Canopy',
-                tag: 'Ecology',
-                url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Creek_in_the_forest.webm/Creek_in_the_forest.webm.720p.vp9.webm',
-                thumbFallback: buildBespokeScienceSvgDataUri('forest')
-            },
-            {
-                id: 'vid_coral_reef',
-                title: 'Coral Reef Aquarium',
-                tag: 'Marine',
-                url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3c/Coral_reef_life.webm/Coral_reef_life.webm.720p.vp9.webm',
-                thumbFallback: buildBespokeScienceSvgDataUri('marine')
-            },
-            {
-                id: 'vid_earth_orbit',
-                title: 'Earth From Orbit (ISS)',
-                tag: 'Space',
-                url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/ISS_Earth_Horizon.webm/ISS_Earth_Horizon.webm.720p.vp9.webm',
-                thumbFallback: buildBespokeScienceSvgDataUri('astronomy')
-            },
-            {
-                id: 'vid_cumulus_timelapse',
-                title: 'Alpine Clouds Timelapse',
-                tag: 'Weather',
-                url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Clouds_time_lapse.webm/Clouds_time_lapse.webm.720p.vp9.webm',
-                thumbFallback: buildBespokeScienceSvgDataUri('wilderness')
-            }
-        ];
-
         const MIN_WIDGET_SIZES = {
             calendar: { w: 215, h: 235 },
             timer: { w: 250, h: 210 },
@@ -6292,26 +6261,6 @@
                                         ` : ''}
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-2">
-                                        ${AMBIENT_VIDEO_PRESETS.map(vp => {
-                                            const activeVid = screen.bgType === 'video' && (screen.bgVideoUrl || '').trim() === vp.url;
-                                            return `
-                                                <button type="button" data-video-preset-url="${escapeHtml(vp.url)}" class="flex items-center gap-2 p-1.5 rounded-xl border text-left transition ${activeVid ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-500/25' : 'border-slate-200 hover:border-slate-300 bg-white'}">
-                                                    <div class="w-12 h-8 rounded-lg overflow-hidden bg-slate-900 shrink-0 relative">
-                                                        <img src="${escapeHtml(vp.thumbFallback)}" alt="${escapeHtml(vp.title)}" class="w-full h-full object-cover" />
-                                                        <span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white">
-                                                            <i data-lucide="play" class="w-3 h-3 fill-current"></i>
-                                                        </span>
-                                                    </div>
-                                                    <div class="min-w-0">
-                                                        <div class="text-[10px] font-extrabold text-slate-800 truncate">${escapeHtml(vp.title)}</div>
-                                                        <div class="text-[9px] font-semibold text-indigo-600">${escapeHtml(vp.tag)}</div>
-                                                    </div>
-                                                </button>
-                                            `;
-                                        }).join('')}
-                                    </div>
-
                                     <div class="flex gap-1.5">
                                         <input id="bgVideoUrlInput" type="text" value="${escapeHtml(screen.bgVideoUrl || '')}" placeholder="YouTube URL/ID or direct .mp4 / .webm link..." class="flex-1 px-2.5 py-2 rounded-xl border border-slate-200 outline-none focus:border-indigo-500 text-xs" />
                                         <button type="button" id="applyVideoBgBtn" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">Set Video</button>
@@ -6574,21 +6523,7 @@
                         scheduleWorkspaceSave();
                         document.querySelectorAll('.daily-wallpaper-card').forEach(c => c.classList.remove('is-active'));
                         document.querySelectorAll('[data-pick-theme]').forEach(b => b.classList.remove('border-teal-600', 'ring-2', 'ring-teal-500/30'));
-                        document.querySelectorAll('[data-video-preset-url]').forEach(b => {
-                            const match = b.getAttribute('data-video-preset-url') === clean;
-                            b.classList.toggle('border-indigo-600', match);
-                            b.classList.toggle('bg-indigo-50/70', match);
-                            b.classList.toggle('ring-2', match);
-                            b.classList.toggle('ring-indigo-500/25', match);
-                        });
                     };
-
-                    document.querySelectorAll('[data-video-preset-url]').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            activateVideoBg(btn.getAttribute('data-video-preset-url'));
-                        });
-                    });
 
                     document.getElementById('applyVideoBgBtn')?.addEventListener('click', (e) => {
                         e.stopPropagation();
