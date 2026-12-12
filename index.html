@@ -210,7 +210,7 @@
         }
 
         /* Taskbars Hide / Show Transitions */
-        #topBar, #widgetDock {
+        #topBar, #widgetDock, #bottomRightControls {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
         }
         body.bars-hidden #topBar {
@@ -220,6 +220,11 @@
         }
         body.bars-hidden #widgetDock {
             transform: translate(-50%, calc(100% + 24px));
+            opacity: 0;
+            pointer-events: none !important;
+        }
+        body.bars-hidden #bottomRightControls {
+            transform: translateY(calc(100% + 24px));
             opacity: 0;
             pointer-events: none !important;
         }
@@ -237,6 +242,10 @@
         #topBar .taskbar-glass-surface:focus-within,
         #topBar.is-solid-bar .taskbar-glass-surface,
         #topBar.is-bar-solid .taskbar-glass-surface,
+        #bottomRightControls .taskbar-glass-surface:hover,
+        #bottomRightControls .taskbar-glass-surface:focus-within,
+        #bottomRightControls.is-solid-bar .taskbar-glass-surface,
+        #bottomRightControls.is-bar-solid .taskbar-glass-surface,
         #widgetDock:hover .taskbar-glass-surface,
         #widgetDock:focus-within .taskbar-glass-surface,
         #widgetDock.is-solid-bar .taskbar-glass-surface,
@@ -458,43 +467,43 @@
                 </div>
             </div>
         </div>
-
-        <!-- Right Cluster: Background, Sync Status, Fullscreen -->
-        <div class="flex items-center gap-2 pointer-events-auto">
-            <!-- Video Background Audio Mute/Unmute Chip (shown when video bg is active) -->
-            <button id="bgVideoMuteChipBtn" type="button" class="taskbar-glass-surface hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Toggle Background Video Audio">
-                <i id="bgVideoMuteIcon" data-lucide="volume-x" class="w-3.5 h-3.5 text-indigo-600"></i>
-                <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
-            </button>
-
-            <!-- Background Picker Button -->
-            <button id="openBgModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition">
-                <i data-lucide="image" class="w-3.5 h-3.5 text-amber-500"></i>
-                <span class="hidden sm:inline">Background</span>
-            </button>
-
-            <!-- Cloud Sync Status & Settings Button -->
-            <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
-                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span id="syncStatusText" class="hidden md:inline">Staff Unlock</span>
-                <i id="syncStatusIcon" data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
-            </button>
-
-            <!-- Fullscreen / Exit Fullscreen Toggle -->
-            <button id="fullscreenToggleBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm text-xs font-bold transition">
-                <i id="fullscreenIcon" data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                <span id="fullscreenLabel">Fullscreen</span>
-            </button>
-
-            <!-- Upper-Right Taskbar Hide Button -->
-            <button id="hideBarsBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-slate-700 hover:text-teal-700 transition" title="Hide Taskbars (Shortcut: B)">
-                <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-            </button>
-        </div>
     </header>
 
-    <!-- Floating Restore Taskbar Pill (Appears in upper-right when bars are hidden) -->
-    <button id="showBarsFloatingBtn" type="button" class="hidden fixed top-3 right-3 z-50 items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white/90 hover:bg-white backdrop-blur-md border border-white shadow-lg text-xs font-bold text-slate-700 hover:text-teal-700 transition" title="Show Taskbars (Shortcut: B)">
+    <!-- Bottom-Right Smartboard Action Controls -->
+    <div id="bottomRightControls" class="fixed bottom-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 pointer-events-auto">
+        <!-- Video Background Audio Mute/Unmute Chip (shown when video bg is active) -->
+        <button id="bgVideoMuteChipBtn" type="button" class="taskbar-glass-surface hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Toggle Background Video Audio">
+            <i id="bgVideoMuteIcon" data-lucide="volume-x" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
+        </button>
+
+        <!-- Background Picker Button -->
+        <button id="openBgModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span class="hidden sm:inline">Background</span>
+        </button>
+
+        <!-- Cloud Sync Status & Settings Button -->
+        <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="syncStatusText" class="hidden md:inline">Staff Unlock</span>
+            <i id="syncStatusIcon" data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+        </button>
+
+        <!-- Fullscreen / Exit Fullscreen Toggle -->
+        <button id="fullscreenToggleBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm text-xs font-bold transition">
+            <i id="fullscreenIcon" data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            <span id="fullscreenLabel">Fullscreen</span>
+        </button>
+
+        <!-- Taskbar Hide Button -->
+        <button id="hideBarsBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-slate-700 hover:text-teal-700 transition" title="Hide Taskbars (Shortcut: B)">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+
+    <!-- Floating Restore Taskbar Pill (Appears in bottom-right when bars are hidden) -->
+    <button id="showBarsFloatingBtn" type="button" class="hidden fixed bottom-3 right-3 z-50 items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white/90 hover:bg-white backdrop-blur-md border border-white shadow-lg text-xs font-bold text-slate-700 hover:text-teal-700 transition" title="Show Taskbars (Shortcut: B)">
         <i data-lucide="eye" class="w-3.5 h-3.5 text-teal-600"></i>
         <span>Show Bars</span>
         <kbd class="ml-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-extrabold text-slate-500">B</kbd>
@@ -5362,9 +5371,11 @@
             const screenMenu = document.getElementById('screenDropdownMenu');
             const topBarEl = document.getElementById('topBar');
             const widgetDockEl = document.getElementById('widgetDock');
+            const bottomRightEl = document.getElementById('bottomRightControls');
 
             let topBarSolidTimer = null;
             let dockSolidTimer = null;
+            let bottomRightSolidTimer = null;
 
             const activateSolidBar = (barEl, timerType) => {
                 if (!barEl) return;
@@ -5372,6 +5383,13 @@
                 if (timerType === 'top') {
                     clearTimeout(topBarSolidTimer);
                     topBarSolidTimer = setTimeout(() => {
+                        if (!barEl.matches(':hover') && !barEl.contains(document.activeElement)) {
+                            barEl.classList.remove('is-solid-bar', 'is-bar-solid');
+                        }
+                    }, 4500);
+                } else if (timerType === 'bottomRight') {
+                    clearTimeout(bottomRightSolidTimer);
+                    bottomRightSolidTimer = setTimeout(() => {
                         if (!barEl.matches(':hover') && !barEl.contains(document.activeElement)) {
                             barEl.classList.remove('is-solid-bar', 'is-bar-solid');
                         }
@@ -5388,6 +5406,7 @@
 
             topBarEl?.addEventListener('pointerdown', () => activateSolidBar(topBarEl, 'top'));
             widgetDockEl?.addEventListener('pointerdown', () => activateSolidBar(widgetDockEl, 'dock'));
+            bottomRightEl?.addEventListener('pointerdown', () => activateSolidBar(bottomRightEl, 'bottomRight'));
 
             userBtn?.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -5419,6 +5438,10 @@
                 if (!e.target.closest('#widgetDock')) {
                     widgetDockEl?.classList.remove('is-solid-bar', 'is-bar-solid');
                     clearTimeout(dockSolidTimer);
+                }
+                if (!e.target.closest('#bottomRightControls')) {
+                    bottomRightEl?.classList.remove('is-solid-bar', 'is-bar-solid');
+                    clearTimeout(bottomRightSolidTimer);
                 }
                 if (!e.target.closest('#userDropdownBtn') && !e.target.closest('#userDropdownMenu')) {
                     userMenu?.classList.add('hidden');
