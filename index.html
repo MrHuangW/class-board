@@ -238,7 +238,7 @@
         }
 
         /* Taskbars Hide / Show Transitions */
-        #topBar, #widgetDock, #bottomRightControls {
+        #topBar, #widgetDock, #bottomRightControls, #bottomLeftControls {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
         }
         body.bars-hidden #topBar {
@@ -251,7 +251,8 @@
             opacity: 0;
             pointer-events: none !important;
         }
-        body.bars-hidden #bottomRightControls {
+        body.bars-hidden #bottomRightControls,
+        body.bars-hidden #bottomLeftControls {
             transform: translateY(calc(100% + 24px));
             opacity: 0;
             pointer-events: none !important;
@@ -274,6 +275,10 @@
         #bottomRightControls .taskbar-glass-surface:focus-within,
         #bottomRightControls.is-solid-bar .taskbar-glass-surface,
         #bottomRightControls.is-bar-solid .taskbar-glass-surface,
+        #bottomLeftControls .taskbar-glass-surface:hover,
+        #bottomLeftControls .taskbar-glass-surface:focus-within,
+        #bottomLeftControls.is-solid-bar .taskbar-glass-surface,
+        #bottomLeftControls.is-bar-solid .taskbar-glass-surface,
         #widgetDock:hover .taskbar-glass-surface,
         #widgetDock:focus-within .taskbar-glass-surface,
         #widgetDock.is-solid-bar .taskbar-glass-surface,
@@ -681,6 +686,15 @@
         </div>
     </header>
 
+    <!-- Bottom-Left Cloud Sync / Staff Unlock Control -->
+    <div id="bottomLeftControls" class="fixed bottom-3 left-3 z-50 flex items-center gap-2 pointer-events-auto">
+        <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="syncStatusText" class="hidden sm:inline">Syncing...</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" aria-hidden="true" id="syncStatusIcon" class="lucide lucide-cloud w-3.5 h-3.5 text-sky-600"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"></path></svg>
+        </button>
+    </div>
+
     <!-- Bottom-Right Smartboard Action Controls -->
     <div id="bottomRightControls" class="fixed bottom-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 pointer-events-auto">
         <!-- Toggleable Snap Alignment Button (Far Left of Bottom-Right Cluster) -->
@@ -692,13 +706,6 @@
         <button id="bgVideoMuteChipBtn" type="button" class="taskbar-glass-surface hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Toggle Background Video Audio">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="volume-x" aria-hidden="true" id="bgVideoMuteIcon" class="lucide lucide-volume-x w-3.5 h-3.5 text-indigo-600"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"></path><path d="m16.5 14.5 5-5"></path><path d="m16.5 9.5 5 5"></path></svg>
             <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
-        </button>
-
-        <!-- Cloud Sync Status & Settings Button -->
-        <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="syncStatusText" class="hidden md:inline">Syncing...</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud" aria-hidden="true" id="syncStatusIcon" class="lucide lucide-cloud w-3.5 h-3.5 text-sky-600"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"></path></svg>
         </button>
 
         <!-- Fullscreen / Exit Fullscreen Toggle -->
@@ -6175,10 +6182,12 @@
             const topBarEl = document.getElementById('topBar');
             const widgetDockEl = document.getElementById('widgetDock');
             const bottomRightEl = document.getElementById('bottomRightControls');
+            const bottomLeftEl = document.getElementById('bottomLeftControls');
 
             let topBarSolidTimer = null;
             let dockSolidTimer = null;
             let bottomRightSolidTimer = null;
+            let bottomLeftSolidTimer = null;
 
             const activateSolidBar = (barEl, timerType) => {
                 if (!barEl) return;
@@ -6197,6 +6206,13 @@
                             barEl.classList.remove('is-solid-bar', 'is-bar-solid');
                         }
                     }, 4500);
+                } else if (timerType === 'bottomLeft') {
+                    clearTimeout(bottomLeftSolidTimer);
+                    bottomLeftSolidTimer = setTimeout(() => {
+                        if (!barEl.matches(':hover') && !barEl.contains(document.activeElement)) {
+                            barEl.classList.remove('is-solid-bar', 'is-bar-solid');
+                        }
+                    }, 4500);
                 } else {
                     clearTimeout(dockSolidTimer);
                     dockSolidTimer = setTimeout(() => {
@@ -6210,12 +6226,12 @@
             topBarEl?.addEventListener('pointerdown', () => activateSolidBar(topBarEl, 'top'));
             widgetDockEl?.addEventListener('pointerdown', () => activateSolidBar(widgetDockEl, 'dock'));
             bottomRightEl?.addEventListener('pointerdown', () => activateSolidBar(bottomRightEl, 'bottomRight'));
+            bottomLeftEl?.addEventListener('pointerdown', () => activateSolidBar(bottomLeftEl, 'bottomLeft'));
 
             userBtn?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 screenMenu?.classList.add('hidden');
                 if (!state.isStaffUnlocked) {
-                    userMenu?.classList.add('hidden');
                     openStaffUnlockModal();
                     return;
                 }
@@ -6245,6 +6261,10 @@
                 if (!e.target.closest('#bottomRightControls')) {
                     bottomRightEl?.classList.remove('is-solid-bar', 'is-bar-solid');
                     clearTimeout(bottomRightSolidTimer);
+                }
+                if (!e.target.closest('#bottomLeftControls')) {
+                    bottomLeftEl?.classList.remove('is-solid-bar', 'is-bar-solid');
+                    clearTimeout(bottomLeftSolidTimer);
                 }
                 if (!e.target.closest('#userDropdownBtn') && !e.target.closest('#userDropdownMenu')) {
                     userMenu?.classList.add('hidden');
