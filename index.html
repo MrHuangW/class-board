@@ -3083,11 +3083,9 @@
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
                             ${isSelected ? '<i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0"></i>' : ''}
-                            ${canDeleteProfiles ? `
-                                <button type="button" data-delete-teacher="${t.id}" title="Remove ${escapeHtml(t.name)}" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            ` : ''}
+                            <button type="button" data-edit-teacher="${t.id}" title="Edit ${escapeHtml(t.name)}" class="p-1 rounded-lg text-slate-400 hover:text-teal-700 hover:bg-teal-50 transition">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
                         </div>
                     </div>
                 `;
@@ -3095,44 +3093,119 @@
 
             listEl.querySelectorAll('[data-select-teacher]').forEach(el => {
                 el.addEventListener('click', (e) => {
-                    if (e.target.closest('[data-delete-teacher]')) return;
+                    if (e.target.closest('[data-edit-teacher]')) return;
                     const id = el.getAttribute('data-select-teacher');
                     switchTeacherProfile(id);
                     document.getElementById('userDropdownMenu')?.classList.add('hidden');
                 });
             });
 
-            listEl.querySelectorAll('[data-delete-teacher]').forEach(btn => {
+            listEl.querySelectorAll('[data-edit-teacher]').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const targetId = btn.getAttribute('data-delete-teacher');
+                    const targetId = btn.getAttribute('data-edit-teacher');
                     const targetTeacher = state.teachers.find(t => t.id === targetId);
-                    if (!targetTeacher || state.teachers.length <= 1) return;
+                    if (!targetTeacher) return;
 
                     document.getElementById('userDropdownMenu')?.classList.add('hidden');
                     openModal({
-                        title: 'Remove Teacher Profile',
-                        confirmText: 'Verify & Remove',
+                        title: `Edit Profile — ${targetTeacher.name}`,
+                        confirmText: 'Save Changes',
                         bodyHtml: `
-                            <div class="space-y-3 text-xs">
-                                <p class="text-slate-600">Enter the <strong>admin deletion password</strong> to permanently remove <strong>${escapeHtml(targetTeacher.name)}</strong> and all of their saved screens from the shared board:</p>
+                            <div class="space-y-3.5 text-xs">
                                 <div>
-                                    <label for="deleteTeacherPwdInput" class="block font-bold text-slate-700 mb-1">Admin Deletion Password</label>
-                                    <input id="deleteTeacherPwdInput" type="password" placeholder="Enter admin deletion password" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none" />
-                                    <p id="deleteTeacherPwdError" class="hidden text-[11px] font-bold text-rose-600 mt-1">Incorrect admin password. Profile was not removed.</p>
+                                    <label for="editTeacherNameInput" class="block font-bold text-slate-700 mb-1">Profile Name</label>
+                                    <input id="editTeacherNameInput" type="text" value="${escapeHtml(targetTeacher.name)}" placeholder="e.g., Mr. Huang" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-semibold text-slate-800" />
+                                    <p id="editTeacherNameError" class="hidden text-[11px] font-bold text-rose-600 mt-1">Please enter a profile name.</p>
                                 </div>
+                                <div>
+                                    <label for="editTeacherSubjectInput" class="block font-bold text-slate-700 mb-1">Subject / Course</label>
+                                    <input id="editTeacherSubjectInput" type="text" value="${escapeHtml(targetTeacher.subject || '')}" placeholder="e.g., Biology, Chemistry, Physics" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-semibold text-slate-800" />
+                                </div>
+                                ${canDeleteProfiles ? `
+                                    <div class="pt-3 border-t border-slate-100">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div>
+                                                <div class="font-bold text-rose-700">Delete Profile</div>
+                                                <div class="text-[10px] text-slate-500">Requires admin deletion password</div>
+                                            </div>
+                                            <button type="button" id="revealDeleteTeacherBoxBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition">
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                                <span>Delete...</span>
+                                            </button>
+                                        </div>
+                                        <div id="deleteTeacherConfirmBox" class="hidden mt-2.5 p-3 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+                                            <p class="text-[11px] text-rose-900">Enter the <strong>admin deletion password</strong> to permanently remove <strong>${escapeHtml(targetTeacher.name)}</strong> and all saved screens:</p>
+                                            <div class="flex items-center gap-1.5">
+                                                <input id="deleteTeacherPwdInput" type="password" placeholder="Admin deletion password" autocomplete="off" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 focus:border-rose-500 outline-none text-xs" />
+                                                <button type="button" id="confirmDeleteTeacherBtn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold shrink-0 transition">Remove</button>
+                                            </div>
+                                            <p id="deleteTeacherPwdError" class="hidden text-[11px] font-bold text-rose-600">Incorrect admin password. Profile was not removed.</p>
+                                        </div>
+                                    </div>
+                                ` : ''}
                             </div>
                         `,
                         onConfirm: async () => {
-                            const pwdVal = (document.getElementById('deleteTeacherPwdInput')?.value || '').trim();
+                            const nameInp = document.getElementById('editTeacherNameInput');
+                            const subjInp = document.getElementById('editTeacherSubjectInput');
+                            const nameErr = document.getElementById('editTeacherNameError');
+                            const nextName = (nameInp?.value || '').trim();
+                            if (!nextName) {
+                                nameErr?.classList.remove('hidden');
+                                nameInp?.focus();
+                                return false;
+                            }
+                            const nextSubject = (subjInp?.value || '').trim() || 'Science';
+                            targetTeacher.name = nextName;
+                            targetTeacher.subject = nextSubject;
+
+                            saveToLocalCache();
+                            renderTeacherUI();
+                            renderScreenDropdown();
+                            if (state.activeTeacherId === targetId) {
+                                refreshTeacherAgendaWidgets(targetId);
+                            }
+                            await pushToAppsScript(false);
+                            showToast(`Updated profile for ${nextName}.`);
+                        }
+                    });
+
+                    setTimeout(() => {
+                        const nameInp = document.getElementById('editTeacherNameInput');
+                        nameInp?.focus();
+                        nameInp?.select();
+
+                        const handleEnterSave = (ev) => {
+                            if (ev.key === 'Enter') {
+                                ev.preventDefault();
+                                document.getElementById('modalConfirmBtn')?.click();
+                            }
+                        };
+                        nameInp?.addEventListener('keydown', handleEnterSave);
+                        document.getElementById('editTeacherSubjectInput')?.addEventListener('keydown', handleEnterSave);
+
+                        const revealBtn = document.getElementById('revealDeleteTeacherBoxBtn');
+                        const deleteBox = document.getElementById('deleteTeacherConfirmBox');
+                        const delInp = document.getElementById('deleteTeacherPwdInput');
+                        const confirmDelBtn = document.getElementById('confirmDeleteTeacherBtn');
+
+                        revealBtn?.addEventListener('click', () => {
+                            deleteBox?.classList.toggle('hidden');
+                            if (deleteBox && !deleteBox.classList.contains('hidden')) {
+                                delInp?.focus();
+                            }
+                        });
+
+                        const executeProfileDelete = async () => {
+                            const pwdVal = (delInp?.value || '').trim();
                             if (!(await verifyAdminDeletePassword(pwdVal))) {
                                 const errEl = document.getElementById('deleteTeacherPwdError');
-                                const inpEl = document.getElementById('deleteTeacherPwdInput');
                                 errEl?.classList.remove('hidden');
-                                inpEl?.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
-                                inpEl?.focus();
-                                inpEl?.select();
-                                return false;
+                                delInp?.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
+                                delInp?.focus();
+                                delInp?.select();
+                                return;
                             }
 
                             state.teachers = state.teachers.filter(t => t.id !== targetId);
@@ -3145,21 +3218,20 @@
                                 const nextScreens = getTeacherScreens(state.activeTeacherId);
                                 state.activeScreenId = nextScreens[0]?.id || null;
                             }
+                            closeModal();
                             saveToLocalCache();
                             renderTeacherUI();
                             renderScreenDropdown();
                             loadActiveScreenToCanvas();
                             await pushToAppsScript(false);
                             showToast(`Removed ${targetTeacher.name}.`);
-                        }
-                    });
-                    setTimeout(() => {
-                        const delInp = document.getElementById('deleteTeacherPwdInput');
-                        delInp?.focus();
+                        };
+
+                        confirmDelBtn?.addEventListener('click', executeProfileDelete);
                         delInp?.addEventListener('keydown', (ev) => {
                             if (ev.key === 'Enter') {
                                 ev.preventDefault();
-                                document.getElementById('modalConfirmBtn')?.click();
+                                executeProfileDelete();
                             }
                         });
                     }, 20);
