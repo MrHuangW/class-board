@@ -3504,7 +3504,7 @@
                 },
                 textbox: { w: 320, h: 210, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { fontSize: 18, align: 'left', content: '<p>Type instructions, prompts, or reminders here...</p>' } },
                 workmode: { w: 220, h: 245, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { light: 'green', mode: 'partners' } },
-                picker: { w: 290, h: 270, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { tab: 'pick', groupSize: 3 } },
+                picker: { w: 290, h: 270, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { tab: 'pick', groupSize: 3, fontScale: 1 } },
                 qr: { w: 240, h: 265, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { url: 'https://phet.colorado.edu' } },
                 poll: { w: 290, h: 230, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { question: 'Confidence Check', counts: [0, 0, 0, 0] } },
                 sketch: { w: 360, h: 270, style: { bgColor: '#ffffff', opacity: 0.98, radius: 22 }, data: { tool: 'pen', color: '#0f172a', penSize: 'md', eraserSize: 'md' } }
@@ -5607,46 +5607,61 @@
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const delta = Number(btn.getAttribute('data-tb-font')) || 0;
-                    widget.data.fontSize = Math.max(12, Math.min(48, widget.data.fontSize + delta));
+                    widget.data.fontSize = Math.max(12, Math.min(48, (widget.data.fontSize || 18) + delta));
                     if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
                     scheduleWorkspaceSave();
                 });
             });
         }
 
-        /* 7. WORK MODE & TRAFFIC LIGHT WIDGET */
+        /* 7. WORK MODE & SOUND LEVEL WIDGET */
         function renderWorkModeWidget(widget, bodyEl) {
-            const lights = [
-                { id: 'red', bg: 'bg-rose-500', ring: 'ring-rose-300', label: 'Stop / Silence' },
-                { id: 'yellow', bg: 'bg-amber-400', ring: 'ring-amber-200', label: 'Wrap Up / Whisper' },
-                { id: 'green', bg: 'bg-emerald-500', ring: 'ring-emerald-300', label: 'Go / Active Lab' }
+            const soundLevels = [
+                { id: 'red', bg: 'bg-rose-500', activeBg: 'bg-rose-500/25 text-white ring-1 ring-rose-400', label: 'Silent', icon: 'volume-x' },
+                { id: 'yellow', bg: 'bg-amber-400', activeBg: 'bg-amber-400/25 text-white ring-1 ring-amber-300', label: 'Whisper', icon: 'volume-1' },
+                { id: 'green', bg: 'bg-emerald-500', activeBg: 'bg-emerald-500/25 text-white ring-1 ring-emerald-400', label: 'Table Talk', icon: 'volume-2' }
             ];
             const modes = [
-                { id: 'silence', label: 'Silent Focus', icon: 'volume-x' },
-                { id: 'whisper', label: 'Whisper', icon: 'volume-1' },
-                { id: 'partners', label: 'Lab Partners', icon: 'users' },
-                { id: 'group', label: 'Table Group', icon: 'message-circle' }
+                { id: 'individual', label: 'Individual Work', icon: 'user' },
+                { id: 'pairs', label: 'Work in Pairs', icon: 'users' },
+                { id: 'group', label: 'Group Work', icon: 'messages-square' },
+                { id: 'lab', label: 'Lab', icon: 'flask-conical' }
             ];
 
-            const activeLight = widget.data.light || 'green';
-            const activeMode = widget.data.mode || 'partners';
+            // Backward-compatible mapping from legacy mode keys
+            const legacyModeMap = {
+                silence: 'individual',
+                whisper: 'pairs',
+                partners: 'pairs',
+                group: 'group'
+            };
+
+            const activeLight = soundLevels.some(s => s.id === widget.data.light) ? widget.data.light : 'green';
+            const rawMode = widget.data.mode || 'pairs';
+            const activeMode = modes.some(m => m.id === rawMode) ? rawMode : (legacyModeMap[rawMode] || 'pairs');
 
             bodyEl.innerHTML = `
-                <div class="w-full h-full p-4 flex flex-col justify-between gap-2">
-                    <div class="flex items-center justify-center gap-3 py-1.5 px-3 rounded-2xl bg-slate-900/90 shadow-inner">
-                        ${lights.map(l => `
-                            <button type="button" data-light-id="${l.id}" title="${l.label}"
-                                class="w-7 h-7 rounded-full transition-all ${l.bg} ${activeLight === l.id ? `opacity-100 scale-110 ring-4 ${l.ring}` : 'opacity-25 hover:opacity-50'}"></button>
-                        `).join('')}
+                <div class="w-full h-full p-4 flex flex-col justify-between gap-2.5">
+                    <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-900/90 shadow-inner">
+                        ${soundLevels.map(s => {
+                            const isActive = activeLight === s.id;
+                            return `
+                                <button type="button" data-light-id="${s.id}" title="Sound Level: ${s.label}"
+                                    class="flex items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-xl text-[10px] font-extrabold transition-all ${isActive ? s.activeBg : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'}">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0 ${s.bg} ${isActive ? 'opacity-100 scale-110' : 'opacity-40'}"></span>
+                                    <span class="truncate">${s.label}</span>
+                                </button>
+                            `;
+                        }).join('')}
                     </div>
                     <div class="grid grid-cols-2 gap-1.5 flex-1">
                         ${modes.map(m => {
                             const isSel = activeMode === m.id;
                             return `
                                 <button type="button" data-mode-id="${m.id}"
-                                    class="flex flex-col items-center justify-center gap-1 p-1.5 rounded-xl border text-center transition ${isSel ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white/70 hover:bg-white text-slate-700 border-slate-200/80'}">
+                                    class="flex flex-col items-center justify-center gap-1 p-2 rounded-xl border text-center transition ${isSel ? 'bg-teal-600 text-white border-teal-600 shadow-xs' : 'bg-white/70 hover:bg-white text-slate-700 border-slate-200/80'}">
                                     <i data-lucide="${m.icon}" class="w-4 h-4"></i>
-                                    <span class="text-[10px] font-extrabold leading-tight">${m.label}</span>
+                                    <span class="text-[11px] font-extrabold leading-tight">${m.label}</span>
                                 </button>
                             `;
                         }).join('')}
@@ -5684,24 +5699,27 @@
             const students = rosters[selectedPeriod] || [];
             const tab = widget.data.tab || 'pick';
             const groupSize = Math.max(2, Math.min(8, Number(widget.data.groupSize) || 3));
+            const fontScale = Math.max(0.8, Math.min(2.2, Number(widget.data.fontScale) || 1));
 
             let contentHtml = '';
             if (tab === 'pick') {
                 const pickedName = widget.data.pickedName || 'Ready to Pick';
+                const pickedFontPx = Math.round(24 * fontScale);
                 contentHtml = `
-                    <div class="flex-1 flex flex-col items-center justify-center text-center my-1 px-2">
+                    <div class="flex-1 flex flex-col items-center justify-center text-center my-1 px-2 min-h-0">
                         <div class="text-[10px] font-bold uppercase tracking-wider text-violet-600 mb-1">${students.length} Students</div>
-                        <div data-picked-display class="text-2xl font-black text-slate-900 truncate max-w-full">${escapeHtml(pickedName)}</div>
+                        <div data-picked-display class="font-black text-slate-900 leading-tight break-words max-w-full" style="font-size: ${pickedFontPx}px;">${escapeHtml(pickedName)}</div>
                     </div>
-                    <button type="button" data-pick-random class="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition">
+                    <button type="button" data-pick-random class="w-full py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition shrink-0">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                         <span>Pick Random Student</span>
                     </button>
                 `;
             } else {
                 const groups = Array.isArray(widget.data.groups) ? widget.data.groups : [];
+                const groupFontPx = Math.round(12 * fontScale);
                 contentHtml = `
-                    <div class="flex items-center justify-between gap-2 my-1">
+                    <div class="flex items-center justify-between gap-2 my-0.5 shrink-0">
                         <span class="text-[11px] font-bold text-slate-600">Group Size: <strong>${groupSize}</strong></span>
                         <div class="flex items-center gap-1">
                             <button type="button" data-grp-size="-1" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">-</button>
@@ -5709,23 +5727,27 @@
                             <button type="button" data-make-groups class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold">Make</button>
                         </div>
                     </div>
-                    <div class="flex-1 overflow-y-auto space-y-1.5 pr-0.5 text-[11px]">
+                    <div class="flex-1 overflow-y-auto space-y-1.5 pr-0.5 min-h-0" style="font-size: ${groupFontPx}px;">
                         ${groups.length ? groups.map((g, idx) => `
-                            <div class="p-2 rounded-xl bg-violet-50/80 border border-violet-100">
+                            <div class="p-2 rounded-xl bg-violet-50/80 border border-violet-100 leading-snug">
                                 <span class="font-extrabold text-violet-800">Lab ${idx + 1}:</span>
                                 <span class="text-slate-700 font-medium">${escapeHtml(g.join(', '))}</span>
                             </div>
-                        `).join('') : '<div class="text-center text-slate-400 py-4">Click Make to form balanced lab groups</div>'}
+                        `).join('') : '<div class="text-center text-slate-400 text-xs py-4">Click Make to form balanced lab groups</div>'}
                     </div>
                 `;
             }
 
             bodyEl.innerHTML = `
                 <div class="w-full h-full p-4 flex flex-col justify-between gap-2">
-                    <div class="flex items-center justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1 shrink-0">
                         <select data-picker-period class="flex-1 min-w-0 px-2 py-1 rounded-xl bg-slate-100 text-[11px] font-bold text-slate-800 outline-none">
                             ${periodKeys.map(k => `<option value="${escapeHtml(k)}" ${k === selectedPeriod ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('')}
                         </select>
+                        <div class="flex items-center gap-0.5 rounded-xl bg-slate-100 p-0.5 shrink-0" title="Adjust Text Size">
+                            <button type="button" data-picker-font="-0.15" class="px-1.5 py-1 rounded-lg hover:bg-white text-[10px] font-extrabold text-slate-700 transition">A-</button>
+                            <button type="button" data-picker-font="0.15" class="px-1.5 py-1 rounded-lg hover:bg-white text-[10px] font-extrabold text-slate-700 transition">A+</button>
+                        </div>
                         <div class="flex rounded-xl bg-slate-100 p-0.5 text-[10px] font-extrabold shrink-0">
                             <button type="button" data-picker-tab="pick" class="px-2 py-1 rounded-lg ${tab === 'pick' ? 'bg-white text-violet-700 shadow-2xs' : 'text-slate-600'}">Pick</button>
                             <button type="button" data-picker-tab="groups" class="px-2 py-1 rounded-lg ${tab === 'groups' ? 'bg-white text-violet-700 shadow-2xs' : 'text-slate-600'}">Groups</button>
@@ -5741,6 +5763,17 @@
                 renderPickerWidget(widget, bodyEl);
                 refreshIcons();
                 scheduleWorkspaceSave();
+            });
+
+            bodyEl.querySelectorAll('[data-picker-font]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const delta = Number(btn.getAttribute('data-picker-font')) || 0;
+                    widget.data.fontScale = Math.max(0.8, Math.min(2.2, Number((fontScale + delta).toFixed(2))));
+                    renderPickerWidget(widget, bodyEl);
+                    refreshIcons();
+                    scheduleWorkspaceSave();
+                });
             });
 
             bodyEl.querySelectorAll('[data-picker-tab]').forEach(btn => {
