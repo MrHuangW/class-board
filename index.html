@@ -611,11 +611,6 @@
             <i data-lucide="maximize-2" id="fullscreenIcon" class="w-3.5 h-3.5"></i>
             <span id="fullscreenLabel">Fullscreen</span>
         </button>
-
-        <!-- Taskbar Hide Button -->
-        <button id="hideBarsBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-slate-700 hover:text-teal-700 transition" title="Hide Taskbars (Shortcut: B)">
-            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
-        </button>
     </div>
 
     <!-- Floating Restore Taskbar Pill (Appears in bottom-right when bars are hidden) -->
@@ -660,6 +655,10 @@
 
     <!-- Bottom Floating Widget Launcher Dock -->
     <nav id="widgetDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto">
+        <!-- Upper-Right Corner Hide Taskbars Button -->
+        <button id="hideBarsBtn" type="button" class="absolute -top-2.5 -right-2 z-20 flex items-center justify-center w-6 h-6 rounded-full bg-white hover:bg-teal-50 border border-slate-200 shadow-md text-slate-600 hover:text-teal-700 transition" title="Hide Taskbars (Shortcut: B)">
+            <i data-lucide="eye-off" class="w-3 h-3"></i>
+        </button>
         <div class="taskbar-glass-surface flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-3xl backdrop-blur-xl border border-white/80 shadow-xl overflow-x-auto">
             <!-- Group 1: Time, Schedule & Instructions -->
             <button type="button" data-add-widget="calendar" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition">
