@@ -162,6 +162,39 @@
             pointer-events: auto;
         }
 
+        /* External Floating Text Box Formatting Toolbar */
+        .textbox-external-toolbar {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 6px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.2), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s ease;
+            z-index: 48;
+            white-space: nowrap;
+        }
+        .textbox-external-toolbar.is-below {
+            bottom: auto;
+            top: calc(100% + 10px);
+            transform: translateY(-4px);
+        }
+        .widget-card.is-tb-active .textbox-external-toolbar,
+        .widget-card:focus-within .textbox-external-toolbar {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
         /* Resize Handle */
         .widget-resize-handle {
             position: absolute;
@@ -3764,6 +3797,9 @@
                 widget.y = Math.max(0, Math.min(maxY, snapped.y));
                 el.style.left = `${widget.x}px`;
                 el.style.top = `${widget.y}px`;
+                if (widget.type === 'textbox' || widget.type === 'agenda') {
+                    el.querySelector('.textbox-external-toolbar')?.classList.toggle('is-below', widget.y < 108);
+                }
             };
 
             const onDragEnd = () => {
@@ -5464,10 +5500,12 @@
             const isReadOnlyPreview = Boolean(previewTeacher && previewAgendaObj);
             const displayedAgenda = isReadOnlyPreview ? previewAgendaObj : ownAgendaObj;
             const timeLabel = formatAgendaTimestamp(displayedAgenda?.updatedAt);
+            const cardEl = bodyEl.closest('.widget-card');
+            const isNearTop = (widget.y || 0) < 108;
 
             bodyEl.innerHTML = `
-                <div class="group/agenda w-full h-full p-4 flex flex-col">
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 mb-1.5 border-b border-black/5 shrink-0">
+                <div class="w-full h-full p-4 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2 mb-2 border-b border-black/5 shrink-0">
                         <div class="flex items-center gap-1 min-w-0 flex-1">
                             <select data-own-agenda-select title="Your Saved Agendas (${ownAgendas.length}/${MAX_AGENDAS_PER_USER})"
                                 class="max-w-[165px] sm:max-w-[205px] truncate px-2 py-1 rounded-xl ${isReadOnlyPreview ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-teal-50/95 hover:bg-teal-100/80 text-teal-900 border-teal-200/80'} border text-[11px] font-extrabold outline-none cursor-pointer transition">
@@ -5524,23 +5562,7 @@
                                 </button>
                             </div>
                         </div>
-                    ` : `
-                        <div class="flex items-center justify-between gap-2 mb-1.5 shrink-0">
-                            <div class="flex items-center gap-1 text-[10px] font-semibold text-slate-500 truncate min-w-0">
-                                <i data-lucide="user-check" class="w-3 h-3 text-teal-600 shrink-0"></i>
-                                <span class="truncate">Owner: <strong>${escapeHtml(activeTeacher.name)}</strong> · Slot ${ownIndex + 1} of ${MAX_AGENDAS_PER_USER}${timeLabel ? ` · Saved ${timeLabel}` : ''}</span>
-                            </div>
-                            <div class="flex items-center gap-0.5 opacity-65 group-hover/agenda:opacity-100 focus-within:opacity-100 transition shrink-0">
-                                <button type="button" data-agenda-cmd="bold" title="Bold" class="w-6 h-6 rounded-lg bg-black/5 hover:bg-black/10 text-[11px] font-black text-slate-700 flex items-center justify-center">B</button>
-                                <button type="button" data-agenda-cmd="italic" title="Italic" class="w-6 h-6 rounded-lg bg-black/5 hover:bg-black/10 text-[11px] italic font-serif font-bold text-slate-700 flex items-center justify-center">I</button>
-                                <button type="button" data-agenda-cmd="insertUnorderedList" title="Bullet List" class="w-6 h-6 rounded-lg bg-black/5 hover:bg-black/10 text-slate-700 flex items-center justify-center">
-                                    <i data-lucide="list" class="w-3.5 h-3.5"></i>
-                                </button>
-                                <button type="button" data-font-dec title="Smaller Text" class="px-1.5 h-6 rounded-lg bg-black/5 hover:bg-black/10 text-[10px] font-extrabold text-slate-700">A-</button>
-                                <button type="button" data-font-inc title="Larger Text" class="px-1.5 h-6 rounded-lg bg-black/5 hover:bg-black/10 text-[10px] font-extrabold text-slate-700">A+</button>
-                            </div>
-                        </div>
-                    `}
+                    ` : ''}
 
                     <div data-agenda-editor contenteditable="${isReadOnlyPreview ? 'false' : 'true'}"
                         class="selectable-text flex-1 w-full overflow-y-auto outline-none prose prose-slate max-w-none leading-snug ${isReadOnlyPreview ? 'text-slate-700 bg-slate-50/70 rounded-xl p-2.5 border border-slate-200/70 cursor-default' : 'text-slate-800'} [&_h2]:text-lg [&_h2]:font-extrabold [&_h2]:text-teal-800 [&_h2]:mb-1.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1.5 [&_li]:my-0.5"
@@ -5549,6 +5571,86 @@
             `;
 
             const editor = bodyEl.querySelector('[data-agenda-editor]');
+
+            if (cardEl) {
+                cardEl.querySelectorAll('.textbox-external-toolbar').forEach(tb => tb.remove());
+                if (!isReadOnlyPreview) {
+                    const toolbarEl = document.createElement('div');
+                    toolbarEl.className = `textbox-external-toolbar gap-2 px-2.5 py-1 ${isNearTop ? 'is-below' : ''}`;
+                    toolbarEl.innerHTML = `
+                        <div class="flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+                            <i data-lucide="user-check" class="w-3 h-3 text-teal-600 shrink-0"></i>
+                            <span data-agenda-owner-meta>Owner: <strong>${escapeHtml(activeTeacher.name)}</strong> · Slot ${ownIndex + 1} of ${MAX_AGENDAS_PER_USER}${timeLabel ? ` · Saved ${timeLabel}` : ''}</span>
+                        </div>
+                        <div class="w-px h-4 bg-slate-200 mx-0.5 shrink-0"></div>
+                        <div class="flex items-center gap-0.5 shrink-0">
+                            <button type="button" data-agenda-cmd="bold" title="Bold" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-[11px] font-black text-slate-700 flex items-center justify-center">B</button>
+                            <button type="button" data-agenda-cmd="italic" title="Italic" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-[11px] italic font-serif font-bold text-slate-700 flex items-center justify-center">I</button>
+                            <button type="button" data-agenda-cmd="insertUnorderedList" title="Bullet List" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center">
+                                <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-font-dec title="Smaller Text" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 text-[10px] font-extrabold text-slate-700">A-</button>
+                            <button type="button" data-font-inc title="Larger Text" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 text-[10px] font-extrabold text-slate-700">A+</button>
+                        </div>
+                    `;
+                    cardEl.appendChild(toolbarEl);
+
+                    const activateThisAgenda = () => {
+                        document.querySelectorAll('.widget-card.is-tb-active').forEach(c => {
+                            if (c !== cardEl) c.classList.remove('is-tb-active');
+                        });
+                        toolbarEl.classList.toggle('is-below', (widget.y || 0) < 108);
+                        cardEl.classList.add('is-tb-active');
+                    };
+
+                    if (!cardEl.dataset.agendaActivationBound) {
+                        cardEl.dataset.agendaActivationBound = '1';
+                        cardEl.addEventListener('pointerdown', (e) => {
+                            if (e.target.closest('[data-widget-close-btn]')) return;
+                            activateThisAgenda();
+                        });
+                    }
+
+                    editor?.addEventListener('focus', activateThisAgenda);
+                    toolbarEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+                    toolbarEl.querySelectorAll('[data-agenda-cmd]').forEach(btn => {
+                        btn.addEventListener('mousedown', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            activateThisAgenda();
+                            editor?.focus();
+                            document.execCommand(btn.getAttribute('data-agenda-cmd'), false, null);
+                            const html = editor?.innerHTML || '';
+                            ownAgendaObj.content = html;
+                            ownAgendaObj.updatedAt = new Date().toISOString();
+                            const metaEl = toolbarEl.querySelector('[data-agenda-owner-meta]');
+                            const updatedTime = formatAgendaTimestamp(ownAgendaObj.updatedAt);
+                            if (metaEl) {
+                                metaEl.innerHTML = `Owner: <strong>${escapeHtml(activeTeacher.name)}</strong> · Slot ${ownIndex + 1} of ${MAX_AGENDAS_PER_USER}${updatedTime ? ` · Saved ${updatedTime}` : ''}`;
+                            }
+                            refreshTeacherAgendaWidgets(activeTeacher.id, widget.id);
+                            scheduleWorkspaceSave();
+                        });
+                    });
+
+                    toolbarEl.querySelector('[data-font-dec]')?.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        activateThisAgenda();
+                        widget.data.fontSize = Math.max(12, widget.data.fontSize - 2);
+                        if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
+                        scheduleWorkspaceSave();
+                    });
+
+                    toolbarEl.querySelector('[data-font-inc]')?.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        activateThisAgenda();
+                        widget.data.fontSize = Math.min(34, widget.data.fontSize + 2);
+                        if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
+                        scheduleWorkspaceSave();
+                    });
+                }
+            }
 
             bodyEl.querySelector('[data-own-agenda-select]')?.addEventListener('change', (e) => {
                 e.stopPropagation();
@@ -5742,110 +5844,120 @@
                     const html = editor?.innerHTML || '';
                     ownAgendaObj.content = html;
                     ownAgendaObj.updatedAt = new Date().toISOString();
+                    const metaEl = cardEl?.querySelector('[data-agenda-owner-meta]');
+                    const updatedTime = formatAgendaTimestamp(ownAgendaObj.updatedAt);
+                    if (metaEl) {
+                        metaEl.innerHTML = `Owner: <strong>${escapeHtml(activeTeacher.name)}</strong> · Slot ${ownIndex + 1} of ${MAX_AGENDAS_PER_USER}${updatedTime ? ` · Saved ${updatedTime}` : ''}`;
+                    }
                     refreshTeacherAgendaWidgets(activeTeacher.id, widget.id);
                     scheduleWorkspaceSave();
                 };
 
                 editor?.addEventListener('input', persistOwnAgendaEdit);
-
-                bodyEl.querySelectorAll('[data-agenda-cmd]').forEach(btn => {
-                    btn.addEventListener('mousedown', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        editor?.focus();
-                        document.execCommand(btn.getAttribute('data-agenda-cmd'), false, null);
-                        persistOwnAgendaEdit();
-                    });
-                });
-
-                bodyEl.querySelector('[data-font-dec]')?.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    widget.data.fontSize = Math.max(12, widget.data.fontSize - 2);
-                    if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
-                    scheduleWorkspaceSave();
-                });
-
-                bodyEl.querySelector('[data-font-inc]')?.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    widget.data.fontSize = Math.min(34, widget.data.fontSize + 2);
-                    if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
-                    scheduleWorkspaceSave();
-                });
             }
         }
 
-        /* 6B. TEXT BOX WIDGET */
+        /* 6B. TEXT BOX WIDGET (External Floating Formatting Toolbar) */
         function renderTextBoxWidget(widget, bodyEl) {
             if (typeof widget.data.fontSize !== 'number') widget.data.fontSize = 18;
             const align = widget.data.align || 'left';
+            const cardEl = bodyEl.closest('.widget-card');
+            const isNearTop = (widget.y || 0) < 108;
 
             bodyEl.innerHTML = `
-                <div class="group/tb w-full h-full p-4 flex flex-col">
-                    <div class="flex items-center justify-between gap-1 mb-2 pb-1.5 border-b border-black/5 opacity-0 group-hover/tb:opacity-100 focus-within:opacity-100 transition-opacity duration-150 shrink-0">
-                        <div class="flex items-center gap-0.5">
-                            <button type="button" data-tb-cmd="bold" title="Bold" class="w-6 h-6 rounded-lg hover:bg-black/5 text-xs font-black text-slate-700 flex items-center justify-center">B</button>
-                            <button type="button" data-tb-cmd="italic" title="Italic" class="w-6 h-6 rounded-lg hover:bg-black/5 text-xs italic font-serif font-bold text-slate-700 flex items-center justify-center">I</button>
-                            <button type="button" data-tb-cmd="underline" title="Underline" class="w-6 h-6 rounded-lg hover:bg-black/5 text-xs underline font-bold text-slate-700 flex items-center justify-center">U</button>
-                            <button type="button" data-tb-cmd="insertUnorderedList" title="Bullet List" class="w-6 h-6 rounded-lg hover:bg-black/5 text-slate-700 flex items-center justify-center">
-                                <i data-lucide="list" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                        <div class="flex items-center gap-0.5">
-                            <button type="button" data-tb-align-btn="left" title="Align Left" class="w-6 h-6 rounded-lg ${align === 'left' ? 'bg-teal-100 text-teal-800' : 'hover:bg-black/5 text-slate-600'} flex items-center justify-center">
-                                <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button type="button" data-tb-align-btn="center" title="Align Center" class="w-6 h-6 rounded-lg ${align === 'center' ? 'bg-teal-100 text-teal-800' : 'hover:bg-black/5 text-slate-600'} flex items-center justify-center">
-                                <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button type="button" data-tb-align-btn="right" title="Align Right" class="w-6 h-6 rounded-lg ${align === 'right' ? 'bg-teal-100 text-teal-800' : 'hover:bg-black/5 text-slate-600'} flex items-center justify-center">
-                                <i data-lucide="align-right" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button type="button" data-tb-font="-2" title="Smaller Text" class="px-1.5 h-6 rounded-lg hover:bg-black/5 text-[10px] font-extrabold text-slate-700">A-</button>
-                            <button type="button" data-tb-font="2" title="Larger Text" class="px-1.5 h-6 rounded-lg hover:bg-black/5 text-[10px] font-extrabold text-slate-700">A+</button>
-                        </div>
-                    </div>
+                <div class="w-full h-full p-4 flex flex-col">
                     <div data-tb-editor contenteditable="true"
                         class="selectable-text flex-1 w-full overflow-y-auto outline-none leading-snug text-slate-800 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-1 [&_li]:my-0.5"
                         style="font-size: ${widget.data.fontSize}px; text-align: ${align};">${widget.data.content || ''}</div>
                 </div>
             `;
 
-            const editor = bodyEl.querySelector('[data-tb-editor]');
-            editor?.addEventListener('input', () => {
-                widget.data.content = editor.innerHTML;
-                scheduleWorkspaceSave();
-            });
+            if (cardEl) {
+                cardEl.querySelectorAll('.textbox-external-toolbar').forEach(tb => tb.remove());
+                const toolbarEl = document.createElement('div');
+                toolbarEl.className = `textbox-external-toolbar ${isNearTop ? 'is-below' : ''}`;
+                toolbarEl.innerHTML = `
+                    <button type="button" data-tb-cmd="bold" title="Bold" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-xs font-black text-slate-700 flex items-center justify-center">B</button>
+                    <button type="button" data-tb-cmd="italic" title="Italic" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-xs italic font-serif font-bold text-slate-700 flex items-center justify-center">I</button>
+                    <button type="button" data-tb-cmd="underline" title="Underline" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-xs underline font-bold text-slate-700 flex items-center justify-center">U</button>
+                    <button type="button" data-tb-cmd="insertUnorderedList" title="Bullet List" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+                    <button type="button" data-tb-align-btn="left" title="Align Left" class="w-6 h-6 rounded-lg ${align === 'left' ? 'bg-teal-100 text-teal-800' : 'hover:bg-slate-100 text-slate-600'} flex items-center justify-center">
+                        <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-tb-align-btn="center" title="Align Center" class="w-6 h-6 rounded-lg ${align === 'center' ? 'bg-teal-100 text-teal-800' : 'hover:bg-slate-100 text-slate-600'} flex items-center justify-center">
+                        <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-tb-align-btn="right" title="Align Right" class="w-6 h-6 rounded-lg ${align === 'right' ? 'bg-teal-100 text-teal-800' : 'hover:bg-slate-100 text-slate-600'} flex items-center justify-center">
+                        <i data-lucide="align-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+                    <button type="button" data-tb-font="-2" title="Smaller Text" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 text-[10px] font-extrabold text-slate-700">A-</button>
+                    <button type="button" data-tb-font="2" title="Larger Text" class="px-1.5 h-6 rounded-lg hover:bg-slate-100 text-[10px] font-extrabold text-slate-700">A+</button>
+                `;
+                cardEl.appendChild(toolbarEl);
 
-            bodyEl.querySelectorAll('[data-tb-cmd]').forEach(btn => {
-                btn.addEventListener('mousedown', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    editor?.focus();
-                    document.execCommand(btn.getAttribute('data-tb-cmd'), false, null);
-                    widget.data.content = editor?.innerHTML || '';
+                const activateThisTextBox = () => {
+                    document.querySelectorAll('.widget-card.is-tb-active').forEach(c => {
+                        if (c !== cardEl) c.classList.remove('is-tb-active');
+                    });
+                    toolbarEl.classList.toggle('is-below', (widget.y || 0) < 108);
+                    cardEl.classList.add('is-tb-active');
+                };
+
+                if (!cardEl.dataset.tbActivationBound) {
+                    cardEl.dataset.tbActivationBound = '1';
+                    cardEl.addEventListener('pointerdown', (e) => {
+                        if (e.target.closest('[data-widget-close-btn]')) return;
+                        activateThisTextBox();
+                    });
+                }
+
+                const editor = bodyEl.querySelector('[data-tb-editor]');
+                editor?.addEventListener('focus', activateThisTextBox);
+                editor?.addEventListener('input', () => {
+                    widget.data.content = editor.innerHTML;
                     scheduleWorkspaceSave();
                 });
-            });
 
-            bodyEl.querySelectorAll('[data-tb-align-btn]').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    widget.data.align = btn.getAttribute('data-tb-align-btn');
-                    renderTextBoxWidget(widget, bodyEl);
-                    refreshIcons();
-                    scheduleWorkspaceSave();
-                });
-            });
+                toolbarEl.addEventListener('pointerdown', (e) => e.stopPropagation());
 
-            bodyEl.querySelectorAll('[data-tb-font]').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const delta = Number(btn.getAttribute('data-tb-font')) || 0;
-                    widget.data.fontSize = Math.max(12, Math.min(48, (widget.data.fontSize || 18) + delta));
-                    if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
-                    scheduleWorkspaceSave();
+                toolbarEl.querySelectorAll('[data-tb-cmd]').forEach(btn => {
+                    btn.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        activateThisTextBox();
+                        editor?.focus();
+                        document.execCommand(btn.getAttribute('data-tb-cmd'), false, null);
+                        widget.data.content = editor?.innerHTML || '';
+                        scheduleWorkspaceSave();
+                    });
                 });
-            });
+
+                toolbarEl.querySelectorAll('[data-tb-align-btn]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        widget.data.align = btn.getAttribute('data-tb-align-btn');
+                        renderTextBoxWidget(widget, bodyEl);
+                        activateThisTextBox();
+                        refreshIcons();
+                        scheduleWorkspaceSave();
+                    });
+                });
+
+                toolbarEl.querySelectorAll('[data-tb-font]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        activateThisTextBox();
+                        const delta = Number(btn.getAttribute('data-tb-font')) || 0;
+                        widget.data.fontSize = Math.max(12, Math.min(48, (widget.data.fontSize || 18) + delta));
+                        if (editor) editor.style.fontSize = `${widget.data.fontSize}px`;
+                        scheduleWorkspaceSave();
+                    });
+                });
+            }
         }
 
         /* 7. WORK MODE & SOUND LEVEL WIDGET */
@@ -6548,6 +6660,9 @@
                 }
                 if (!e.target.closest('#widgetSettingsPopover') && !e.target.closest('[data-widget-settings-btn]')) {
                     closeWidgetSettingsPopover();
+                }
+                if (!e.target.closest('.widget-card.is-tb-active')) {
+                    document.querySelectorAll('.widget-card.is-tb-active').forEach(c => c.classList.remove('is-tb-active'));
                 }
             });
 
@@ -7846,5 +7961,5 @@
             bootImmediateWorkspace();
         });
     </script>
-
-</body></html>
+</body>
+</html>
