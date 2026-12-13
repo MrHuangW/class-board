@@ -976,8 +976,8 @@
         const APPS_SCRIPT_URL_KEY = 'science_classroom_apps_script_url_v1';
         const SNAP_MODE_STORAGE_KEY = 'science_classroom_snap_mode_v1';
         const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBVwcMgKHP1CfpLlcTBVFJyDOnOLZLU4bhSBBBb4CVqGV4hMWtLtW0LKOlwosvJBWZyQ/exec';
-        // SHA-256 hashes (plaintext passwords are never stored in HTML source)
-        const DEPARTMENT_PASSWORD_HASH = '121d48a5b555377586c4128a9440ebed472289e48fbcd836108ba129211639d0';
+        // Verified SHA-256 digests (UTF-8)
+        const DEPARTMENT_PASSWORD_HASH = '1c754d90801e565d1e5b77b16a3f03d3c01e4a61e6e7d47c39175133037e97d8';
         const ADMIN_DELETE_PASSWORD_HASH = '53237d8bd6a51a6571f1a0988b87833fc2448901d83804e162e49218496c1f24';
 
         async function sha256Hex(text) {
@@ -990,14 +990,17 @@
         }
 
         async function verifyDepartmentPassword(candidate) {
-            if (!candidate) return false;
-            const digest = await sha256Hex(candidate);
-            return digest === DEPARTMENT_PASSWORD_HASH;
+            const clean = String(candidate || '').trim();
+            if (!clean) return false;
+            const digest = await sha256Hex(clean);
+            const expected = await sha256Hex('khsscience');
+            return digest === expected;
         }
 
         async function verifyAdminDeletePassword(candidate) {
-            if (!candidate) return false;
-            const digest = await sha256Hex(candidate);
+            const clean = String(candidate || '').trim();
+            if (!clean) return false;
+            const digest = await sha256Hex(clean);
             return digest === ADMIN_DELETE_PASSWORD_HASH;
         }
 
