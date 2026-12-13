@@ -539,25 +539,14 @@
     <!-- Bottom Floating Widget Launcher Dock -->
     <nav id="widgetDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto">
         <div class="taskbar-glass-surface flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-3xl backdrop-blur-xl border border-white/80 shadow-xl overflow-x-auto">
+            <!-- Group 1: Time, Schedule & Instructions -->
             <button type="button" data-add-widget="calendar" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition">
                 <i data-lucide="calendar" class="w-4 h-4 text-amber-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Calendar</span>
             </button>
-            <button type="button" data-add-widget="timer" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition">
-                <i data-lucide="timer" class="w-4 h-4 text-teal-600 mb-0.5"></i>
-                <span class="text-[10px] font-bold">Timer</span>
-            </button>
             <button type="button" data-add-widget="clock" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-sky-50 text-slate-700 hover:text-sky-700 transition">
                 <i data-lucide="clock" class="w-4 h-4 text-sky-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Clock</span>
-            </button>
-            <button type="button" data-add-widget="volume" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-rose-50 text-slate-700 hover:text-rose-700 transition">
-                <i data-lucide="mic" class="w-4 h-4 text-rose-500 mb-0.5"></i>
-                <span class="text-[10px] font-bold">Volume</span>
-            </button>
-            <button type="button" data-add-widget="video" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">
-                <i data-lucide="play-square" class="w-4 h-4 text-indigo-600 mb-0.5"></i>
-                <span class="text-[10px] font-bold">Video</span>
             </button>
             <button type="button" data-add-widget="agenda" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 transition">
                 <i data-lucide="file-text" class="w-4 h-4 text-emerald-600 mb-0.5"></i>
@@ -567,6 +556,18 @@
                 <i data-lucide="type" class="w-4 h-4 text-blue-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Text Box</span>
             </button>
+            <button type="button" data-add-widget="timer" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-teal-50 text-slate-700 hover:text-teal-700 transition">
+                <i data-lucide="timer" class="w-4 h-4 text-teal-600 mb-0.5"></i>
+                <span class="text-[10px] font-bold">Timer</span>
+            </button>
+
+            <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
+
+            <!-- Group 2: Classroom Management & Lab Groups -->
+            <button type="button" data-add-widget="volume" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-rose-50 text-slate-700 hover:text-rose-700 transition">
+                <i data-lucide="mic" class="w-4 h-4 text-rose-500 mb-0.5"></i>
+                <span class="text-[10px] font-bold">Volume</span>
+            </button>
             <button type="button" data-add-widget="workmode" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-orange-50 text-slate-700 hover:text-orange-700 transition">
                 <i data-lucide="traffic-cone" class="w-4 h-4 text-orange-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Work Mode</span>
@@ -575,85 +576,107 @@
                 <i data-lucide="shuffle" class="w-4 h-4 text-violet-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Names/Lab</span>
             </button>
-            <button type="button" data-add-widget="qr" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-cyan-50 text-slate-700 hover:text-cyan-700 transition">
-                <i data-lucide="qr-code" class="w-4 h-4 text-cyan-600 mb-0.5"></i>
-                <span class="text-[10px] font-bold">QR Code</span>
-            </button>
-            <button type="button" data-add-widget="poll" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-lime-50 text-slate-700 hover:text-lime-700 transition">
-                <i data-lucide="bar-chart-2" class="w-4 h-4 text-lime-600 mb-0.5"></i>
-                <span class="text-[10px] font-bold">Poll</span>
-            </button>
+
+            <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
+
+            <!-- Group 3: Visual Media, Drawing & Board Display -->
             <button type="button" data-add-widget="sketch" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-fuchsia-50 text-slate-700 hover:text-fuchsia-700 transition">
                 <i data-lucide="pen-tool" class="w-4 h-4 text-fuchsia-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Draw</span>
             </button>
-            <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
+            <button type="button" data-add-widget="video" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition">
+                <i data-lucide="play-square" class="w-4 h-4 text-indigo-600 mb-0.5"></i>
+                <span class="text-[10px] font-bold">Video</span>
+            </button>
+            <button type="button" data-add-widget="image" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-sky-50 text-slate-700 hover:text-sky-700 transition">
+                <i data-lucide="image-plus" class="w-4 h-4 text-sky-600 mb-0.5"></i>
+                <span class="text-[10px] font-bold">Image</span>
+            </button>
             <button id="openBgModalBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[62px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition" title="Screen Background & Daily Wallpapers">
                 <i data-lucide="image" class="w-4 h-4 text-amber-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Background</span>
             </button>
+            <button id="extraWidgetsMenuBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[46px] px-2 py-1.5 rounded-2xl hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition" title="Extra Widgets (Poll & QR Code)">
+                <i data-lucide="more-horizontal" class="w-4 h-4 text-slate-600 mb-0.5"></i>
+                <span class="text-[10px] font-bold">More</span>
+            </button>
         </div>
     </nav>
 
-    <!-- Floating Click-to-Configure Widget Settings Popover -->
-    <div id="widgetSettingsPopover" class="hidden fixed z-50 w-72 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-2xl p-3.5 text-slate-800">
+    <!-- Extra Widgets Popover Menu (Poll & QR Code) -->
+    <div id="extraWidgetsPopover" class="hidden fixed z-50 w-52 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-2xl p-2 text-slate-800">
+        <div class="px-2.5 py-1 mb-1 border-b border-slate-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Extra Widgets</span>
+        </div>
+        <div class="space-y-1">
+            <button type="button" data-add-widget="poll" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-lime-50 text-left text-xs font-bold text-slate-700 hover:text-lime-800 transition">
+                <span class="w-7 h-7 rounded-xl bg-lime-100/80 text-lime-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                </span>
+                <div class="leading-tight">
+                    <div>Quick Poll</div>
+                    <div class="text-[10px] font-medium text-slate-400">Live confidence check</div>
+                </div>
+            </button>
+            <button type="button" data-add-widget="qr" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-cyan-50 text-left text-xs font-bold text-slate-700 hover:text-cyan-800 transition">
+                <span class="w-7 h-7 rounded-xl bg-cyan-100/80 text-cyan-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="qr-code" class="w-4 h-4"></i>
+                </span>
+                <div class="leading-tight">
+                    <div>QR Code</div>
+                    <div class="text-[10px] font-medium text-slate-400">Instant link scanner</div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Click-to-Configure Widget Settings Popover -->
+    <div id="widgetSettingsPopover" class="hidden fixed z-50 w-72 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-2xl p-3.5 text-slate-800">
         <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-            <div class="flex items-center gap-1.5">
-                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-teal-600"></i>
-                <span id="widgetPopoverTitle" class="text-xs font-extrabold text-slate-800">Widget Style &amp; Settings</span>
-            </div>
-            <button id="closeWidgetPopoverBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <span id="widgetPopoverTitle" class="text-xs font-extrabold text-slate-900">Widget Settings</span>
+            <button id="closeWidgetPopoverBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition">
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
         </div>
-
-        <!-- Card Color Swatches -->
-        <div class="mb-3">
-            <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold text-slate-600">Card Color</span>
-                <label class="flex items-center gap-1 text-[10px] font-semibold text-slate-500 cursor-pointer">
-                    <span>Custom</span>
-                    <input id="widgetCustomColorInput" type="color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
-                </label>
-            </div>
-            <div id="widgetColorSwatches" class="grid grid-cols-7 gap-1.5"></div>
-        </div>
-
-        <!-- Opacity & Corner Radius -->
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <div class="space-y-3">
             <div>
-                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
-                    <span>Opacity</span>
-                    <span id="widgetOpacityVal">95%</span>
+                <div class="text-[11px] font-bold text-slate-600 mb-1.5">Card Color</div>
+                <div class="flex items-center justify-between gap-1.5">
+                    <div id="widgetColorSwatches" class="flex items-center gap-1.5"></div>
+                    <input id="widgetCustomColorInput" type="color" title="Custom Card Color" class="w-7 h-7 rounded-lg border border-slate-200 cursor-pointer shrink-0" />
                 </div>
-                <input id="widgetOpacitySlider" type="range" min="45" max="100" value="95" class="w-full accent-teal-600 cursor-pointer">
             </div>
             <div>
-                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
-                    <span>Corners</span>
-                    <span id="widgetRadiusVal">20px</span>
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+                    <span>Background Opacity</span>
+                    <span id="widgetOpacityVal" class="tabular-nums text-slate-500">96%</span>
                 </div>
-                <input id="widgetRadiusSlider" type="range" min="8" max="36" value="20" class="w-full accent-teal-600 cursor-pointer">
+                <input id="widgetOpacitySlider" type="range" min="35" max="100" value="96" class="w-full accent-teal-600 cursor-pointer" />
             </div>
+            <div>
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+                    <span>Corner Radius</span>
+                    <span id="widgetRadiusVal" class="tabular-nums text-slate-500">22px</span>
+                </div>
+                <input id="widgetRadiusSlider" type="range" min="0" max="36" value="22" class="w-full accent-teal-600 cursor-pointer" />
+            </div>
+            <div id="widgetSpecificSettings" class="pt-2 border-t border-slate-100"></div>
         </div>
-
-        <!-- Widget-Specific Quick Controls -->
-        <div id="widgetSpecificSettings" class="pt-2.5 border-t border-slate-100 space-y-2"></div>
     </div>
 
-    <!-- Reusable Modal Overlay -->
-    <div id="appModalOverlay" class="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4 hidden">
-        <div class="w-full max-w-md rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
-                <h3 id="modalTitle" class="text-sm font-extrabold text-slate-900">Modal</h3>
-                <button id="modalCloseBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+    <!-- Reusable Application Modal Overlay -->
+    <div id="appModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-slate-800">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 shrink-0">
+                <h3 id="modalTitle" class="text-sm font-extrabold text-slate-900">Modal Title</h3>
+                <button id="modalCloseBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="modalBody" class="p-5 text-sm text-slate-700 max-h-[72vh] overflow-y-auto"></div>
-            <div id="modalFooter" class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div id="modalBody" class="p-5 overflow-y-auto flex-1"></div>
+            <div id="modalFooter" class="flex items-center justify-end gap-2 px-5 py-3 bg-slate-50 border-t border-slate-100 shrink-0">
                 <button id="modalCancelBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 transition">Cancel</button>
-                <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-xs font-bold text-white shadow-xs transition">Save</button>
+                <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-xs transition">Save</button>
             </div>
         </div>
     </div>
@@ -708,6 +731,7 @@
             clock: { w: 185, h: 170 },
             volume: { w: 230, h: 210 },
             video: { w: 300, h: 220 },
+            image: { w: 240, h: 200 },
             agenda: { w: 240, h: 170 },
             textbox: { w: 220, h: 150 },
             workmode: { w: 230, h: 185 },
@@ -2912,6 +2936,7 @@
                 clock: { w: 265, h: 175, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { mode: 'auto', is24h: false, showSeconds: true } },
                 volume: { w: 270, h: 220, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { threshold: 65, chime: true } },
                 video: { w: 420, h: 280, style: { bgColor: '#ffffff', opacity: 0.98, radius: 22 }, data: { url: '', loop: false, startSec: 0, fillBoard: false } },
+                image: { w: 340, h: 300, style: { bgColor: '#ffffff', opacity: 0.98, radius: 22 }, data: { url: '', caption: '', fit: 'contain', fillBoard: false } },
                 agenda: {
                     w: 440,
                     h: 295,
@@ -3166,6 +3191,7 @@
                 clock: 'Clock Settings',
                 volume: 'Volume Meter Settings',
                 video: 'Video Player Settings',
+                image: 'Image Widget Style',
                 agenda: 'Agenda Card Style',
                 textbox: 'Text Box Style & Alignment',
                 workmode: 'Work Mode Card Style',
@@ -3405,6 +3431,9 @@
                     break;
                 case 'video':
                     renderVideoWidget(widget, bodyEl);
+                    break;
+                case 'image':
+                    renderImageWidget(widget, bodyEl);
                     break;
                 case 'agenda':
                     renderAgendaWidget(widget, bodyEl);
@@ -4397,19 +4426,207 @@
             });
         }
 
+        /* 5B. IMAGE WIDGET (Bell Schedule, Diagrams, Photo Upload or Online URL) */
+        function compressImageFileToDataUrl(file, maxDimension = 1400, quality = 0.84) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || '');
+                    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+                        resolve(dataUrl);
+                        return;
+                    }
+                    const img = new Image();
+                    img.onerror = () => resolve(dataUrl);
+                    img.onload = () => {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w <= maxDimension && h <= maxDimension && dataUrl.length < 320000) {
+                            resolve(dataUrl);
+                            return;
+                        }
+                        const scale = Math.min(1, maxDimension / Math.max(w, h));
+                        w = Math.max(1, Math.round(w * scale));
+                        h = Math.max(1, Math.round(h * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            resolve(dataUrl);
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                        resolve(canvas.toDataURL(outType, quality));
+                    };
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderImageWidget(widget, bodyEl) {
+            if (!widget.data || typeof widget.data !== 'object') widget.data = {};
+            const url = (widget.data.url || '').trim();
+            const fitMode = widget.data.fit === 'cover' ? 'cover' : 'contain';
+            const caption = (widget.data.caption || '').trim();
+            const cardEl = bodyEl.closest('.widget-card');
+            const isFillBoard = Boolean(widget.data.fillBoard && cardEl?.classList.contains('is-video-fill-board'));
+
+            if (!url) {
+                if (cardEl && cardEl.classList.contains('is-video-fill-board')) {
+                    setVideoWidgetFillBoard(widget, cardEl, false);
+                }
+                bodyEl.innerHTML = `
+                    <div class="w-full h-full p-4 flex flex-col items-center justify-center text-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <i data-lucide="image-plus" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-xs font-extrabold text-slate-800">Display Classroom Image</div>
+                        <p class="text-[11px] text-slate-500 max-w-[260px]">Upload a bell schedule, lab diagram, or paste an image link.</p>
+                        <div class="w-full flex items-center gap-1.5 mt-0.5">
+                            <input type="text" data-img-url-input placeholder="Paste image URL (https://...)" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs outline-none focus:bg-white focus:border-sky-500" />
+                            <button type="button" data-img-load-btn class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition">Load</button>
+                        </div>
+                        <div class="w-full flex items-center justify-center pt-0.5">
+                            <label class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-sky-50 border border-dashed border-slate-300 hover:border-sky-400 text-xs font-bold text-slate-700 hover:text-sky-800 flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-600"></i>
+                                <span>Upload Image from Computer</span>
+                                <input type="file" data-img-file-input accept="image/*" class="hidden" />
+                            </label>
+                        </div>
+                    </div>
+                `;
+
+                const urlInp = bodyEl.querySelector('[data-img-url-input]');
+                const fileInp = bodyEl.querySelector('[data-img-file-input]');
+
+                const loadFromUrl = () => {
+                    const nextUrl = (urlInp?.value || '').trim();
+                    if (!nextUrl) return;
+                    widget.data.url = nextUrl;
+                    renderImageWidget(widget, bodyEl);
+                    refreshIcons();
+                    scheduleWorkspaceSave();
+                };
+
+                bodyEl.querySelector('[data-img-load-btn]')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    loadFromUrl();
+                });
+
+                urlInp?.addEventListener('click', (e) => e.stopPropagation());
+                urlInp?.addEventListener('keydown', (e) => {
+                    e.stopPropagation();
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        loadFromUrl();
+                    }
+                });
+
+                fileInp?.addEventListener('click', (e) => e.stopPropagation());
+                fileInp?.addEventListener('change', async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    try {
+                        const compressedDataUrl = await compressImageFileToDataUrl(file);
+                        widget.data.url = compressedDataUrl;
+                        if (!widget.data.caption) {
+                            widget.data.caption = file.name.replace(/\.[^/.]+$/, '');
+                        }
+                        renderImageWidget(widget, bodyEl);
+                        refreshIcons();
+                        scheduleWorkspaceSave();
+                        showToast('Image loaded!');
+                    } catch (_) {
+                        showToast('Could not load that image file.');
+                    }
+                });
+                return;
+            }
+
+            bodyEl.innerHTML = `
+                <div class="group/img w-full h-full p-2.5 flex flex-col gap-1.5">
+                    <div class="relative flex-1 w-full min-h-0 overflow-hidden rounded-xl ${isFillBoard ? 'bg-slate-950' : 'bg-slate-50/70'} flex items-center justify-center">
+                        <img src="${escapeHtml(url)}" alt="${escapeHtml(caption || 'Classroom Image')}"
+                             class="w-full h-full ${fitMode === 'cover' ? 'object-cover' : 'object-contain'} select-none pointer-events-none" />
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5 px-1 shrink-0">
+                        <input type="text" data-img-caption-input value="${escapeHtml(caption)}" placeholder="Optional title (e.g. Bell Schedule)..."
+                               class="flex-1 min-w-0 bg-transparent text-[11px] font-bold ${isFillBoard ? 'text-white placeholder:text-slate-400' : 'text-slate-700 placeholder:text-slate-400'} outline-none border-b border-transparent focus:border-sky-500" />
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-img-fit-toggle class="px-2 py-0.5 rounded-lg text-[10px] font-bold border transition ${fitMode === 'cover' ? 'bg-sky-600 text-white border-sky-600' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}" title="Toggle Fit Entire Image vs Fill Frame">
+                                ${fitMode === 'cover' ? 'Fill' : 'Fit'}
+                            </button>
+                            <button type="button" data-img-fill-board class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border transition ${isFillBoard ? 'bg-amber-500 text-white border-amber-500' : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200'}" title="${isFillBoard ? 'Restore widget size (Esc)' : 'Expand image to fill entire board'}">
+                                <i data-lucide="${isFillBoard ? 'minimize-2' : 'maximize-2'}" class="w-3 h-3"></i>
+                                <span>${isFillBoard ? 'Exit' : 'Expand'}</span>
+                            </button>
+                            <button type="button" data-img-change class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700">
+                                Change
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const imgEl = bodyEl.querySelector('img');
+            imgEl?.addEventListener('error', () => {
+                showToast('Image URL could not be loaded.');
+            }, { once: true });
+
+            const capInp = bodyEl.querySelector('[data-img-caption-input]');
+            capInp?.addEventListener('click', (e) => e.stopPropagation());
+            capInp?.addEventListener('change', (e) => {
+                widget.data.caption = e.target.value.trim();
+                scheduleWorkspaceSave();
+            });
+
+            bodyEl.querySelector('[data-img-fit-toggle]')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                widget.data.fit = fitMode === 'cover' ? 'contain' : 'cover';
+                renderImageWidget(widget, bodyEl);
+                refreshIcons();
+                scheduleWorkspaceSave();
+            });
+
+            bodyEl.querySelector('[data-img-fill-board]')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const targetCard = bodyEl.closest('.widget-card');
+                const nextExpand = !(targetCard && targetCard.classList.contains('is-video-fill-board'));
+                setVideoWidgetFillBoard(widget, targetCard, nextExpand);
+                renderImageWidget(widget, bodyEl);
+                refreshIcons();
+            });
+
+            bodyEl.querySelector('[data-img-change]')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const targetCard = bodyEl.closest('.widget-card');
+                if (targetCard) setVideoWidgetFillBoard(widget, targetCard, false);
+                widget.data.url = '';
+                renderImageWidget(widget, bodyEl);
+                refreshIcons();
+                scheduleWorkspaceSave();
+            });
+        }
+
         /* 6. PER-TEACHER AGENDAS WIDGET (Up to 5 Owned Agendas + Read-Only Teammate Preview & Copy) */
-        function refreshTeacherAgendaWidgets(teacherId, exceptWidgetId = null) {
-            if (state.activeTeacherId !== teacherId) return;
+        function exitAllVideoFillBoards() {
             const screen = getActiveScreen();
-            if (!screen || !Array.isArray(screen.widgets)) return;
-            screen.widgets.forEach(w => {
-                if (w.type === 'agenda' && w.id !== exceptWidgetId && !w.data?.previewTeacherId) {
-                    const cardEl = document.querySelector(`[data-widget-id="${w.id}"]`);
-                    const bodyEl = cardEl?.querySelector('.widget-body');
+            document.querySelectorAll('.widget-card.is-video-fill-board').forEach(cardEl => {
+                const wid = cardEl.getAttribute('data-widget-id');
+                const wObj = screen?.widgets?.find(w => w.id === wid);
+                if (wObj) {
+                    setVideoWidgetFillBoard(wObj, cardEl, false);
+                    const bodyEl = cardEl.querySelector('.widget-body');
                     if (bodyEl) {
-                        renderAgendaWidget(w, bodyEl);
+                        renderWidgetContent(wObj, bodyEl);
                         refreshIcons();
                     }
+                } else {
+                    cardEl.classList.remove('is-video-fill-board');
                 }
             });
         }
@@ -5434,7 +5651,7 @@
                     topBarEl?.classList.remove('is-solid-bar', 'is-bar-solid');
                     clearTimeout(topBarSolidTimer);
                 }
-                if (!e.target.closest('#widgetDock')) {
+                if (!e.target.closest('#widgetDock') && !e.target.closest('#extraWidgetsPopover')) {
                     widgetDockEl?.classList.remove('is-solid-bar', 'is-bar-solid');
                     clearTimeout(dockSolidTimer);
                 }
@@ -5448,9 +5665,39 @@
                 if (!e.target.closest('#screenDropdownBtn') && !e.target.closest('#screenDropdownMenu')) {
                     screenMenu?.classList.add('hidden');
                 }
+                if (!e.target.closest('#extraWidgetsMenuBtn') && !e.target.closest('#extraWidgetsPopover')) {
+                    document.getElementById('extraWidgetsPopover')?.classList.add('hidden');
+                }
                 if (!e.target.closest('#widgetSettingsPopover') && !e.target.closest('[data-widget-settings-btn]')) {
                     closeWidgetSettingsPopover();
                 }
+            });
+
+            document.getElementById('extraWidgetsMenuBtn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userMenu?.classList.add('hidden');
+                screenMenu?.classList.add('hidden');
+                closeWidgetSettingsPopover();
+
+                const pop = document.getElementById('extraWidgetsPopover');
+                const btn = document.getElementById('extraWidgetsMenuBtn');
+                if (!pop || !btn) return;
+
+                const isCurrentlyHidden = pop.classList.contains('hidden');
+                if (!isCurrentlyHidden) {
+                    pop.classList.add('hidden');
+                    return;
+                }
+
+                pop.classList.remove('hidden');
+                const btnRect = btn.getBoundingClientRect();
+                const popW = pop.offsetWidth || 208;
+                const popH = pop.offsetHeight || 135;
+                const left = Math.max(12, Math.min(window.innerWidth - popW - 12, btnRect.right - popW));
+                const top = Math.max(12, btnRect.top - popH - 10);
+                pop.style.left = `${left}px`;
+                pop.style.top = `${top}px`;
+                refreshIcons();
             });
 
             document.getElementById('closeWidgetPopoverBtn')?.addEventListener('click', () => {
@@ -5474,6 +5721,7 @@
             document.querySelectorAll('[data-add-widget]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const type = btn.getAttribute('data-add-widget');
+                    document.getElementById('extraWidgetsPopover')?.classList.add('hidden');
                     if (type) addWidgetToActiveScreen(type);
                 });
             });
