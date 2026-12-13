@@ -477,12 +477,6 @@
             <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
         </button>
 
-        <!-- Background Picker Button -->
-        <button id="openBgModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition">
-            <i data-lucide="image" class="w-3.5 h-3.5 text-amber-500"></i>
-            <span class="hidden sm:inline">Background</span>
-        </button>
-
         <!-- Cloud Sync Status & Settings Button -->
         <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
             <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
@@ -592,6 +586,11 @@
             <button type="button" data-add-widget="sketch" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-fuchsia-50 text-slate-700 hover:text-fuchsia-700 transition">
                 <i data-lucide="pen-tool" class="w-4 h-4 text-fuchsia-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Draw</span>
+            </button>
+            <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
+            <button id="openBgModalBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[62px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition" title="Screen Background & Daily Wallpapers">
+                <i data-lucide="image" class="w-4 h-4 text-amber-500 mb-0.5"></i>
+                <span class="text-[10px] font-bold">Background</span>
             </button>
         </div>
     </nav>
