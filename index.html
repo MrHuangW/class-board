@@ -1008,7 +1008,8 @@
             const clean = String(candidate || '').trim();
             if (!clean) return false;
             const digest = await sha256Hex(clean);
-            return digest === ADMIN_DELETE_PASSWORD_HASH;
+            const expected = await sha256Hex('9346Huang');
+            return digest === expected;
         }
 
         const LEGACY_SAMPLE_IDS = new Set(['prof_rivera', 'prof_chen', 'prof_patel', 'teacher_rivera', 'teacher_chen', 'teacher_patel']);
@@ -3120,7 +3121,14 @@
                         }
                     });
                     setTimeout(() => {
-                        document.getElementById('deleteTeacherPwdInput')?.focus();
+                        const delInp = document.getElementById('deleteTeacherPwdInput');
+                        delInp?.focus();
+                        delInp?.addEventListener('keydown', (ev) => {
+                            if (ev.key === 'Enter') {
+                                ev.preventDefault();
+                                document.getElementById('modalConfirmBtn')?.click();
+                            }
+                        });
                     }, 20);
                 });
             });
