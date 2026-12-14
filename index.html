@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Science Team Classroom Board</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
         * {
             box-sizing: border-box;
@@ -183,14 +183,14 @@
         .textbox-external-toolbar.agenda-external-toolbar {
             flex-direction: column;
             align-items: stretch;
-            gap: 4px;
-            padding: 4px 6px;
+            gap: 5px;
+            padding: 6px 8px;
             min-width: max-content;
-            max-width: min(460px, 92vw);
+            max-width: min(560px, 92vw);
         }
         .textbox-external-toolbar.is-below {
             bottom: auto;
-            top: calc(100% + 8px);
+            top: calc(100% + 10px);
             transform: translateY(-4px);
         }
         .widget-card.is-tb-active .textbox-external-toolbar,
@@ -317,9 +317,16 @@
             border-radius: 9999px;
         }
 
-        /* Taskbars Hide / Show Transitions */
+        /* Taskbars & Widgets Hide / Show Transitions */
         #topBar, #widgetDock, #bottomRightControls, #bottomLeftControls {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+        }
+        #widgetsLayer {
+            transition: opacity 0.22s ease;
+        }
+        body.widgets-hidden #widgetsLayer {
+            opacity: 0;
+            pointer-events: none !important;
         }
         body.bars-hidden #topBar {
             transform: translateY(calc(-100% - 20px));
@@ -492,7 +499,7 @@
 </head>
 <body class="theme-daylight-sky text-slate-800">
     <!-- Main Board Canvas -->
-    <div id="boardCanvas" class="relative w-full h-full overflow-hidden bg-cover bg-center transition-all duration-300 theme-daylight-sky" style="background-size: cover; background-position: center center; background-repeat: no-repeat;">
+    <div id="boardCanvas" class="relative w-full h-full overflow-hidden bg-cover bg-center transition-all duration-300">
         <!-- Ad-Free Video Background Layer (z-index: 0, behind all widgets) -->
         <div id="bgVideoLayer" class="hidden"></div>
         <!-- Widgets Mount Layer -->
@@ -516,16 +523,16 @@
             <!-- User / Teacher Select Dropdown -->
             <div class="relative">
                 <button id="userDropdownBtn" type="button" class="taskbar-glass-surface flex items-center gap-2 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm transition text-left">
-                    <span id="activeUserAvatar" class="w-6 h-6 rounded-full bg-slate-600 text-white font-bold text-xs flex items-center justify-center shrink-0">LB</span>
+                    <span id="activeUserAvatar" class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0">MH</span>
                     <div class="leading-none">
-                        <div id="activeUserName" class="text-xs font-bold text-slate-900">Local Board</div>
-                        <div id="activeUserSubject" class="text-[10px] text-teal-700 font-semibold mt-0.5">Local Guest · Click to Unlock</div>
+                        <div id="activeUserName" class="text-xs font-bold text-slate-900">Mr. Huang</div>
+                        <div id="activeUserSubject" class="text-[10px] text-teal-700 font-semibold mt-0.5">Biology</div>
                     </div>
                     <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500 ml-0.5"></i>
                 </button>
 
                 <!-- Teacher Dropdown Menu -->
-                <div id="userDropdownMenu" class="absolute left-0 mt-2 w-72 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-xl p-3 z-50 hidden">
+                <div id="userDropdownMenu" class="hidden absolute left-0 mt-2 w-72 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-xl p-3 z-50">
                     <div class="flex items-center justify-between px-1 pb-2 mb-1.5 border-b border-slate-100">
                         <span class="text-[10px] font-extrabold tracking-wider uppercase text-slate-400">Science Team Profiles</span>
                         <span class="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">SHARED</span>
@@ -553,7 +560,7 @@
             <div class="relative">
                 <button id="screenDropdownBtn" type="button" class="taskbar-glass-surface flex items-center gap-2 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm transition">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-teal-600 shrink-0"></i>
-                    <span id="activeScreenName" class="text-xs font-bold text-slate-800 max-w-[150px] sm:max-w-[210px] truncate">Local Classroom Board</span>
+                    <span id="activeScreenName" class="text-xs font-bold text-slate-800 max-w-[150px] sm:max-w-[210px] truncate">1st Period - Daily Warm-Up</span>
                     <span id="screenCountBadge" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-slate-100/90 text-slate-700">1/7</span>
                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500"></i>
                 </button>
@@ -587,29 +594,34 @@
     <!-- Bottom-Left Cloud Sync / Staff Unlock Control -->
     <div id="bottomLeftControls" class="fixed bottom-3 left-3 z-50 flex items-center gap-2 pointer-events-auto">
         <button id="openSyncModalBtn" type="button" class="taskbar-glass-surface flex items-center gap-1.5 px-3 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Google Apps Script Cloud Sync">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span id="syncStatusText" class="hidden sm:inline">Staff Unlock</span>
-            <i data-lucide="lock" id="syncStatusIcon" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="syncStatusText" class="hidden sm:inline">Syncing...</span>
+            <i id="syncStatusIcon" data-lucide="cloud" class="w-3.5 h-3.5 text-sky-600"></i>
         </button>
     </div>
 
     <!-- Bottom-Right Smartboard Action Controls -->
     <div id="bottomRightControls" class="fixed bottom-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 pointer-events-auto">
-        <!-- Toggleable Snap Alignment Button -->
+        <!-- Toggleable Snap Alignment Button (Far Left of Bottom-Right Cluster) -->
         <button id="snapModeToggleBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-teal-700 transition ring-2 ring-teal-500/45" title="Snap Mode: ON (Click to turn off)">
-            <i data-lucide="magnet" id="snapModeIcon" class="w-3.5 h-3.5 text-teal-600"></i>
+            <i id="snapModeIcon" data-lucide="magnet" class="w-3.5 h-3.5 text-teal-600"></i>
         </button>
 
-        <!-- Video Background Audio Mute/Unmute Chip -->
+        <!-- Video Background Audio Mute/Unmute Chip (shown when video bg is active) -->
         <button id="bgVideoMuteChipBtn" type="button" class="taskbar-glass-surface hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Toggle Background Video Audio">
-            <i data-lucide="volume-x" id="bgVideoMuteIcon" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <i id="bgVideoMuteIcon" data-lucide="volume-x" class="w-3.5 h-3.5 text-indigo-600"></i>
             <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
         </button>
 
         <!-- Fullscreen / Exit Fullscreen Toggle -->
         <button id="fullscreenToggleBtn" type="button" title="Toggle Fullscreen (Shortcut: F)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white shadow-sm text-xs font-bold transition">
-            <i data-lucide="maximize-2" id="fullscreenIcon" class="w-3.5 h-3.5"></i>
+            <i id="fullscreenIcon" data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
             <span id="fullscreenLabel">Fullscreen</span>
+        </button>
+
+        <!-- Hide / Show All Widgets Toggle (Lower Right Corner) -->
+        <button id="toggleWidgetsVisibilityBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-slate-700 hover:text-teal-700 transition" title="Hide All Widgets (Shortcut: H)">
+            <i id="toggleWidgetsVisibilityIcon" data-lucide="panels-top-left" class="w-3.5 h-3.5"></i>
         </button>
     </div>
 
@@ -620,25 +632,25 @@
         <kbd class="ml-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-extrabold text-slate-500">B</kbd>
     </button>
 
-    <!-- Floating Background Video Control Pill -->
+    <!-- Floating Background Video Control Pill (Elevated Bottom-Left when Video BG is active) -->
     <div id="bgVideoControlsBar" class="hidden fixed left-3 z-50 flex-wrap items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-white shadow-xl text-xs font-bold text-slate-700 pointer-events-auto max-w-[94vw]">
         <button id="bgVidPlayPauseBtn" type="button" class="flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition shrink-0" title="Play / Pause Background Video (Shortcut: K)">
-            <i data-lucide="pause" id="bgVidPlayPauseIcon" class="w-3.5 h-3.5"></i>
+            <i id="bgVidPlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
         </button>
 
         <!-- Timeline Scrub Slider + Timecode -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-100/90 border border-slate-200/70">
             <span id="bgVidCurrentTime" class="text-[10px] font-extrabold text-slate-600 tabular-nums w-8 text-right">0:00</span>
-            <input id="bgVidScrubSlider" type="range" min="0" max="1000" value="0" class="w-24 sm:w-36 accent-indigo-600 cursor-pointer h-1.5" title="Scrub Background Video Timeline">
+            <input id="bgVidScrubSlider" type="range" min="0" max="1000" value="0" class="w-24 sm:w-36 accent-indigo-600 cursor-pointer h-1.5" title="Scrub Background Video Timeline" />
             <span id="bgVidDurationTime" class="text-[10px] font-extrabold text-slate-500 tabular-nums w-8">0:00</span>
         </div>
 
         <!-- Volume Slider (0% - 100%) + Click-to-Mute Speaker Icon -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-100/90 border border-slate-200/70">
             <button id="bgVidMuteBtn" type="button" class="text-indigo-600 hover:text-indigo-800 transition shrink-0" title="Mute / Unmute">
-                <i data-lucide="volume-x" id="bgVidMuteIcon" class="w-3.5 h-3.5"></i>
+                <i id="bgVidMuteIcon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
             </button>
-            <input id="bgVidVolumeSlider" type="range" min="0" max="100" value="0" class="w-16 sm:w-20 accent-indigo-600 cursor-pointer h-1.5" title="Background Video Volume (0%–100%)">
+            <input id="bgVidVolumeSlider" type="range" min="0" max="100" value="0" class="w-16 sm:w-20 accent-indigo-600 cursor-pointer h-1.5" title="Background Video Volume (0%–100%)" />
             <span id="bgVidVolumeLabel" class="text-[10px] font-extrabold text-slate-600 tabular-nums w-7 text-right">0%</span>
         </div>
 
@@ -646,7 +658,7 @@
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         </button>
         <button id="bgVidDimToggleBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="Toggle Readability Dim Overlay">
-            <i data-lucide="sun-dim" id="bgVidDimIcon" class="w-3.5 h-3.5"></i>
+            <i id="bgVidDimIcon" data-lucide="sun-dim" class="w-3.5 h-3.5"></i>
         </button>
         <button id="bgVidChangeBtn" type="button" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition shrink-0" title="Change Background Video">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
@@ -655,9 +667,9 @@
 
     <!-- Bottom Floating Widget Launcher Dock -->
     <nav id="widgetDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto">
-        <!-- Upper-Right Corner Hide Taskbars Button -->
-        <button id="hideBarsBtn" type="button" class="absolute -top-2.5 -right-2 z-20 flex items-center justify-center w-6 h-6 rounded-full bg-white hover:bg-teal-50 border border-slate-200 shadow-md text-slate-600 hover:text-teal-700 transition" title="Hide Taskbars (Shortcut: B)">
-            <i data-lucide="eye-off" class="w-3 h-3"></i>
+        <!-- Upper-Right Floating Hide Taskbars Button -->
+        <button id="hideBarsBtn" type="button" class="absolute -top-3 -right-2.5 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-white/95 hover:bg-teal-50 text-teal-700 hover:text-teal-800 border border-slate-200/90 shadow-md transition" title="Hide Taskbars (Shortcut: B)">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
         </button>
         <div class="taskbar-glass-surface flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-3xl backdrop-blur-xl border border-white/80 shadow-xl overflow-x-auto">
             <!-- Group 1: Time, Schedule & Instructions -->
@@ -713,11 +725,11 @@
                 <i data-lucide="image-plus" class="w-4 h-4 text-sky-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Image</span>
             </button>
-            <button id="openBgModalBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[62px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition" title="Screen Background &amp; Daily Wallpapers">
+            <button id="openBgModalBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[62px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition" title="Screen Background & Daily Wallpapers">
                 <i data-lucide="image" class="w-4 h-4 text-amber-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Background</span>
             </button>
-            <button id="extraWidgetsMenuBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[46px] px-2 py-1.5 rounded-2xl hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition" title="Extra Widgets (Poll &amp; QR Code)">
+            <button id="extraWidgetsMenuBtn" type="button" class="dock-btn group flex flex-col items-center justify-center min-w-[46px] px-2 py-1.5 rounded-2xl hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition" title="Extra Widgets (Poll & QR Code)">
                 <i data-lucide="more-horizontal" class="w-4 h-4 text-slate-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">More</span>
             </button>
@@ -764,7 +776,7 @@
                 <div class="text-[11px] font-bold text-slate-600 mb-1.5">Card Color</div>
                 <div class="flex items-center justify-between gap-1.5">
                     <div id="widgetColorSwatches" class="flex items-center gap-1.5"></div>
-                    <input id="widgetCustomColorInput" type="color" title="Custom Card Color" class="w-7 h-7 rounded-lg border border-slate-200 cursor-pointer shrink-0">
+                    <input id="widgetCustomColorInput" type="color" title="Custom Card Color" class="w-7 h-7 rounded-lg border border-slate-200 cursor-pointer shrink-0" />
                 </div>
             </div>
             <div>
@@ -772,21 +784,21 @@
                     <span>Background Opacity</span>
                     <span id="widgetOpacityVal" class="tabular-nums text-slate-500">96%</span>
                 </div>
-                <input id="widgetOpacitySlider" type="range" min="35" max="100" value="96" class="w-full accent-teal-600 cursor-pointer">
+                <input id="widgetOpacitySlider" type="range" min="35" max="100" value="96" class="w-full accent-teal-600 cursor-pointer" />
             </div>
             <div>
                 <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
                     <span>Corner Radius</span>
                     <span id="widgetRadiusVal" class="tabular-nums text-slate-500">22px</span>
                 </div>
-                <input id="widgetRadiusSlider" type="range" min="0" max="36" value="22" class="w-full accent-teal-600 cursor-pointer">
+                <input id="widgetRadiusSlider" type="range" min="0" max="36" value="22" class="w-full accent-teal-600 cursor-pointer" />
             </div>
             <div id="widgetSpecificSettings" class="pt-2 border-t border-slate-100"></div>
         </div>
     </div>
 
     <!-- Reusable Application Modal Overlay -->
-    <div id="appModalOverlay" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div id="appModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="w-full max-w-lg max-h-[88vh] flex flex-col rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-slate-800">
             <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 shrink-0">
                 <h3 id="modalTitle" class="text-sm font-extrabold text-slate-900">Modal</h3>
@@ -1170,18 +1182,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('forest'),
                 wallpapers: [
-                    { id: 'eco_1', title: 'Morning Forest Mist', tag: 'Ecology', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_2', title: 'Sunlit Woodland Canopy', tag: 'Forest', url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_3', title: 'Temperate Fern Floor', tag: 'Understory', url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('fern') },
-                    { id: 'eco_4', title: 'Autumn Deciduous Woods', tag: 'Biome', url: 'https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_5', title: 'Mossy Forest Stream', tag: 'Watershed', url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('fern') },
-                    { id: 'eco_6', title: 'Boreal Conifer Ridge', tag: 'Taiga', url: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'eco_7', title: 'Redwood Grove Sunbeams', tag: 'Old-Growth', url: 'https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_8', title: 'Misty Evergreen Valley', tag: 'Ecosystem', url: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_9', title: 'Tropical Rainforest Canopy', tag: 'Biodiversity', url: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('fern') },
-                    { id: 'eco_10', title: 'Wetland Marsh Habitat', tag: 'Estuary', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'eco_11', title: 'Birch Forest Trail', tag: 'Succession', url: 'https://images.unsplash.com/photo-1445262102387-5fbb30a5e59d?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'eco_12', title: 'Alpine Timberline Pines', tag: 'Elevation', url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') }
+                    {
+                        id: 'eco_1',
+                        title: 'Morning Forest Mist',
+                        tag: 'Ecology',
+                        url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_2',
+                        title: 'Sunlit Woodland Canopy',
+                        tag: 'Forest',
+                        url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_3',
+                        title: 'Temperate Fern Floor',
+                        tag: 'Understory',
+                        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'eco_4',
+                        title: 'Autumn Deciduous Woods',
+                        tag: 'Biome',
+                        url: 'https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_5',
+                        title: 'Mossy Forest Stream',
+                        tag: 'Watershed',
+                        url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'eco_6',
+                        title: 'Boreal Conifer Ridge',
+                        tag: 'Taiga',
+                        url: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'eco_7',
+                        title: 'Giant Redwood Grove',
+                        tag: 'Old Growth',
+                        url: 'https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_8',
+                        title: 'Bamboo Forest Trail',
+                        tag: 'Canopy',
+                        url: 'https://images.unsplash.com/photo-1440581572325-0bea30075d9d?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'eco_9',
+                        title: 'Birch Trees in Sunlight',
+                        tag: 'Woodland',
+                        url: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_10',
+                        title: 'Rainforest Waterfall',
+                        tag: 'Hydrology',
+                        url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_11',
+                        title: 'Misty Evergreen Valley',
+                        tag: 'Ecosystem',
+                        url: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
+                    },
+                    {
+                        id: 'eco_12',
+                        title: 'Emerald Moss Forest',
+                        tag: 'Bryophytes',
+                        url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    }
                 ]
             },
             {
@@ -1192,18 +1276,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('marine'),
                 wallpapers: [
-                    { id: 'mar_1', title: 'Vibrant Coral Reef', tag: 'Reef', url: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_2', title: 'Open Ocean Horizon', tag: 'Pelagic', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_3', title: 'Pacific Coastal Surf', tag: 'Tidal', url: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_4', title: 'Underwater Sunbeams', tag: 'Photic Zone', url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_5', title: 'Turquoise Atoll Lagoon', tag: 'Atoll', url: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_6', title: 'Sea Turtle Reef', tag: 'Fauna', url: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_7', title: 'Bioluminescent Jellyfish', tag: 'Cnidaria', url: 'https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_8', title: 'Kelp Forest Current', tag: 'Marine Bio', url: 'https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_9', title: 'Rocky Intertidal Pool', tag: 'Intertidal', url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_10', title: 'Deep Pelagic Blue', tag: 'Bathyal', url: 'https://images.unsplash.com/photo-1484291470158-b8f8d608850d?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_11', title: 'Schooling Reef Fish', tag: 'Ecology', url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') },
-                    { id: 'mar_12', title: 'Ocean Wave Crest', tag: 'Hydrology', url: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('marine') }
+                    {
+                        id: 'mar_1',
+                        title: 'Vibrant Coral Reef',
+                        tag: 'Reef',
+                        url: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_2',
+                        title: 'Open Ocean Horizon',
+                        tag: 'Pelagic',
+                        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_3',
+                        title: 'Pacific Coastal Surf',
+                        tag: 'Tidal',
+                        url: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_4',
+                        title: 'Underwater Sunbeams',
+                        tag: 'Photic Zone',
+                        url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_5',
+                        title: 'Turquoise Atoll Lagoon',
+                        tag: 'Atoll',
+                        url: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_6',
+                        title: 'Sea Turtle Reef',
+                        tag: 'Fauna',
+                        url: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_7',
+                        title: 'Bioluminescent Jellyfish',
+                        tag: 'Cnidaria',
+                        url: 'https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_8',
+                        title: 'Kelp Forest Canopy',
+                        tag: 'Algae',
+                        url: 'https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_9',
+                        title: 'Deep Blue Wave Crest',
+                        tag: 'Currents',
+                        url: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_10',
+                        title: 'Tropical Reef Fish School',
+                        tag: 'Biodiversity',
+                        url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_11',
+                        title: 'Rocky Tide Pool Coast',
+                        tag: 'Intertidal',
+                        url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    },
+                    {
+                        id: 'mar_12',
+                        title: 'Aerial Coral Shoals',
+                        tag: 'Bathymetry',
+                        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
+                    }
                 ]
             },
             {
@@ -1214,18 +1370,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('wilderness'),
                 wallpapers: [
-                    { id: 'wild_1', title: 'Yosemite Valley Dawn', tag: 'Valley', url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_2', title: 'Glacial Mountain Lake', tag: 'Alpine', url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_3', title: 'Emerald Fjord Peaks', tag: 'Fjord', url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_4', title: 'Alpine Ridge Reflection', tag: 'Peaks', url: 'https://images.unsplash.com/photo-1434725039720-aaad6dd32dfe?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_5', title: 'Highland River Gorge', tag: 'Scenery', url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_6', title: 'Misty Pine Horizon', tag: 'Wilderness', url: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_7', title: 'Cascading Mountain Falls', tag: 'Watershed', url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_8', title: 'Banff Turquoise Lake', tag: 'Glacial', url: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_9', title: 'Golden Prairie Sunset', tag: 'Grassland', url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_10', title: 'Snow-Capped Summit', tag: 'Alpine', url: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_11', title: 'Winding Canyon River', tag: 'Fluvial', url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'wild_12', title: 'Autumn Tundra Valley', tag: 'Tundra', url: 'https://images.unsplash.com/photo-1477346611705-65d1883cee1e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') }
+                    {
+                        id: 'wild_1',
+                        title: 'Yosemite Valley Dawn',
+                        tag: 'Valley',
+                        url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_2',
+                        title: 'Glacial Mountain Lake',
+                        tag: 'Alpine',
+                        url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_3',
+                        title: 'Emerald Fjord Peaks',
+                        tag: 'Fjord',
+                        url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_4',
+                        title: 'Alpine Ridge Reflection',
+                        tag: 'Peaks',
+                        url: 'https://images.unsplash.com/photo-1434725039720-aaad6dd32dfe?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_5',
+                        title: 'Highland River Gorge',
+                        tag: 'Scenery',
+                        url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_6',
+                        title: 'Misty Pine Horizon',
+                        tag: 'Wilderness',
+                        url: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_7',
+                        title: 'Snow-Capped Summit',
+                        tag: 'Glacial',
+                        url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_8',
+                        title: 'Golden Alpine Meadow',
+                        tag: 'Tundra',
+                        url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_9',
+                        title: 'Winding Canyon River',
+                        tag: 'Watershed',
+                        url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_10',
+                        title: 'Sunburst Mountain Pass',
+                        tag: 'Elevation',
+                        url: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_11',
+                        title: 'Mirror Lake Twilight',
+                        tag: 'Dusk',
+                        url: 'https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'wild_12',
+                        title: 'Granite Cliffs & Pines',
+                        tag: 'Sierra',
+                        url: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    }
                 ]
             },
             {
@@ -1236,18 +1464,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('astronomy'),
                 wallpapers: [
-                    { id: 'ast_1', title: 'Milky Way Starfield', tag: 'Galaxy', url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_2', title: 'Polar Aurora Borealis', tag: 'Aurora', url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('aurora') },
-                    { id: 'ast_3', title: 'Deep Space Nebula', tag: 'Nebula', url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_4', title: 'Earth From Orbit', tag: 'Orbital', url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_5', title: 'Lunar Crater Horizon', tag: 'Lunar', url: 'https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_6', title: 'Solar Eclipse Corona', tag: 'Solar', url: 'https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_7', title: 'Spiral Galaxy Core', tag: 'Cosmology', url: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_8', title: 'Orion Star Nursery', tag: 'Astrophysics', url: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_9', title: 'Full Moon Phases', tag: 'Lunar Cycle', url: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_10', title: 'Desert Observatory Night', tag: 'Telescope', url: 'https://images.unsplash.com/photo-1509773896068-7fd415d91e2e?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_11', title: 'Saturn & Planetary Rings', tag: 'Planetary', url: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('astronomy') },
-                    { id: 'ast_12', title: 'Emerald Northern Lights', tag: 'Ionosphere', url: 'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('aurora') }
+                    {
+                        id: 'ast_1',
+                        title: 'Milky Way Starfield',
+                        tag: 'Galaxy',
+                        url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_2',
+                        title: 'Polar Aurora Borealis',
+                        tag: 'Aurora',
+                        url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('aurora')
+                    },
+                    {
+                        id: 'ast_3',
+                        title: 'Deep Space Nebula',
+                        tag: 'Nebula',
+                        url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_4',
+                        title: 'Earth From Orbit',
+                        tag: 'Orbital',
+                        url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_5',
+                        title: 'Lunar Crater Horizon',
+                        tag: 'Lunar',
+                        url: 'https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_6',
+                        title: 'Solar Eclipse Corona',
+                        tag: 'Solar',
+                        url: 'https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_7',
+                        title: 'Orion Star Cluster',
+                        tag: 'Constellation',
+                        url: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_8',
+                        title: 'Spiral Galaxy Core',
+                        tag: 'Cosmos',
+                        url: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_9',
+                        title: 'Saturn & Ring System',
+                        tag: 'Planetary',
+                        url: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_10',
+                        title: 'Red Planet Surface',
+                        tag: 'Mars',
+                        url: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    },
+                    {
+                        id: 'ast_11',
+                        title: 'Arctic Green Aurora',
+                        tag: 'Ionosphere',
+                        url: 'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('aurora')
+                    },
+                    {
+                        id: 'ast_12',
+                        title: 'Desert Night Milky Way',
+                        tag: 'Observatory',
+                        url: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
+                    }
                 ]
             },
             {
@@ -1258,18 +1558,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('canyon'),
                 wallpapers: [
-                    { id: 'geo_1', title: 'Grand Canyon Strata', tag: 'Stratigraphy', url: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_2', title: 'Slot Canyon Sandstone', tag: 'Erosion', url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_3', title: 'Crystal Mineral Lattice', tag: 'Mineralogy', url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('chemistry') },
-                    { id: 'geo_4', title: 'Volcanic Basalt Coast', tag: 'Igneous', url: 'https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_5', title: 'Cumulus Fair Weather Sky', tag: 'Atmosphere', url: 'https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'geo_6', title: 'Desert Mesa Buttes', tag: 'Sedimentary', url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_7', title: 'Active Lava Fissure', tag: 'Volcanology', url: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_8', title: 'Glacial Ice Crevasse', tag: 'Cryosphere', url: 'https://images.unsplash.com/photo-1473081556163-2a17de81fc97?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'geo_9', title: 'Amethyst Geode Quartz', tag: 'Crystals', url: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('chemistry') },
-                    { id: 'geo_10', title: 'Red Rock Arch Formation', tag: 'Weathering', url: 'https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('canyon') },
-                    { id: 'geo_11', title: 'Geothermal Hot Spring', tag: 'Tectonics', url: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') },
-                    { id: 'geo_12', title: 'Storm Front Cumulonimbus', tag: 'Meteorology', url: 'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('wilderness') }
+                    {
+                        id: 'geo_1',
+                        title: 'Grand Canyon Strata',
+                        tag: 'Stratigraphy',
+                        url: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_2',
+                        title: 'Slot Canyon Sandstone',
+                        tag: 'Erosion',
+                        url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_3',
+                        title: 'Crystal Mineral Lattice',
+                        tag: 'Mineralogy',
+                        url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chemistry')
+                    },
+                    {
+                        id: 'geo_4',
+                        title: 'Volcanic Basalt Coast',
+                        tag: 'Igneous',
+                        url: 'https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_5',
+                        title: 'Cumulus Fair Weather Sky',
+                        tag: 'Atmosphere',
+                        url: 'https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'geo_6',
+                        title: 'Desert Mesa Buttes',
+                        tag: 'Sedimentary',
+                        url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_7',
+                        title: 'Active Lava Fissure',
+                        tag: 'Volcanism',
+                        url: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_8',
+                        title: 'Geothermal Hot Spring',
+                        tag: 'Hydrothermal',
+                        url: 'https://images.unsplash.com/photo-1527489377706-5bf97e608852?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_9',
+                        title: 'Glacial Ice Cave',
+                        tag: 'Cryosphere',
+                        url: 'https://images.unsplash.com/photo-1478827536114-da961b7f86d2?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
+                    },
+                    {
+                        id: 'geo_10',
+                        title: 'Red Rock Arch',
+                        tag: 'Weathering',
+                        url: 'https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_11',
+                        title: 'Salt Flat Hexagons',
+                        tag: 'Evaporite',
+                        url: 'https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
+                    },
+                    {
+                        id: 'geo_12',
+                        title: 'Amethyst Geode Quartz',
+                        tag: 'Crystals',
+                        url: 'https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chemistry')
+                    }
                 ]
             },
             {
@@ -1280,18 +1652,90 @@
                 bannerUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80',
                 bannerFallback: buildBespokeScienceSvgDataUri('fern'),
                 wallpapers: [
-                    { id: 'bio_1', title: 'Emerald Fern Fronds', tag: 'Botany', url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('fern') },
-                    { id: 'bio_2', title: 'Sunlit Wildflower Bloom', tag: 'Angiosperm', url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') },
-                    { id: 'bio_3', title: 'Chlorophyll Leaf Venation', tag: 'Cell Bio', url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts') },
-                    { id: 'bio_4', title: 'Dewdrops on Foliage', tag: 'Plant Phys', url: 'https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts') },
-                    { id: 'bio_5', title: 'Pollinator & Blossom', tag: 'Symbiosis', url: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') },
-                    { id: 'bio_6', title: 'Alpine Wildflower Meadow', tag: 'Flora', url: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') },
-                    { id: 'bio_7', title: 'Tropical Monstera Leaves', tag: 'Photosynthesis', url: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('fern') },
-                    { id: 'bio_8', title: 'Forest Fungi & Mycelium', tag: 'Decomposers', url: 'https://images.unsplash.com/photo-1504198266287-1659872e6590?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('forest') },
-                    { id: 'bio_9', title: 'Honeybee Pollination', tag: 'Mutualism', url: 'https://images.unsplash.com/photo-1568526381923-caf3fd520382?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') },
-                    { id: 'bio_10', title: 'Desert Succulent Spiral', tag: 'Adaptation', url: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts') },
-                    { id: 'bio_11', title: 'Sunflower Fibonacci Seeds', tag: 'Morphology', url: 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') },
-                    { id: 'bio_12', title: 'Hummingbird Nectar Feeding', tag: 'Coevolution', url: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1600&q=80', fallbackUrl: buildBespokeScienceSvgDataUri('poppy') }
+                    {
+                        id: 'bio_1',
+                        title: 'Emerald Fern Fronds',
+                        tag: 'Botany',
+                        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'bio_2',
+                        title: 'Sunlit Wildflower Bloom',
+                        tag: 'Angiosperm',
+                        url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
+                    },
+                    {
+                        id: 'bio_3',
+                        title: 'Chlorophyll Leaf Venation',
+                        tag: 'Cell Bio',
+                        url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
+                    },
+                    {
+                        id: 'bio_4',
+                        title: 'Dewdrops on Foliage',
+                        tag: 'Plant Phys',
+                        url: 'https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
+                    },
+                    {
+                        id: 'bio_5',
+                        title: 'Pollinator & Blossom',
+                        tag: 'Symbiosis',
+                        url: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
+                    },
+                    {
+                        id: 'bio_6',
+                        title: 'Alpine Wildflower Meadow',
+                        tag: 'Flora',
+                        url: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
+                    },
+                    {
+                        id: 'bio_7',
+                        title: 'Honeybee on Lavender',
+                        tag: 'Pollination',
+                        url: 'https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
+                    },
+                    {
+                        id: 'bio_8',
+                        title: 'Fibonacci Succulent',
+                        tag: 'Phyllotaxy',
+                        url: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
+                    },
+                    {
+                        id: 'bio_9',
+                        title: 'Woodland Fungi & Spores',
+                        tag: 'Mycology',
+                        url: 'https://images.unsplash.com/photo-1504198266287-1659872e6590?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'bio_10',
+                        title: 'Sunlit Maple Canopy',
+                        tag: 'Photosynthesis',
+                        url: 'https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
+                    },
+                    {
+                        id: 'bio_11',
+                        title: 'Lotus Pond Blossoms',
+                        tag: 'Hydrophyte',
+                        url: 'https://images.unsplash.com/photo-1474557157379-8aa74a6ef541?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
+                    },
+                    {
+                        id: 'bio_12',
+                        title: 'Monstera Leaf Fenestration',
+                        tag: 'Morphology',
+                        url: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1600&q=80',
+                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
+                    }
                 ]
             }
         ];
@@ -1430,6 +1874,7 @@
             }
             const { xTargets, yTargets } = getSnapTargets(excludeWidgetId);
 
+            // Check left edge, horizontal center, and right edge
             const xCandidates = [
                 { offset: 0, pos: rawX },
                 { offset: w / 2, pos: rawX + w / 2 },
@@ -1447,6 +1892,7 @@
                 }
             }
 
+            // Check top edge, vertical center, and bottom edge
             const yCandidates = [
                 { offset: 0, pos: rawY },
                 { offset: h / 2, pos: rawY + h / 2 },
@@ -1467,6 +1913,7 @@
             const snappedX = bestDx !== null ? rawX + bestDx : rawX;
             const snappedY = bestDy !== null ? rawY + bestDy : rawY;
 
+            // Collect all matching guide lines at the snapped position
             const matchedV = [];
             if (bestDx !== null) {
                 [snappedX, snappedX + w / 2, snappedX + w].forEach(edge => {
@@ -1551,6 +1998,7 @@
             selectedWidgetId: null,
             snapEnabled: true,
             barsHidden: false,
+            widgetsHidden: false,
             bgVideoPaused: false,
             bgYtPlayer: null,
             bgVideoProgressTimer: null,
@@ -1688,6 +2136,7 @@
                 const now = ctx.currentTime;
 
                 if (soundType === 'school-bell') {
+                    // Classic loud classroom electric / brass bell (rapid striker hits + metallic overtones)
                     const totalDur = 1.25;
                     const hitTimes = [0, 0.075, 0.15, 0.225, 0.30, 0.375, 0.45, 0.525, 0.60, 0.675];
                     const partials = [987.77, 1479.98, 2217.46, 2959.96];
@@ -1710,6 +2159,7 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (totalDur + 0.2) * 1000);
                 } else if (soundType === 'desk-bell') {
+                    // Crisp, bright single metallic desk bell "DING!" with long harmonic shimmer
                     const dur = 1.3;
                     const harmonics = [
                         { freq: 1318.51, weight: 0.42 },
@@ -1732,6 +2182,7 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (dur + 0.15) * 1000);
                 } else if (soundType === 'triple-chime') {
+                    // Bright 3-note classroom attention chime
                     const notes = [659.25, 830.61, 987.77];
                     notes.forEach((freq, idx) => {
                         const startAt = now + idx * 0.14;
@@ -1749,6 +2200,7 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1050);
                 } else if (soundType === 'gong') {
+                    // Deep resonant mindfulness/attention gong
                     const dur = 1.5;
                     [196.0, 293.66, 440.0].forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
@@ -1765,6 +2217,7 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (dur + 0.15) * 1000);
                 } else {
+                    // Gentle Chime (scaled by user's alert volume)
                     const dur = 0.45;
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -1784,7 +2237,7 @@
         }
 
         /* ==========================================================================
-           DEFAULT DATA & PROFILE SANITIZATION
+           DEFAULT DATA & PROFILE SANITIZATION (MR. HUANG ONLY, 5 AGENDAS PER TEACHER)
            ========================================================================== */
         function buildDefaultTeacherAgendas(teacherName = 'Mr. Huang', subject = 'Biology') {
             const nowIso = new Date().toISOString();
@@ -3169,6 +3622,10 @@
             refreshIcons();
         }
 
+        function syncBgVideoMuteChip(screen) {
+            syncBgVideoControlsUI(screen);
+        }
+
         function applyScreenBackground(screen) {
             const canvas = document.getElementById('boardCanvas');
             const videoLayer = document.getElementById('bgVideoLayer');
@@ -3348,7 +3805,7 @@
                     }
                 },
                 textbox: { w: 320, h: 210, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { fontSize: 18, align: 'left', content: '<p>Type instructions, prompts, or reminders here...</p>' } },
-                workmode: { w: 220, h: 245, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { light: 'green', mode: 'pairs' } },
+                workmode: { w: 220, h: 245, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { light: 'green', mode: 'partners' } },
                 picker: { w: 290, h: 270, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { tab: 'pick', groupSize: 3, fontScale: 1 } },
                 qr: { w: 240, h: 265, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { url: 'https://phet.colorado.edu' } },
                 poll: { w: 290, h: 230, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { question: 'Confidence Check', counts: [0, 0, 0, 0] } },
@@ -3479,7 +3936,7 @@
                 el.style.left = `${widget.x}px`;
                 el.style.top = `${widget.y}px`;
                 if (widget.type === 'textbox' || widget.type === 'agenda') {
-                    const thresholdY = widget.type === 'agenda' ? 142 : 108;
+                    const thresholdY = widget.type === 'agenda' ? 152 : 108;
                     el.querySelector('.textbox-external-toolbar')?.classList.toggle('is-below', widget.y < thresholdY);
                 }
             };
@@ -4071,7 +4528,7 @@
             });
         }
 
-        /* 2. VISUAL TIMER WIDGET */
+        /* 2. VISUAL TIMER WIDGET (Click/Tap Time to Customize + 5-Second Completion Alarm) */
         function parseCustomTimerSeconds(rawInput) {
             const cleaned = String(rawInput || '').trim().toLowerCase();
             if (!cleaned) return null;
@@ -4390,7 +4847,7 @@
             });
         }
 
-        /* 3. CLOCK WIDGET */
+        /* 3. CLOCK WIDGET (Adaptive Aspect-Ratio Analog/Digital + Explicit Modes) */
         function renderClockWidget(widget, bodyEl) {
             const prefMode = widget.data.mode || 'auto';
             const aspectRatio = (widget.w || 265) / Math.max(1, widget.h || 175);
@@ -4469,7 +4926,7 @@
             registerWidgetCleanup(widget.id, () => clearInterval(timerId));
         }
 
-        /* 4. VOLUME METER WIDGET */
+        /* 4. VOLUME METER WIDGET (Immediate Mic/Audio Teardown on Close) */
         function renderVolumeWidget(widget, bodyEl) {
             if (typeof widget.data.threshold !== 'number') widget.data.threshold = 65;
             if (!widget.data.soundType) {
@@ -4740,7 +5197,7 @@
             });
         }
 
-        /* 5. AD-FREE VIDEO PLAYER WIDGET */
+        /* 5. AD-FREE VIDEO PLAYER WIDGET (Start Timestamp, Loop & Fill-Board Theater Mode) */
         function parseYouTubeId(input) {
             const raw = String(input || '').trim();
             if (!raw) return null;
@@ -5013,7 +5470,7 @@
             });
         }
 
-        /* 5B. IMAGE WIDGET (Full-Card Display; Fit, Title & Expand inside Settings Popover) */
+        /* 5B. IMAGE WIDGET (Bell Schedule, Diagrams, Photo Upload or Online URL) */
         function compressImageFileToDataUrl(file, maxDimension = 1400, quality = 0.84) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -5165,7 +5622,7 @@
             });
         }
 
-        /* 6. RICH-TEXT HELPERS (Text Type, Font Color & Selection-Aware Font Sizing) */
+        /* 6. RICH-TEXT HELPERS & PER-TEACHER AGENDAS WIDGET */
         const TEXT_COLOR_SWATCHES = [
             { name: 'Slate Ink', hex: '#1e293b' },
             { name: 'Teal Topic', hex: '#0f766e' },
@@ -5313,7 +5770,6 @@
             });
         }
 
-        /* 6B-1. AGENDA WIDGET */
         function renderAgendaWidget(widget, bodyEl) {
             if (typeof widget.data.fontSize !== 'number') widget.data.fontSize = 16;
 
@@ -5751,7 +6207,7 @@
             }
         }
 
-        /* 6B-2. TEXT BOX WIDGET */
+        /* 6B. TEXT BOX WIDGET (External Floating Toolbar with Text Type, Font Color & Selection-Aware Resize) */
         function renderTextBoxWidget(widget, bodyEl) {
             if (typeof widget.data.fontSize !== 'number') widget.data.fontSize = 18;
             const align = widget.data.align || 'left';
@@ -5895,6 +6351,7 @@
                 { id: 'lab', label: 'Lab', icon: 'flask-conical' }
             ];
 
+            // Backward-compatible mapping from legacy mode keys
             const legacyModeMap = {
                 silence: 'individual',
                 whisper: 'pairs',
@@ -6191,7 +6648,7 @@
             });
         }
 
-        /* 11. SKETCH PAD WIDGET */
+        /* 11. SKETCH PAD WIDGET (Pen + Eraser Tools & Small/Medium/Large Brush Sizes) */
         function renderSketchWidget(widget, bodyEl) {
             const penColors = ['#0f172a', '#0d9488', '#e11d48', '#2563eb', '#d97706'];
             const sizeOptions = [
@@ -6435,6 +6892,34 @@
             refreshIcons();
         }
 
+        function setWidgetsHidden(hidden, showFeedback = false) {
+            state.widgetsHidden = Boolean(hidden);
+            document.body.classList.toggle('widgets-hidden', state.widgetsHidden);
+            if (state.widgetsHidden) {
+                closeWidgetSettingsPopover();
+                document.querySelectorAll('.widget-card.is-tb-active').forEach(c => c.classList.remove('is-tb-active'));
+            }
+            const btn = document.getElementById('toggleWidgetsVisibilityBtn');
+            const iconEl = document.getElementById('toggleWidgetsVisibilityIcon');
+            if (btn) {
+                btn.title = state.widgetsHidden
+                    ? 'Show All Widgets (Shortcut: H)'
+                    : 'Hide All Widgets (Shortcut: H)';
+                btn.classList.toggle('text-teal-700', state.widgetsHidden);
+                btn.classList.toggle('ring-2', state.widgetsHidden);
+                btn.classList.toggle('ring-teal-500/45', state.widgetsHidden);
+                btn.classList.toggle('text-slate-700', !state.widgetsHidden);
+            }
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', state.widgetsHidden ? 'square-dashed' : 'panels-top-left');
+                iconEl.classList.toggle('text-teal-600', state.widgetsHidden);
+            }
+            refreshIcons();
+            if (showFeedback) {
+                showToast(state.widgetsHidden ? 'Widgets hidden — showing background.' : 'Widgets visible.');
+            }
+        }
+
         function syncFullscreenButtonUI() {
             const isFs = Boolean(
                 document.fullscreenElement ||
@@ -6644,6 +7129,9 @@
 
             document.getElementById('hideBarsBtn')?.addEventListener('click', () => setBarsHidden(true));
             document.getElementById('showBarsFloatingBtn')?.addEventListener('click', () => setBarsHidden(false));
+            document.getElementById('toggleWidgetsVisibilityBtn')?.addEventListener('click', () => {
+                setWidgetsHidden(!state.widgetsHidden, false);
+            });
             document.getElementById('snapModeToggleBtn')?.addEventListener('click', () => {
                 setSnapModeEnabled(!state.snapEnabled, true);
             });
@@ -6715,6 +7203,9 @@
                 if (e.key === 'b' || e.key === 'B') {
                     e.preventDefault();
                     setBarsHidden(!state.barsHidden);
+                } else if (e.key === 'h' || e.key === 'H') {
+                    e.preventDefault();
+                    setWidgetsHidden(!state.widgetsHidden, false);
                 } else if (e.key === 'f' || e.key === 'F') {
                     e.preventDefault();
                     toggleBoardFullscreen();
@@ -7624,11 +8115,11 @@
                                 bodyHtml: `
                                     <div class="space-y-3 text-xs">
                                         <div class="flex items-center justify-between gap-2">
-                                            <button type="button" id="backToBgMainBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold transition shrink-0">
+                                            <button type="button" id="backToBgMainMenuBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold shrink-0 transition">
                                                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                                                 <span>Back</span>
                                             </button>
-                                            <span class="text-[11px] font-bold text-slate-400 truncate">${escapeHtml(topic.tag || 'Science')} Collection</span>
+                                            <span class="text-[11px] font-bold text-slate-500">${topic.wallpapers.length} wallpapers</span>
                                         </div>
                                         <p class="text-slate-600">${escapeHtml(topic.description)}</p>
                                         <div id="topicWallpapersGrid" class="daily-wallpapers-grid">
@@ -7638,7 +8129,7 @@
                                 `
                             });
                             setTimeout(() => {
-                                document.getElementById('backToBgMainBtn')?.addEventListener('click', () => {
+                                document.getElementById('backToBgMainMenuBtn')?.addEventListener('click', () => {
                                     document.getElementById('openBgModalBtn')?.click();
                                 });
                                 bindWallpaperCardClicks(document.getElementById('topicWallpapersGrid'));
