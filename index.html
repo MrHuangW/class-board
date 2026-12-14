@@ -7507,6 +7507,167 @@
                         }
                     });
 
+                    const activateVideoBg = (rawUrl) => {
+                        const clean = String(rawUrl || '').trim();
+                        if (!clean) return;
+                        const dimChecked = document.getElementById('bgVideoDimCheckbox')?.checked !== false;
+                        const muteChecked = document.getElementById('bgVideoMuteCheckbox')?.checked !== false;
+                        screen.bgType = 'video';
+                        screen.bgVideoUrl = clean;
+                        screen.bgVideoDim = dimChecked;
+                        screen.bgVideoMuted = muteChecked;
+                        screen.bgVideoVolume = muteChecked ? 0 : (screen.bgVideoVolume > 0 ? screen.bgVideoVolume : 60);
+                        applyScreenBackground(screen);
+                        scheduleWorkspaceSave();
+                        closeModal();
+                        showToast('Ad-free video background active!');
+                    };
+
+                    document.getElementById('applyBgVideoBtn')?.addEventListener('click', () => {
+                        const val = document.getElementById('bgVideoUrlInput')?.value || '';
+                        activateVideoBg(val);
+                    });
+
+                    document.getElementById('clearBgVideoBtn')?.addEventListener('click', () => {
+                        screen.bgType = 'theme';
+                        applyScreenBackground(screen);
+                        scheduleWorkspaceSave();
+                        closeModal();
+                    });
+
+                    const bindVideoPresetGrid = () => {
+                        const gridEl = document.getElementById('videoPresetsGridContainer');
+                        if (!gridEl) return;
+                        gridEl.querySelectorAll('img[data-fallback-src]').forEach(img => {
+                            img.addEventListener('error', () => {
+                                const fb = img.getAttribute('data-fallback-src');
+                                if (fb && img.src !== fb) img.src = fb;
+                            }, { once: true });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-card]').forEach(cardBtn => {
+                            cardBtn.addEventListener('click', () => {
+                                const idx = cardBtn.getAttribute('data-vpreset-card');
+                                gridEl.querySelectorAll('[data-vpreset-actions]').forEach(panel => {
+                                    if (panel.getAttribute('data-vpreset-actions') === idx) {
+                                        panel.classList.toggle('hidden');
+                                    } else {
+                                        panel.classList.add('hidden');
+                                    }
+                                });
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-play]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const idx = Number(btn.getAttribute('data-vpreset-play'));
+                                const slot = presets[idx];
+                                if (slot?.url) activateVideoBg(slot.url);
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-remove]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const idx = Number(btn.getAttribute('data-vpreset-remove'));
+                                presets[idx] = { id: `vpreset_${idx + 1}`, title: '', url: '' };
+                                gridEl.innerHTML = renderPresetGridHtml();
+                                bindVideoPresetGrid();
+                                refreshIcons();
+                                scheduleWorkspaceSave();
+                            });
+                        });
+
+                        gridEl.querySelectorAll('[data-vpreset-edit]').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const idx = Number(btn.getAttribute('data-vpreset-edit'));
+                                const slot = presets[idx] || { id: `vpreset_${idx + 1}`, title: '', url: '' };
+                                openModal({
+                                    title: `Edit Video Preset Slot ${idx + 1}`,
+                                    confirmText: 'Save Preset',
+                                    bodyHtml: `
+                                        <div class="space-y-3 text-xs">
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">Preset Label (Optional)</label>
+                                                <input id="presetTitleInput" type="text" value="${escapeHtml(slot.title)}" placeholder="e.g., Cozy Rain, Coral Reef, Space" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+                                            </div>
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">YouTube URL/ID or Direct .mp4 Link</label>
+                                                <input id="presetUrlInput" type="text" value="${escapeHtml(slot.url)}" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
+                                            </div>
+                                        </div>
+                                    `,
+                                    onConfirm: () => {
+                                        const nextTitle = (document.getElementById('presetTitleInput')?.value || '').trim();
+                                        const nextUrl = (document.getElementById('presetUrlInput')?.value || '').trim();
+                                        presets[idx] = {
+                                            id: slot.id || `vpreset_${idx + 1}`,
+                                            title: nextTitle,
+                                            url: nextUrl
+                                        };
+                                        scheduleWorkspaceSave();
+                                        setTimeout(() => document.getElementById('openBgModalBtn')?.click(), 30);
+                                    }
+                                });
+                            });
+                        });
+                    };
+
+                    bindVideoPresetGrid();
+                    refreshIcons();
+                }, 20);
+            });
+
+            document.getElementById('openSyncModalBtn')?.addEventListener('click', () => {
+                if (!state.isStaffUnlocked) {
+                    openStaffUnlockModal();
+                    return;
+                }
+                const currentUrl = getAppsScriptUrl();
+                openModal({
+                    title: 'Google Apps Script Cloud Sync',
+                    confirmText: 'Save & Sync',
+                    bodyHtml: `
+                        <div class="space-y-3 text-xs">
+                            <p class="text-slate-600">Your screens, profiles, and rosters automatically sync with your Google Sheet Web App endpoint.</p>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">Apps Script Web App URL (/exec)</label>
+                                <input id="appsScriptUrlInput" type="text" value="${escapeHtml(currentUrl)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-[11px] focus:border-teal-500 outline-none" />
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button type="button" id="testSyncBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">Test Connection</button>
+                                <button type="button" id="forcePullBtn" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-bold">Force Pull (GET)</button>
+                                <button type="button" id="forcePushBtn" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold">Force Push (POST)</button>
+                            </div>
+                            <div id="syncDiagMessage" class="text-[11px] text-slate-600 min-h-[18px]"></div>
+                        </div>
+                    `,
+                    onConfirm: async () => {
+                        const nextUrl = (document.getElementById('appsScriptUrlInput')?.value || '').trim();
+                        setAppsScriptUrl(nextUrl);
+                        await pushToAppsScript(true);
+                    }
+                });
+
+                setTimeout(() => {
+                    const urlInput = document.getElementById('appsScriptUrlInput');
+                    const diagEl = document.getElementById('syncDiagMessage');
+
+                    document.getElementById('testSyncBtn')?.addEventListener('click', async () => {
+                        const targetUrl = (urlInput?.value || '').trim();
+                        if (!targetUrl) {
+                            if (diagEl) diagEl.textContent = 'Enter an Apps Script Web App URL first.';
+                            return;
+                        }
+                        setAppsScriptUrl(targetUrl);
+                        if (diagEl) diagEl.textContent = 'Testing connection...';
+                        const res = await fetchFromAppsScript();
+                        if (diagEl) {
+                            diagEl.innerHTML = res.ok
+                                ? '<span class="text-emerald-700 font-bold">✓ Connected to Google Apps Script!</span>'
+                                : '<span class="text-rose-600 font-bold">Could not reach endpoint. Check Web App deployment permissions.</span>';
+                        }
+                    });
+
                     document.getElementById('forcePullBtn')?.addEventListener('click', async () => {
                         const targetUrl = (urlInput?.value || '').trim();
                         if (targetUrl) setAppsScriptUrl(targetUrl);
