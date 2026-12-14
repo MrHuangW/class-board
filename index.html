@@ -309,7 +309,12 @@
         [data-make-groups] ~ div {
             touch-action: pan-y;
         }
-        .widget-card.is-video-fill-board {
+
+        /* Custom thin scrollbars */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
         ::-webkit-scrollbar-track {
             background: transparent;
         }
@@ -1097,22 +1102,20 @@
                 const isActive = Boolean(activeUrl && activeUrl === wp.url);
                 return `
                     <div class="daily-wallpaper-card ${isActive ? 'is-active' : ''}">
-                        <button type="button" data-daily-wp-url="${escapeHtml(wp.url)}" class="group text-left w-full flex flex-col focus:outline-none">
-                            <div class="daily-wallpaper-thumb-wrap">
-                                <img src="${escapeHtml(wp.url)}"
-                                     data-primary-url="${escapeHtml(wp.url)}"
-                                     alt="${escapeHtml(wp.title)}"
-                                     loading="lazy" />
-                                <div class="daily-wallpaper-retry-overlay">
-                                    <i data-lucide="image-off" class="w-4 h-4"></i>
-                                    <span class="text-[10px] font-extrabold">Didn't load</span>
-                                    <span data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white text-slate-900 text-[10px] font-extrabold shadow-2xs">Retry</span>
-                                </div>
+                        <div class="daily-wallpaper-thumb-wrap cursor-pointer" data-daily-wp-url="${escapeHtml(wp.url)}">
+                            <img src="${escapeHtml(wp.url)}"
+                                 data-primary-url="${escapeHtml(wp.url)}"
+                                 alt="${escapeHtml(wp.title)}"
+                                 loading="lazy" />
+                            <div class="daily-wallpaper-retry-overlay">
+                                <i data-lucide="image-off" class="w-4 h-4"></i>
+                                <span class="text-[10px] font-extrabold">Didn't load</span>
+                                <button type="button" data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white text-slate-900 text-[10px] font-extrabold shadow-2xs">Retry</button>
                             </div>
-                            <div class="daily-wallpaper-footer">
-                                <span class="text-[10px] font-extrabold text-slate-800 truncate">${escapeHtml(wp.title)}</span>
-                                <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 shrink-0">${escapeHtml(wp.tag || 'Science')}</span>
-                            </div>
+                        </div>
+                        <button type="button" data-daily-wp-url="${escapeHtml(wp.url)}" class="daily-wallpaper-footer w-full text-left focus:outline-none">
+                            <span class="text-[10px] font-extrabold text-slate-800 truncate">${escapeHtml(wp.title)}</span>
+                            <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 shrink-0">${escapeHtml(wp.tag || 'Science')}</span>
                         </button>
                     </div>
                 `;
@@ -3213,7 +3216,7 @@
             el.addEventListener('pointerdown', (e) => {
                 if (e.button !== 0 && e.pointerType === 'mouse') return;
                 if (el.classList.contains('is-video-fill-board')) return;
-                if (e.target.closest('button, input, textarea, select, iframe, canvas, [contenteditable="true"], [data-timer-display], .widget-resize-handle')) {
+                if (e.target.closest('button, input, label, textarea, select, iframe, canvas, [contenteditable="true"], [data-timer-display], .widget-resize-handle')) {
                     return;
                 }
                 isDragging = true;
@@ -4849,10 +4852,10 @@
                             <button type="button" data-img-load-btn class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition">Load</button>
                         </div>
                         <div class="w-full flex items-center justify-center pt-0.5">
-                            <label class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-sky-50 border border-dashed border-slate-300 hover:border-sky-400 text-xs font-bold text-slate-700 hover:text-sky-800 flex items-center justify-center gap-1.5 cursor-pointer transition">
+                            <label data-img-upload-label class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-sky-50 border border-dashed border-slate-300 hover:border-sky-400 text-xs font-bold text-slate-700 hover:text-sky-800 flex items-center justify-center gap-1.5 cursor-pointer transition">
                                 <i data-lucide="upload" class="w-3.5 h-3.5 text-sky-600"></i>
                                 <span>Upload Image from Computer</span>
-                                <input type="file" data-img-file-input accept="image/*" class="hidden" />
+                                <input type="file" data-img-file-input accept="image/*" class="sr-only" />
                             </label>
                         </div>
                     </div>
@@ -4860,6 +4863,7 @@
 
                 const urlInp = bodyEl.querySelector('[data-img-url-input]');
                 const fileInp = bodyEl.querySelector('[data-img-file-input]');
+                const uploadLabel = bodyEl.querySelector('[data-img-upload-label]');
 
                 const loadFromUrl = () => {
                     const nextUrl = (urlInp?.value || '').trim();
@@ -4875,6 +4879,7 @@
                     loadFromUrl();
                 });
 
+                urlInp?.addEventListener('pointerdown', (e) => e.stopPropagation());
                 urlInp?.addEventListener('click', (e) => e.stopPropagation());
                 urlInp?.addEventListener('keydown', (e) => {
                     e.stopPropagation();
@@ -4884,6 +4889,9 @@
                     }
                 });
 
+                uploadLabel?.addEventListener('pointerdown', (e) => e.stopPropagation());
+                uploadLabel?.addEventListener('click', (e) => e.stopPropagation());
+                fileInp?.addEventListener('pointerdown', (e) => e.stopPropagation());
                 fileInp?.addEventListener('click', (e) => e.stopPropagation());
                 fileInp?.addEventListener('change', async (e) => {
                     const file = e.target.files?.[0];
@@ -4897,6 +4905,8 @@
                         showToast('Image loaded!');
                     } catch (_) {
                         showToast('Could not load that image file.');
+                    } finally {
+                        e.target.value = '';
                     }
                 });
                 return;
@@ -7319,12 +7329,18 @@
                             </div>
 
                             <div class="pt-3 border-t border-slate-100 space-y-2">
-                                <div class="font-extrabold text-slate-800">Solid Color or Custom Online Image URL</div>
+                                <div class="font-extrabold text-slate-800">Solid Color, Custom URL, or Local Photo</div>
                                 <div class="flex items-center gap-2">
                                     <input id="customBgColorPicker" type="color" value="${escapeHtml(screen.customBgColor || '#e0f2fe')}" class="w-9 h-9 rounded-xl border border-slate-200 cursor-pointer shrink-0" title="Pick Solid Background Color" />
-                                    <input id="customBgUrlInput" type="text" value="${escapeHtml(screen.customBgUrl || '')}" placeholder="https://example.com/wallpaper.jpg" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none" />
+                                    <input id="customBgUrlInput" type="text" value="${escapeHtml(screen.customBgUrl && !screen.customBgUrl.startsWith('data:') ? screen.customBgUrl : '')}" placeholder="https://example.com/wallpaper.jpg" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none" />
                                     <button type="button" id="applyCustomBgUrlBtn" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold shrink-0">Apply</button>
                                 </div>
+                                <label class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-teal-50 border border-dashed border-slate-300 hover:border-teal-400 text-xs font-bold text-slate-700 hover:text-teal-800 flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5 text-teal-600"></i>
+                                    <span>Upload Wallpaper Image from Computer</span>
+                                    <input id="customBgFileInput" type="file" accept="image/*" class="sr-only" />
+                                </label>
+                            </div>
                             </div>
 
                             <div class="pt-3 border-t border-slate-100 space-y-2.5">
@@ -7382,7 +7398,8 @@
                             });
                         });
                         containerEl.querySelectorAll('[data-daily-wp-url]').forEach(btn => {
-                            btn.addEventListener('click', () => {
+                            btn.addEventListener('click', (e) => {
+                                if (e.target.closest('[data-retry-wp]')) return;
                                 const url = btn.getAttribute('data-daily-wp-url');
                                 if (!url) return;
                                 screen.bgType = 'image';
@@ -7473,164 +7490,20 @@
                         closeModal();
                     });
 
-                    const activateVideoBg = (rawUrl) => {
-                        const clean = String(rawUrl || '').trim();
-                        if (!clean) return;
-                        const dimChecked = document.getElementById('bgVideoDimCheckbox')?.checked !== false;
-                        const muteChecked = document.getElementById('bgVideoMuteCheckbox')?.checked !== false;
-                        screen.bgType = 'video';
-                        screen.bgVideoUrl = clean;
-                        screen.bgVideoDim = dimChecked;
-                        screen.bgVideoMuted = muteChecked;
-                        screen.bgVideoVolume = muteChecked ? 0 : (screen.bgVideoVolume > 0 ? screen.bgVideoVolume : 60);
-                        applyScreenBackground(screen);
-                        scheduleWorkspaceSave();
-                        closeModal();
-                        showToast('Ad-free video background active!');
-                    };
-
-                    document.getElementById('applyBgVideoBtn')?.addEventListener('click', () => {
-                        const val = document.getElementById('bgVideoUrlInput')?.value || '';
-                        activateVideoBg(val);
-                    });
-
-                    document.getElementById('clearBgVideoBtn')?.addEventListener('click', () => {
-                        screen.bgType = 'theme';
-                        applyScreenBackground(screen);
-                        scheduleWorkspaceSave();
-                        closeModal();
-                    });
-
-                    const bindVideoPresetGrid = () => {
-                        const gridEl = document.getElementById('videoPresetsGridContainer');
-                        if (!gridEl) return;
-                        gridEl.querySelectorAll('img[data-fallback-src]').forEach(img => {
-                            img.addEventListener('error', () => {
-                                const fb = img.getAttribute('data-fallback-src');
-                                if (fb && img.src !== fb) img.src = fb;
-                            }, { once: true });
-                        });
-
-                        gridEl.querySelectorAll('[data-vpreset-card]').forEach(cardBtn => {
-                            cardBtn.addEventListener('click', () => {
-                                const idx = cardBtn.getAttribute('data-vpreset-card');
-                                gridEl.querySelectorAll('[data-vpreset-actions]').forEach(panel => {
-                                    if (panel.getAttribute('data-vpreset-actions') === idx) {
-                                        panel.classList.toggle('hidden');
-                                    } else {
-                                        panel.classList.add('hidden');
-                                    }
-                                });
-                            });
-                        });
-
-                        gridEl.querySelectorAll('[data-vpreset-play]').forEach(btn => {
-                            btn.addEventListener('click', () => {
-                                const idx = Number(btn.getAttribute('data-vpreset-play'));
-                                const slot = presets[idx];
-                                if (slot?.url) activateVideoBg(slot.url);
-                            });
-                        });
-
-                        gridEl.querySelectorAll('[data-vpreset-remove]').forEach(btn => {
-                            btn.addEventListener('click', () => {
-                                const idx = Number(btn.getAttribute('data-vpreset-remove'));
-                                presets[idx] = { id: `vpreset_${idx + 1}`, title: '', url: '' };
-                                gridEl.innerHTML = renderPresetGridHtml();
-                                bindVideoPresetGrid();
-                                refreshIcons();
-                                scheduleWorkspaceSave();
-                            });
-                        });
-
-                        gridEl.querySelectorAll('[data-vpreset-edit]').forEach(btn => {
-                            btn.addEventListener('click', () => {
-                                const idx = Number(btn.getAttribute('data-vpreset-edit'));
-                                const slot = presets[idx] || { id: `vpreset_${idx + 1}`, title: '', url: '' };
-                                openModal({
-                                    title: `Edit Video Preset Slot ${idx + 1}`,
-                                    confirmText: 'Save Preset',
-                                    bodyHtml: `
-                                        <div class="space-y-3 text-xs">
-                                            <div>
-                                                <label class="block font-bold text-slate-700 mb-1">Preset Label (Optional)</label>
-                                                <input id="presetTitleInput" type="text" value="${escapeHtml(slot.title)}" placeholder="e.g., Cozy Rain, Coral Reef, Space" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
-                                            </div>
-                                            <div>
-                                                <label class="block font-bold text-slate-700 mb-1">YouTube URL/ID or Direct .mp4 Link</label>
-                                                <input id="presetUrlInput" type="text" value="${escapeHtml(slot.url)}" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none" />
-                                            </div>
-                                        </div>
-                                    `,
-                                    onConfirm: () => {
-                                        const nextTitle = (document.getElementById('presetTitleInput')?.value || '').trim();
-                                        const nextUrl = (document.getElementById('presetUrlInput')?.value || '').trim();
-                                        presets[idx] = {
-                                            id: slot.id || `vpreset_${idx + 1}`,
-                                            title: nextTitle,
-                                            url: nextUrl
-                                        };
-                                        scheduleWorkspaceSave();
-                                        setTimeout(() => document.getElementById('openBgModalBtn')?.click(), 30);
-                                    }
-                                });
-                            });
-                        });
-                    };
-
-                    bindVideoPresetGrid();
-                    refreshIcons();
-                }, 20);
-            });
-
-            document.getElementById('openSyncModalBtn')?.addEventListener('click', () => {
-                if (!state.isStaffUnlocked) {
-                    openStaffUnlockModal();
-                    return;
-                }
-                const currentUrl = getAppsScriptUrl();
-                openModal({
-                    title: 'Google Apps Script Cloud Sync',
-                    confirmText: 'Save & Sync',
-                    bodyHtml: `
-                        <div class="space-y-3 text-xs">
-                            <p class="text-slate-600">Your screens, profiles, and rosters automatically sync with your Google Sheet Web App endpoint.</p>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Apps Script Web App URL (/exec)</label>
-                                <input id="appsScriptUrlInput" type="text" value="${escapeHtml(currentUrl)}" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono text-[11px] focus:border-teal-500 outline-none" />
-                            </div>
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <button type="button" id="testSyncBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold">Test Connection</button>
-                                <button type="button" id="forcePullBtn" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 font-bold">Force Pull (GET)</button>
-                                <button type="button" id="forcePushBtn" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold">Force Push (POST)</button>
-                            </div>
-                            <div id="syncDiagMessage" class="text-[11px] text-slate-600 min-h-[18px]"></div>
-                        </div>
-                    `,
-                    onConfirm: async () => {
-                        const nextUrl = (document.getElementById('appsScriptUrlInput')?.value || '').trim();
-                        setAppsScriptUrl(nextUrl);
-                        await pushToAppsScript(true);
-                    }
-                });
-
-                setTimeout(() => {
-                    const urlInput = document.getElementById('appsScriptUrlInput');
-                    const diagEl = document.getElementById('syncDiagMessage');
-
-                    document.getElementById('testSyncBtn')?.addEventListener('click', async () => {
-                        const targetUrl = (urlInput?.value || '').trim();
-                        if (!targetUrl) {
-                            if (diagEl) diagEl.textContent = 'Enter an Apps Script Web App URL first.';
-                            return;
-                        }
-                        setAppsScriptUrl(targetUrl);
-                        if (diagEl) diagEl.textContent = 'Testing connection...';
-                        const res = await fetchFromAppsScript();
-                        if (diagEl) {
-                            diagEl.innerHTML = res.ok
-                                ? '<span class="text-emerald-700 font-bold">✓ Connected to Google Apps Script!</span>'
-                                : '<span class="text-rose-600 font-bold">Could not reach endpoint. Check Web App deployment permissions.</span>';
+                    document.getElementById('customBgFileInput')?.addEventListener('change', async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        try {
+                            const compressed = await compressImageFileToDataUrl(file, 1600, 0.85);
+                            screen.bgType = 'image';
+                            screen.customBgUrl = compressed;
+                            screen.customBgColor = '';
+                            applyScreenBackground(screen);
+                            scheduleWorkspaceSave();
+                            closeModal();
+                            showToast('Custom wallpaper uploaded!');
+                        } catch (_) {
+                            showToast("That image couldn't be loaded.");
                         }
                     });
 
