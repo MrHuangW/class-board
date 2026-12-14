@@ -431,8 +431,8 @@
             gap: 4px;
             padding: 6px;
             text-align: center;
-            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
-            color: #0f766e;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
         }
         .daily-wallpaper-retry-overlay.is-visible {
             display: flex;
@@ -602,12 +602,12 @@
 
     <!-- Bottom-Right Smartboard Action Controls -->
     <div id="bottomRightControls" class="fixed bottom-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 pointer-events-auto">
-        <!-- Toggleable Snap Alignment Button (Far Left of Bottom-Right Cluster) -->
+        <!-- Toggleable Snap Alignment Button -->
         <button id="snapModeToggleBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-teal-700 transition ring-2 ring-teal-500/45" title="Snap Mode: ON (Click to turn off)">
             <i id="snapModeIcon" data-lucide="magnet" class="w-3.5 h-3.5 text-teal-600"></i>
         </button>
 
-        <!-- Video Background Audio Mute/Unmute Chip (shown when video bg is active) -->
+        <!-- Video Background Audio Mute/Unmute Chip -->
         <button id="bgVideoMuteChipBtn" type="button" class="taskbar-glass-surface hidden items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-xs font-bold text-slate-700 transition" title="Toggle Background Video Audio">
             <i id="bgVideoMuteIcon" data-lucide="volume-x" class="w-3.5 h-3.5 text-indigo-600"></i>
             <span id="bgVideoMuteLabel" class="hidden sm:inline">Muted</span>
@@ -619,20 +619,20 @@
             <span id="fullscreenLabel">Fullscreen</span>
         </button>
 
-        <!-- Hide / Show All Widgets Toggle (Lower Right Corner) -->
+        <!-- Hide / Show All Widgets Toggle -->
         <button id="toggleWidgetsVisibilityBtn" type="button" class="taskbar-glass-surface flex items-center justify-center w-8 h-8 rounded-2xl backdrop-blur-md border border-white/80 shadow-sm text-slate-700 hover:text-teal-700 transition" title="Hide All Widgets (Shortcut: H)">
             <i id="toggleWidgetsVisibilityIcon" data-lucide="panels-top-left" class="w-3.5 h-3.5"></i>
         </button>
     </div>
 
-    <!-- Floating Restore Taskbar Pill (Appears in bottom-right when bars are hidden) -->
+    <!-- Floating Restore Taskbar Pill -->
     <button id="showBarsFloatingBtn" type="button" class="hidden fixed bottom-3 right-3 z-50 items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white/90 hover:bg-white backdrop-blur-md border border-white shadow-lg text-xs font-bold text-slate-700 hover:text-teal-700 transition" title="Show Taskbars (Shortcut: B)">
         <i data-lucide="eye" class="w-3.5 h-3.5 text-teal-600"></i>
         <span>Show Bars</span>
         <kbd class="ml-0.5 px-1.5 py-0.5 rounded-md bg-slate-100 text-[10px] font-extrabold text-slate-500">B</kbd>
     </button>
 
-    <!-- Floating Background Video Control Pill (Elevated Bottom-Left when Video BG is active) -->
+    <!-- Floating Background Video Control Pill -->
     <div id="bgVideoControlsBar" class="hidden fixed left-3 z-50 flex-wrap items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-white shadow-xl text-xs font-bold text-slate-700 pointer-events-auto max-w-[94vw]">
         <button id="bgVidPlayPauseBtn" type="button" class="flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition shrink-0" title="Play / Pause Background Video (Shortcut: K)">
             <i id="bgVidPlayPauseIcon" data-lucide="pause" class="w-3.5 h-3.5"></i>
@@ -667,12 +667,10 @@
 
     <!-- Bottom Floating Widget Launcher Dock -->
     <nav id="widgetDock" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 max-w-[96vw] pointer-events-auto">
-        <!-- Upper-Right Floating Hide Taskbars Button -->
         <button id="hideBarsBtn" type="button" class="absolute -top-3 -right-2.5 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-white/95 hover:bg-teal-50 text-teal-700 hover:text-teal-800 border border-slate-200/90 shadow-md transition" title="Hide Taskbars (Shortcut: B)">
             <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
         </button>
         <div class="taskbar-glass-surface flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-3xl backdrop-blur-xl border border-white/80 shadow-xl overflow-x-auto">
-            <!-- Group 1: Time, Schedule & Instructions -->
             <button type="button" data-add-widget="calendar" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition">
                 <i data-lucide="calendar" class="w-4 h-4 text-amber-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Calendar</span>
@@ -696,7 +694,6 @@
 
             <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
 
-            <!-- Group 2: Classroom Management & Lab Groups -->
             <button type="button" data-add-widget="volume" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-rose-50 text-slate-700 hover:text-rose-700 transition">
                 <i data-lucide="mic" class="w-4 h-4 text-rose-500 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Volume</span>
@@ -712,7 +709,6 @@
 
             <div class="w-px h-7 bg-slate-300/60 mx-0.5 shrink-0"></div>
 
-            <!-- Group 3: Visual Media, Drawing & Board Display -->
             <button type="button" data-add-widget="sketch" class="dock-btn group flex flex-col items-center justify-center min-w-[56px] px-2 py-1.5 rounded-2xl hover:bg-fuchsia-50 text-slate-700 hover:text-fuchsia-700 transition">
                 <i data-lucide="pen-tool" class="w-4 h-4 text-fuchsia-600 mb-0.5"></i>
                 <span class="text-[10px] font-bold">Draw</span>
@@ -829,9 +825,6 @@
         const APPS_SCRIPT_URL_KEY = 'science_classroom_apps_script_url_v1';
         const SNAP_MODE_STORAGE_KEY = 'science_classroom_snap_mode_v1';
         const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBVwcMgKHP1CfpLlcTBVFJyDOnOLZLU4bhSBBBb4CVqGV4hMWtLtW0LKOlwosvJBWZyQ/exec';
-        // Verified SHA-256 digests (UTF-8)
-        const DEPARTMENT_PASSWORD_HASH = '1c754d90801e565d1e5b77b16a3f03d3c01e4a61e6e7d47c39175133037e97d8';
-        const ADMIN_DELETE_PASSWORD_HASH = '53237d8bd6a51a6571f1a0988b87833fc2448901d83804e162e49218496c1f24';
 
         async function sha256Hex(text) {
             const encoder = new TextEncoder();
@@ -904,368 +897,31 @@
         };
 
         /* ==========================================================================
-           BESPOKE PROCEDURAL SCIENCE & NATURE SVG WALLPAPER GENERATOR
+           WALLPAPER CATALOGS (URL-BASED, COMPACT PHOTO-ID CATALOG)
            ========================================================================== */
-        function buildBespokeScienceSvgDataUri(preset = 'biology') {
-            const p = String(preset || 'biology').toLowerCase();
-            let svg = '';
+        const unsplashUrl = (photoId, q = 80) =>
+            `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1600&q=${q}`;
 
-            if (p === 'chloroplasts' || p === 'microscopy' || p === 'cells') {
-                let cells = '';
-                const cols = 6, rows = 4;
-                const cw = 260, ch = 220;
-                for (let r = 0; r < rows; r++) {
-                    for (let c = 0; c < cols; c++) {
-                        const x = 18 + c * cw + (r % 2 === 1 ? -60 : 0);
-                        const y = 18 + r * ch;
-                        cells += `<rect x="${x}" y="${y}" width="${cw - 14}" height="${ch - 14}" rx="34" fill="#15803d" fill-opacity="0.35" stroke="#86efac" stroke-width="6" stroke-opacity="0.72"/>`;
-                        for (let k = 0; k < 10; k++) {
-                            const angle = (k / 10) * Math.PI * 2 + r * 0.4;
-                            const cx = x + (cw - 14) / 2 + Math.cos(angle) * 76;
-                            const cy = y + (ch - 14) / 2 + Math.sin(angle) * 58;
-                            cells += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="18" ry="11" transform="rotate(${((angle * 180) / Math.PI).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="#4ade80" fill-opacity="0.88" stroke="#14532d" stroke-width="2"/>`;
-                        }
-                    }
-                }
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <radialGradient id="bgCell" cx="50%" cy="50%" r="70%">
-                            <stop offset="0%" stop-color="#22c55e"/>
-                            <stop offset="55%" stop-color="#15803d"/>
-                            <stop offset="100%" stop-color="#052e16"/>
-                        </radialGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#bgCell)"/>
-                    ${cells}
-                </svg>`;
-            } else if (p === 'fern' || p === 'botany' || p === 'biology') {
-                let fronds = '';
-                for (let i = 0; i < 18; i++) {
-                    const t = i / 17;
-                    const y = 110 + t * 680;
-                    const span = Math.sin(t * Math.PI) * 340 + 70;
-                    fronds += `<path d="M800 ${y} Q${800 - span * 0.55} ${y - 36} ${800 - span} ${y + 12} Q${800 - span * 0.5} ${y + 28} 800 ${y + 12} Z" fill="#4ade80" fill-opacity="0.82"/>`;
-                    fronds += `<path d="M800 ${y} Q${800 + span * 0.55} ${y - 36} ${800 + span} ${y + 12} Q${800 + span * 0.5} ${y + 28} 800 ${y + 12} Z" fill="#22c55e" fill-opacity="0.88"/>`;
-                }
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="bgFern" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#064e3b"/>
-                            <stop offset="50%" stop-color="#065f46"/>
-                            <stop offset="100%" stop-color="#022c22"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#bgFern)"/>
-                    <circle cx="320" cy="200" r="240" fill="#34d399" fill-opacity="0.14"/>
-                    <circle cx="1300" cy="720" r="300" fill="#a7f3d0" fill-opacity="0.12"/>
-                    <line x1="800" y1="80" x2="800" y2="850" stroke="#bbf7d0" stroke-width="10" stroke-linecap="round"/>
-                    ${fronds}
-                </svg>`;
-            } else if (p === 'poppy' || p === 'wildflowers' || p === 'flora') {
-                let blooms = '';
-                const coords = [
-                    [260, 560, 58, '#fb923c'], [460, 620, 66, '#f97316'], [690, 540, 52, '#facc15'],
-                    [920, 600, 70, '#f97316'], [1150, 550, 56, '#fb923c'], [1360, 620, 62, '#facc15'],
-                    [360, 720, 60, '#f97316'], [810, 730, 64, '#fb923c'], [1240, 740, 58, '#f97316']
-                ];
-                coords.forEach(([cx, cy, r, col]) => {
-                    blooms += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="900" stroke="#15803d" stroke-width="8"/>`;
-                    for (let a = 0; a < 5; a++) {
-                        const rad = (a * 72 * Math.PI) / 180;
-                        blooms += `<circle cx="${(cx + Math.cos(rad) * r * 0.55).toFixed(0)}" cy="${(cy + Math.sin(rad) * r * 0.55).toFixed(0)}" r="${(r * 0.55).toFixed(0)}" fill="${col}" fill-opacity="0.92"/>`;
-                    }
-                    blooms += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.24).toFixed(0)}" fill="#422006"/>`;
-                });
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="skyMeadow" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="65%" stop-color="#bae6fd"/>
-                            <stop offset="100%" stop-color="#fef08a"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#skyMeadow)"/>
-                    <path d="M0 540 Q420 450 860 530 T1600 490 L1600 900 L0 900 Z" fill="#4ade80"/>
-                    <path d="M0 640 Q520 560 1040 640 T1600 600 L1600 900 L0 900 Z" fill="#22c55e"/>
-                    ${blooms}
-                </svg>`;
-            } else if (p === 'forest' || p === 'ecology') {
-                let trees = '';
-                for (let i = 0; i < 14; i++) {
-                    const x = 60 + i * 115;
-                    const w = 22 + (i % 3) * 10;
-                    trees += `<rect x="${x}" y="0" width="${w}" height="900" fill="#064e3b" fill-opacity="${0.45 + (i % 4) * 0.12}"/>`;
-                }
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="mistBg" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#065f46"/>
-                            <stop offset="50%" stop-color="#34d399"/>
-                            <stop offset="100%" stop-color="#d1fae5"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#mistBg)"/>
-                    <polygon points="220,0 640,0 1120,900 460,900" fill="#ecfdf5" fill-opacity="0.28"/>
-                    ${trees}
-                    <ellipse cx="800" cy="780" rx="950" ry="180" fill="#ecfdf5" fill-opacity="0.45"/>
-                </svg>`;
-            } else if (p === 'marine' || p === 'reef' || p === 'ocean') {
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="oceanBg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="48%" stop-color="#0284c7"/>
-                            <stop offset="100%" stop-color="#0f172a"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#oceanBg)"/>
-                    <polygon points="480,0 740,0 560,900 180,900" fill="#bae6fd" fill-opacity="0.16"/>
-                    <polygon points="880,0 1160,0 1320,900 920,900" fill="#bae6fd" fill-opacity="0.14"/>
-                    <path d="M0 720 Q360 640 780 710 T1600 680 L1600 900 L0 900 Z" fill="#0d9488" fill-opacity="0.7"/>
-                    <circle cx="320" cy="760" r="85" fill="#fb7185" fill-opacity="0.85"/>
-                    <circle cx="430" cy="790" r="65" fill="#fbbf24" fill-opacity="0.85"/>
-                    <circle cx="1180" cy="770" r="95" fill="#f472b6" fill-opacity="0.8"/>
-                    <circle cx="1290" cy="800" r="70" fill="#2dd4bf" fill-opacity="0.85"/>
-                </svg>`;
-            } else if (p === 'astronomy' || p === 'aurora' || p === 'space') {
-                let stars = '';
-                for (let i = 0; i < 65; i++) {
-                    const sx = (i * 257) % 1580 + 10;
-                    const sy = (i * 149) % 620 + 15;
-                    const sr = (i % 3) + 1.4;
-                    stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#ffffff" fill-opacity="${0.5 + (i % 5) * 0.1}"/>`;
-                }
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#020617"/>
-                            <stop offset="55%" stop-color="#1e1b4b"/>
-                            <stop offset="100%" stop-color="#312e81"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#nightBg)"/>
-                    ${stars}
-                    <path d="M0 360 Q440 180 860 330 T1600 240 L1600 470 Q1120 520 740 410 T0 480 Z" fill="#34d399" fill-opacity="0.34"/>
-                    <path d="M0 420 Q480 260 920 390 T1600 310 L1600 520 Q1140 560 760 460 T0 530 Z" fill="#a855f7" fill-opacity="0.28"/>
-                    <polygon points="0,900 340,620 680,790 1060,580 1420,760 1600,660 1600,900" fill="#0f172a"/>
-                </svg>`;
-            } else if (p === 'geology' || p === 'canyon' || p === 'chemistry') {
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="canyonSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#0284c7"/>
-                            <stop offset="50%" stop-color="#fed7aa"/>
-                            <stop offset="100%" stop-color="#fdba74"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#canyonSky)"/>
-                    <path d="M0 440 L420 360 L780 430 L1220 340 L1600 410 L1600 900 L0 900 Z" fill="#c2410c"/>
-                    <path d="M0 540 L460 470 L840 530 L1260 460 L1600 520 L1600 900 L0 900 Z" fill="#ea580c"/>
-                    <path d="M0 650 L500 590 L900 650 L1320 580 L1600 640 L1600 900 L0 900 Z" fill="#9a3412"/>
-                    <path d="M0 760 Q540 700 980 770 T1600 730 L1600 900 L0 900 Z" fill="#0369a1"/>
-                </svg>`;
-            } else {
-                svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-                    <defs>
-                        <linearGradient id="alpineSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#0ea5e9"/>
-                            <stop offset="60%" stop-color="#bae6fd"/>
-                            <stop offset="100%" stop-color="#e0f2fe"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="1600" height="900" fill="url(#alpineSky)"/>
-                    <polygon points="120,620 460,230 780,620" fill="#475569"/>
-                    <polygon points="460,230 370,340 435,365 460,330 505,365 550,335" fill="#f8fafc"/>
-                    <polygon points="560,620 960,190 1360,620" fill="#334155"/>
-                    <polygon points="960,190 855,315 925,345 960,305 1015,345 1065,315" fill="#ffffff"/>
-                    <rect x="0" y="610" width="1600" height="290" fill="#0d9488"/>
-                    <path d="M0 680 Q440 650 880 685 T1600 670 L1600 900 L0 900 Z" fill="#14b8a6" fill-opacity="0.65"/>
-                </svg>`;
-            }
-
-            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.trim())}`;
-        }
-
-        const ONLINE_WALLPAPER_POOL = [
-            {
-                id: 'wp_botanical_leaves',
-                title: 'Botanical Fern Canopy',
-                tag: 'Biology',
-                url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-            },
-            {
-                id: 'wp_botany_wildflowers',
-                title: 'Wildflower Meadow',
-                tag: 'Botany',
-                url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-            },
-            {
-                id: 'wp_canyon_strata',
-                title: 'Sedimentary Canyon',
-                tag: 'Stratigraphy',
-                url: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-            },
-            {
-                id: 'wp_starry_night',
-                title: 'Deep Night Sky',
-                tag: 'Astronomy',
-                url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-            },
-            {
-                id: 'wp_alpine_ridge',
-                title: 'Sunlit Mountain Lake',
-                tag: 'Earth Sci',
-                url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-            },
-            {
-                id: 'wp_aurora_sky',
-                title: 'Polar Aurora Glow',
-                tag: 'Magnetosphere',
-                url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('aurora')
-            },
-            {
-                id: 'wp_pacific_waves',
-                title: 'Coral Reef Lagoon',
-                tag: 'Marine',
-                url: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-            },
-            {
-                id: 'wp_chemistry_crystal',
-                title: 'Crystal Mineral Lattice',
-                tag: 'Chemistry',
-                url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('chemistry')
-            },
-            {
-                id: 'wp_monarch_pollination',
-                title: 'Monarch Butterfly',
-                tag: 'Symbiosis',
-                url: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-            },
-            {
-                id: 'wp_redwood_mist',
-                title: 'Morning Forest Mist',
-                tag: 'Ecology',
-                url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-            },
-            {
-                id: 'wp_microbiology_cells',
-                title: 'Botanical Leaf Veins',
-                tag: 'Microbiology',
-                url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
-            },
-            {
-                id: 'wp_meteorology_clouds',
-                title: 'Cumulus Sky Dynamics',
-                tag: 'Meteorology',
-                url: 'https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1600&q=80',
-                fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-            }
-        ];
-
-        const WALLPAPER_TOPIC_COLLECTIONS = [
+        const RAW_WALLPAPER_TOPICS = [
             {
                 id: 'topic_ecology',
                 title: 'Ecology & Forests',
                 tag: 'Ecology',
                 description: 'Temperate rainforests, old-growth canopies, mosses, and woodland ecosystems.',
-                bannerUrl: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('forest'),
-                wallpapers: [
-                    {
-                        id: 'eco_1',
-                        title: 'Morning Forest Mist',
-                        tag: 'Ecology',
-                        url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_2',
-                        title: 'Sunlit Woodland Canopy',
-                        tag: 'Forest',
-                        url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_3',
-                        title: 'Temperate Fern Floor',
-                        tag: 'Understory',
-                        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'eco_4',
-                        title: 'Autumn Deciduous Woods',
-                        tag: 'Biome',
-                        url: 'https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_5',
-                        title: 'Mossy Forest Stream',
-                        tag: 'Watershed',
-                        url: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'eco_6',
-                        title: 'Boreal Conifer Ridge',
-                        tag: 'Taiga',
-                        url: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'eco_7',
-                        title: 'Giant Redwood Grove',
-                        tag: 'Old Growth',
-                        url: 'https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_8',
-                        title: 'Bamboo Forest Trail',
-                        tag: 'Canopy',
-                        url: 'https://images.unsplash.com/photo-1440581572325-0bea30075d9d?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'eco_9',
-                        title: 'Birch Trees in Sunlight',
-                        tag: 'Woodland',
-                        url: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_10',
-                        title: 'Rainforest Waterfall',
-                        tag: 'Hydrology',
-                        url: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_11',
-                        title: 'Misty Evergreen Valley',
-                        tag: 'Ecosystem',
-                        url: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('forest')
-                    },
-                    {
-                        id: 'eco_12',
-                        title: 'Emerald Moss Forest',
-                        tag: 'Bryophytes',
-                        url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    }
+                bannerPhotoId: '1448375240586-882707db888b',
+                items: [
+                    ['eco_1', 'Morning Forest Mist', 'Ecology', '1448375240586-882707db888b'],
+                    ['eco_2', 'Sunlit Woodland Canopy', 'Forest', '1441974231531-c6227db76b6e'],
+                    ['eco_3', 'Temperate Fern Floor', 'Understory', '1518531933037-91b2f5f229cc'],
+                    ['eco_4', 'Autumn Deciduous Woods', 'Biome', '1476820865390-c52aeebb9891'],
+                    ['eco_5', 'Mossy Forest Stream', 'Watershed', '1432405972618-c60b0225b8f9'],
+                    ['eco_6', 'Boreal Conifer Ridge', 'Taiga', '1511497584788-876760111969'],
+                    ['eco_7', 'Giant Redwood Grove', 'Old Growth', '1425913397330-cf8af2ff40a1'],
+                    ['eco_8', 'Bamboo Forest Trail', 'Canopy', '1440581572325-0bea30075d9d'],
+                    ['eco_9', 'Birch Trees in Sunlight', 'Woodland', '1473448912268-2022ce9509d8'],
+                    ['eco_10', 'Rainforest Waterfall', 'Hydrology', '1433086966358-54859d0ed716'],
+                    ['eco_11', 'Misty Evergreen Valley', 'Ecosystem', '1502082553048-f009c37129b9'],
+                    ['eco_12', 'Emerald Moss Forest', 'Bryophytes', '1542273917363-3b1817f69a2d']
                 ]
             },
             {
@@ -1273,93 +929,20 @@
                 title: 'Marine & Oceans',
                 tag: 'Marine',
                 description: 'Coral reefs, pelagic currents, coastal tides, and marine biodiversity.',
-                bannerUrl: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('marine'),
-                wallpapers: [
-                    {
-                        id: 'mar_1',
-                        title: 'Vibrant Coral Reef',
-                        tag: 'Reef',
-                        url: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_2',
-                        title: 'Open Ocean Horizon',
-                        tag: 'Pelagic',
-                        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_3',
-                        title: 'Pacific Coastal Surf',
-                        tag: 'Tidal',
-                        url: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_4',
-                        title: 'Underwater Sunbeams',
-                        tag: 'Photic Zone',
-                        url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_5',
-                        title: 'Turquoise Atoll Lagoon',
-                        tag: 'Atoll',
-                        url: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_6',
-                        title: 'Sea Turtle Reef',
-                        tag: 'Fauna',
-                        url: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_7',
-                        title: 'Bioluminescent Jellyfish',
-                        tag: 'Cnidaria',
-                        url: 'https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_8',
-                        title: 'Kelp Forest Canopy',
-                        tag: 'Algae',
-                        url: 'https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_9',
-                        title: 'Deep Blue Wave Crest',
-                        tag: 'Currents',
-                        url: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_10',
-                        title: 'Tropical Reef Fish School',
-                        tag: 'Biodiversity',
-                        url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_11',
-                        title: 'Rocky Tide Pool Coast',
-                        tag: 'Intertidal',
-                        url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    },
-                    {
-                        id: 'mar_12',
-                        title: 'Aerial Coral Shoals',
-                        tag: 'Bathymetry',
-                        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('marine')
-                    }
+                bannerPhotoId: '1546026423-cc4642628d2b',
+                items: [
+                    ['mar_1', 'Vibrant Coral Reef', 'Reef', '1546026423-cc4642628d2b'],
+                    ['mar_2', 'Open Ocean Horizon', 'Pelagic', '1507525428034-b723cf961d3e'],
+                    ['mar_3', 'Pacific Coastal Surf', 'Tidal', '1505118380757-91f5f5632de0'],
+                    ['mar_4', 'Underwater Sunbeams', 'Photic Zone', '1518837695005-2083093ee35b'],
+                    ['mar_5', 'Turquoise Atoll Lagoon', 'Atoll', '1506929562872-bb421503ef21'],
+                    ['mar_6', 'Sea Turtle Reef', 'Fauna', '1437622368342-7a3d73a34c8f'],
+                    ['mar_7', 'Bioluminescent Jellyfish', 'Cnidaria', '1545671913-b89ac1b4ac10'],
+                    ['mar_8', 'Kelp Forest Canopy', 'Algae', '1582967788606-a171c1080cb0'],
+                    ['mar_9', 'Deep Blue Wave Crest', 'Currents', '1500375592092-40eb2168fd21'],
+                    ['mar_10', 'Tropical Reef Fish School', 'Biodiversity', '1544551763-46a013bb70d5'],
+                    ['mar_11', 'Rocky Tide Pool Coast', 'Intertidal', '1519046904884-53103b34b206'],
+                    ['mar_12', 'Aerial Coral Shoals', 'Bathymetry', '1507525428034-b723cf961d3e', 85]
                 ]
             },
             {
@@ -1367,93 +950,20 @@
                 title: 'Wilderness & Scenery',
                 tag: 'Wilderness',
                 description: 'Alpine lakes, mountain peaks, river valleys, and untouched national parks.',
-                bannerUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('wilderness'),
-                wallpapers: [
-                    {
-                        id: 'wild_1',
-                        title: 'Yosemite Valley Dawn',
-                        tag: 'Valley',
-                        url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_2',
-                        title: 'Glacial Mountain Lake',
-                        tag: 'Alpine',
-                        url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_3',
-                        title: 'Emerald Fjord Peaks',
-                        tag: 'Fjord',
-                        url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_4',
-                        title: 'Alpine Ridge Reflection',
-                        tag: 'Peaks',
-                        url: 'https://images.unsplash.com/photo-1434725039720-aaad6dd32dfe?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_5',
-                        title: 'Highland River Gorge',
-                        tag: 'Scenery',
-                        url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_6',
-                        title: 'Misty Pine Horizon',
-                        tag: 'Wilderness',
-                        url: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_7',
-                        title: 'Snow-Capped Summit',
-                        tag: 'Glacial',
-                        url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_8',
-                        title: 'Golden Alpine Meadow',
-                        tag: 'Tundra',
-                        url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_9',
-                        title: 'Winding Canyon River',
-                        tag: 'Watershed',
-                        url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_10',
-                        title: 'Sunburst Mountain Pass',
-                        tag: 'Elevation',
-                        url: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_11',
-                        title: 'Mirror Lake Twilight',
-                        tag: 'Dusk',
-                        url: 'https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'wild_12',
-                        title: 'Granite Cliffs & Pines',
-                        tag: 'Sierra',
-                        url: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    }
+                bannerPhotoId: '1506744038136-46273834b3fb',
+                items: [
+                    ['wild_1', 'Yosemite Valley Dawn', 'Valley', '1506744038136-46273834b3fb'],
+                    ['wild_2', 'Glacial Mountain Lake', 'Alpine', '1464822759023-fed622ff2c3b'],
+                    ['wild_3', 'Emerald Fjord Peaks', 'Fjord', '1469474968028-56623f02e42e'],
+                    ['wild_4', 'Alpine Ridge Reflection', 'Peaks', '1434725039720-aaad6dd32dfe'],
+                    ['wild_5', 'Highland River Gorge', 'Scenery', '1470071459604-3b5ec3a7fe05'],
+                    ['wild_6', 'Misty Pine Horizon', 'Wilderness', '1426604966848-d7adac402bff'],
+                    ['wild_7', 'Snow-Capped Summit', 'Glacial', '1454496522488-7a8e488e8606'],
+                    ['wild_8', 'Golden Alpine Meadow', 'Tundra', '1472214103451-9374bd1c798e'],
+                    ['wild_9', 'Winding Canyon River', 'Watershed', '1501785888041-af3ef285b470'],
+                    ['wild_10', 'Sunburst Mountain Pass', 'Elevation', '1483728642387-6c3bdd6c93e5'],
+                    ['wild_11', 'Mirror Lake Twilight', 'Dusk', '1439853949127-fa647821eba0'],
+                    ['wild_12', 'Granite Cliffs & Pines', 'Sierra', '1493246507139-91e8fad9978e']
                 ]
             },
             {
@@ -1461,93 +971,20 @@
                 title: 'Astronomy & Space',
                 tag: 'Astronomy',
                 description: 'Milky Way core, nebulae, solar corona, and polar aurora phenomena.',
-                bannerUrl: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('astronomy'),
-                wallpapers: [
-                    {
-                        id: 'ast_1',
-                        title: 'Milky Way Starfield',
-                        tag: 'Galaxy',
-                        url: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_2',
-                        title: 'Polar Aurora Borealis',
-                        tag: 'Aurora',
-                        url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('aurora')
-                    },
-                    {
-                        id: 'ast_3',
-                        title: 'Deep Space Nebula',
-                        tag: 'Nebula',
-                        url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_4',
-                        title: 'Earth From Orbit',
-                        tag: 'Orbital',
-                        url: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_5',
-                        title: 'Lunar Crater Horizon',
-                        tag: 'Lunar',
-                        url: 'https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_6',
-                        title: 'Solar Eclipse Corona',
-                        tag: 'Solar',
-                        url: 'https://images.unsplash.com/photo-1506443432602-ac2fcd6f54e0?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_7',
-                        title: 'Orion Star Cluster',
-                        tag: 'Constellation',
-                        url: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_8',
-                        title: 'Spiral Galaxy Core',
-                        tag: 'Cosmos',
-                        url: 'https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_9',
-                        title: 'Saturn & Ring System',
-                        tag: 'Planetary',
-                        url: 'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_10',
-                        title: 'Red Planet Surface',
-                        tag: 'Mars',
-                        url: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    },
-                    {
-                        id: 'ast_11',
-                        title: 'Arctic Green Aurora',
-                        tag: 'Ionosphere',
-                        url: 'https://images.unsplash.com/photo-1483347756197-71ef80e95f73?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('aurora')
-                    },
-                    {
-                        id: 'ast_12',
-                        title: 'Desert Night Milky Way',
-                        tag: 'Observatory',
-                        url: 'https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('astronomy')
-                    }
+                bannerPhotoId: '1419242902214-272b3f66ee7a',
+                items: [
+                    ['ast_1', 'Milky Way Starfield', 'Galaxy', '1419242902214-272b3f66ee7a'],
+                    ['ast_2', 'Polar Aurora Borealis', 'Aurora', '1531366936337-7c912a4589a7'],
+                    ['ast_3', 'Deep Space Nebula', 'Nebula', '1462331940025-496dfbfc7564'],
+                    ['ast_4', 'Earth From Orbit', 'Orbital', '1451187580459-43490279c0fa'],
+                    ['ast_5', 'Lunar Crater Horizon', 'Lunar', '1522030299830-16b8d3d049fe'],
+                    ['ast_6', 'Solar Eclipse Corona', 'Solar', '1506443432602-ac2fcd6f54e0'],
+                    ['ast_7', 'Orion Star Cluster', 'Constellation', '1444703686981-a3abbc4d4fe3'],
+                    ['ast_8', 'Spiral Galaxy Core', 'Cosmos', '1543722530-d2c3201371e7'],
+                    ['ast_9', 'Saturn & Ring System', 'Planetary', '1614732414444-096e5f1122d5'],
+                    ['ast_10', 'Red Planet Surface', 'Mars', '1614728894747-a83421e2b9c9'],
+                    ['ast_11', 'Arctic Green Aurora', 'Ionosphere', '1483347756197-71ef80e95f73'],
+                    ['ast_12', 'Desert Night Milky Way', 'Observatory', '1506318137071-a8e063b4bec0']
                 ]
             },
             {
@@ -1555,93 +992,20 @@
                 title: 'Earth & Geology',
                 tag: 'Geology',
                 description: 'Sedimentary canyons, volcanic formations, minerals, and atmospheric clouds.',
-                bannerUrl: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('canyon'),
-                wallpapers: [
-                    {
-                        id: 'geo_1',
-                        title: 'Grand Canyon Strata',
-                        tag: 'Stratigraphy',
-                        url: 'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_2',
-                        title: 'Slot Canyon Sandstone',
-                        tag: 'Erosion',
-                        url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_3',
-                        title: 'Crystal Mineral Lattice',
-                        tag: 'Mineralogy',
-                        url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chemistry')
-                    },
-                    {
-                        id: 'geo_4',
-                        title: 'Volcanic Basalt Coast',
-                        tag: 'Igneous',
-                        url: 'https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_5',
-                        title: 'Cumulus Fair Weather Sky',
-                        tag: 'Atmosphere',
-                        url: 'https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'geo_6',
-                        title: 'Desert Mesa Buttes',
-                        tag: 'Sedimentary',
-                        url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_7',
-                        title: 'Active Lava Fissure',
-                        tag: 'Volcanism',
-                        url: 'https://images.unsplash.com/photo-1462332420958-a05d1e002413?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_8',
-                        title: 'Geothermal Hot Spring',
-                        tag: 'Hydrothermal',
-                        url: 'https://images.unsplash.com/photo-1527489377706-5bf97e608852?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_9',
-                        title: 'Glacial Ice Cave',
-                        tag: 'Cryosphere',
-                        url: 'https://images.unsplash.com/photo-1478827536114-da961b7f86d2?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('wilderness')
-                    },
-                    {
-                        id: 'geo_10',
-                        title: 'Red Rock Arch',
-                        tag: 'Weathering',
-                        url: 'https://images.unsplash.com/photo-1444080748397-f442aa95c3e5?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_11',
-                        title: 'Salt Flat Hexagons',
-                        tag: 'Evaporite',
-                        url: 'https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('canyon')
-                    },
-                    {
-                        id: 'geo_12',
-                        title: 'Amethyst Geode Quartz',
-                        tag: 'Crystals',
-                        url: 'https://images.unsplash.com/photo-1567225557594-88d73e55f2cb?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chemistry')
-                    }
+                bannerPhotoId: '1474044159687-1ee9f3a51722',
+                items: [
+                    ['geo_1', 'Grand Canyon Strata', 'Stratigraphy', '1474044159687-1ee9f3a51722'],
+                    ['geo_2', 'Slot Canyon Sandstone', 'Erosion', '1469854523086-cc02fe5d8800'],
+                    ['geo_3', 'Crystal Mineral Lattice', 'Mineralogy', '1518709268805-4e9042af9f23'],
+                    ['geo_4', 'Volcanic Basalt Coast', 'Igneous', '1476610182048-b716b8518aae'],
+                    ['geo_5', 'Cumulus Fair Weather Sky', 'Atmosphere', '1513002749550-c59d786b8e6c'],
+                    ['geo_6', 'Desert Mesa Buttes', 'Sedimentary', '1509316785289-025f5b846b35'],
+                    ['geo_7', 'Active Lava Fissure', 'Volcanism', '1462332420958-a05d1e002413'],
+                    ['geo_8', 'Geothermal Hot Spring', 'Hydrothermal', '1527489377706-5bf97e608852'],
+                    ['geo_9', 'Glacial Ice Cave', 'Cryosphere', '1478827536114-da961b7f86d2'],
+                    ['geo_10', 'Red Rock Arch', 'Weathering', '1444080748397-f442aa95c3e5'],
+                    ['geo_11', 'Salt Flat Hexagons', 'Evaporite', '1518182170546-07661fd94144'],
+                    ['geo_12', 'Amethyst Geode Quartz', 'Crystals', '1567225557594-88d73e55f2cb']
                 ]
             },
             {
@@ -1649,111 +1013,57 @@
                 title: 'Biology & Botany',
                 tag: 'Biology',
                 description: 'Plant structures, chloroplasts, pollinators, wildflowers, and botanical life.',
-                bannerUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80',
-                bannerFallback: buildBespokeScienceSvgDataUri('fern'),
-                wallpapers: [
-                    {
-                        id: 'bio_1',
-                        title: 'Emerald Fern Fronds',
-                        tag: 'Botany',
-                        url: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'bio_2',
-                        title: 'Sunlit Wildflower Bloom',
-                        tag: 'Angiosperm',
-                        url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-                    },
-                    {
-                        id: 'bio_3',
-                        title: 'Chlorophyll Leaf Venation',
-                        tag: 'Cell Bio',
-                        url: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
-                    },
-                    {
-                        id: 'bio_4',
-                        title: 'Dewdrops on Foliage',
-                        tag: 'Plant Phys',
-                        url: 'https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
-                    },
-                    {
-                        id: 'bio_5',
-                        title: 'Pollinator & Blossom',
-                        tag: 'Symbiosis',
-                        url: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-                    },
-                    {
-                        id: 'bio_6',
-                        title: 'Alpine Wildflower Meadow',
-                        tag: 'Flora',
-                        url: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-                    },
-                    {
-                        id: 'bio_7',
-                        title: 'Honeybee on Lavender',
-                        tag: 'Pollination',
-                        url: 'https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-                    },
-                    {
-                        id: 'bio_8',
-                        title: 'Fibonacci Succulent',
-                        tag: 'Phyllotaxy',
-                        url: 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
-                    },
-                    {
-                        id: 'bio_9',
-                        title: 'Woodland Fungi & Spores',
-                        tag: 'Mycology',
-                        url: 'https://images.unsplash.com/photo-1504198266287-1659872e6590?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'bio_10',
-                        title: 'Sunlit Maple Canopy',
-                        tag: 'Photosynthesis',
-                        url: 'https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('fern')
-                    },
-                    {
-                        id: 'bio_11',
-                        title: 'Lotus Pond Blossoms',
-                        tag: 'Hydrophyte',
-                        url: 'https://images.unsplash.com/photo-1474557157379-8aa74a6ef541?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('poppy')
-                    },
-                    {
-                        id: 'bio_12',
-                        title: 'Monstera Leaf Fenestration',
-                        tag: 'Morphology',
-                        url: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1600&q=80',
-                        fallbackUrl: buildBespokeScienceSvgDataUri('chloroplasts')
-                    }
+                bannerPhotoId: '1490750967868-88aa4486c946',
+                items: [
+                    ['bio_1', 'Emerald Fern Fronds', 'Botany', '1518531933037-91b2f5f229cc'],
+                    ['bio_2', 'Sunlit Wildflower Bloom', 'Angiosperm', '1490750967868-88aa4486c946'],
+                    ['bio_3', 'Chlorophyll Leaf Venation', 'Cell Bio', '1501004318641-b39e6451bec6'],
+                    ['bio_4', 'Dewdrops on Foliage', 'Plant Phys', '1470058869958-2a77ade41c02'],
+                    ['bio_5', 'Pollinator & Blossom', 'Symbiosis', '1558642452-9d2a7deb7f62'],
+                    ['bio_6', 'Alpine Wildflower Meadow', 'Flora', '1465146344425-f00d5f5c8f07'],
+                    ['bio_7', 'Honeybee on Lavender', 'Pollination', '1471943311424-646960669fbc'],
+                    ['bio_8', 'Fibonacci Succulent', 'Phyllotaxy', '1459411552884-841db9b3cc2a'],
+                    ['bio_9', 'Woodland Fungi & Spores', 'Mycology', '1504198266287-1659872e6590'],
+                    ['bio_10', 'Sunlit Maple Canopy', 'Photosynthesis', '1477414348463-c0eb7f1359b6'],
+                    ['bio_11', 'Lotus Pond Blossoms', 'Hydrophyte', '1474557157379-8aa74a6ef541'],
+                    ['bio_12', 'Monstera Leaf Fenestration', 'Morphology', '1545241047-6083a3684587']
                 ]
             }
         ];
 
-        function findFallbackForWallpaperUrl(targetUrl) {
-            const clean = String(targetUrl || '').trim();
-            if (!clean) return buildBespokeScienceSvgDataUri('biology');
-            for (const wp of ONLINE_WALLPAPER_POOL) {
-                if (wp.url === clean && wp.fallbackUrl) return wp.fallbackUrl;
-            }
-            for (const topic of WALLPAPER_TOPIC_COLLECTIONS) {
-                if (topic.bannerUrl === clean && topic.bannerFallback) return topic.bannerFallback;
-                for (const wp of topic.wallpapers) {
-                    if (wp.url === clean && wp.fallbackUrl) return wp.fallbackUrl;
-                }
-            }
-            return buildBespokeScienceSvgDataUri('biology');
-        }
+        const WALLPAPER_TOPIC_COLLECTIONS = RAW_WALLPAPER_TOPICS.map(topic => ({
+            id: topic.id,
+            title: topic.title,
+            tag: topic.tag,
+            description: topic.description,
+            bannerUrl: unsplashUrl(topic.bannerPhotoId),
+            wallpapers: topic.items.map(([id, title, tag, photoId, q]) => ({
+                id,
+                title,
+                tag,
+                url: unsplashUrl(photoId, q || 80)
+            }))
+        }));
+
+        const ONLINE_WALLPAPER_POOL = [
+            ['wp_botanical_leaves', 'Botanical Fern Canopy', 'Biology', '1518531933037-91b2f5f229cc'],
+            ['wp_botany_wildflowers', 'Wildflower Meadow', 'Botany', '1490750967868-88aa4486c946'],
+            ['wp_canyon_strata', 'Sedimentary Canyon', 'Stratigraphy', '1474044159687-1ee9f3a51722'],
+            ['wp_starry_night', 'Deep Night Sky', 'Astronomy', '1419242902214-272b3f66ee7a'],
+            ['wp_alpine_ridge', 'Sunlit Mountain Lake', 'Earth Sci', '1506744038136-46273834b3fb'],
+            ['wp_aurora_sky', 'Polar Aurora Glow', 'Magnetosphere', '1531366936337-7c912a4589a7'],
+            ['wp_pacific_waves', 'Coral Reef Lagoon', 'Marine', '1546026423-cc4642628d2b'],
+            ['wp_chemistry_crystal', 'Crystal Mineral Lattice', 'Chemistry', '1518709268805-4e9042af9f23'],
+            ['wp_monarch_pollination', 'Monarch Butterfly', 'Symbiosis', '1558642452-9d2a7deb7f62'],
+            ['wp_redwood_mist', 'Morning Forest Mist', 'Ecology', '1448375240586-882707db888b'],
+            ['wp_microbiology_cells', 'Botanical Leaf Veins', 'Microbiology', '1501004318641-b39e6451bec6'],
+            ['wp_meteorology_clouds', 'Cumulus Sky Dynamics', 'Meteorology', '1513002749550-c59d786b8e6c']
+        ].map(([id, title, tag, photoId]) => ({
+            id,
+            title,
+            tag,
+            url: unsplashUrl(photoId)
+        }));
 
         function getDateKey(dateObj = new Date()) {
             const y = dateObj.getFullYear();
@@ -1790,13 +1100,12 @@
                             <div class="daily-wallpaper-thumb-wrap">
                                 <img src="${escapeHtml(wp.url)}"
                                      data-primary-url="${escapeHtml(wp.url)}"
-                                     data-fallback-url="${escapeHtml(wp.fallbackUrl || '')}"
                                      alt="${escapeHtml(wp.title)}"
                                      loading="lazy" />
                                 <div class="daily-wallpaper-retry-overlay">
                                     <i data-lucide="image-off" class="w-4 h-4"></i>
-                                    <span class="text-[10px] font-bold">Preview unavailable</span>
-                                    <span data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white text-teal-800 text-[10px] font-extrabold shadow-2xs">Retry</span>
+                                    <span class="text-[10px] font-extrabold">Didn't load</span>
+                                    <span data-retry-wp="${escapeHtml(wp.url)}" class="px-2 py-0.5 rounded-md bg-white text-slate-900 text-[10px] font-extrabold shadow-2xs">Retry</span>
                                 </div>
                             </div>
                             <div class="daily-wallpaper-footer">
@@ -1874,7 +1183,6 @@
             }
             const { xTargets, yTargets } = getSnapTargets(excludeWidgetId);
 
-            // Check left edge, horizontal center, and right edge
             const xCandidates = [
                 { offset: 0, pos: rawX },
                 { offset: w / 2, pos: rawX + w / 2 },
@@ -1892,7 +1200,6 @@
                 }
             }
 
-            // Check top edge, vertical center, and bottom edge
             const yCandidates = [
                 { offset: 0, pos: rawY },
                 { offset: h / 2, pos: rawY + h / 2 },
@@ -1913,7 +1220,6 @@
             const snappedX = bestDx !== null ? rawX + bestDx : rawX;
             const snappedY = bestDy !== null ? rawY + bestDy : rawY;
 
-            // Collect all matching guide lines at the snapped position
             const matchedV = [];
             if (bestDx !== null) {
                 [snappedX, snappedX + w / 2, snappedX + w].forEach(edge => {
@@ -2136,7 +1442,6 @@
                 const now = ctx.currentTime;
 
                 if (soundType === 'school-bell') {
-                    // Classic loud classroom electric / brass bell (rapid striker hits + metallic overtones)
                     const totalDur = 1.25;
                     const hitTimes = [0, 0.075, 0.15, 0.225, 0.30, 0.375, 0.45, 0.525, 0.60, 0.675];
                     const partials = [987.77, 1479.98, 2217.46, 2959.96];
@@ -2159,7 +1464,6 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (totalDur + 0.2) * 1000);
                 } else if (soundType === 'desk-bell') {
-                    // Crisp, bright single metallic desk bell "DING!" with long harmonic shimmer
                     const dur = 1.3;
                     const harmonics = [
                         { freq: 1318.51, weight: 0.42 },
@@ -2182,7 +1486,6 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (dur + 0.15) * 1000);
                 } else if (soundType === 'triple-chime') {
-                    // Bright 3-note classroom attention chime
                     const notes = [659.25, 830.61, 987.77];
                     notes.forEach((freq, idx) => {
                         const startAt = now + idx * 0.14;
@@ -2200,7 +1503,6 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1050);
                 } else if (soundType === 'gong') {
-                    // Deep resonant mindfulness/attention gong
                     const dur = 1.5;
                     [196.0, 293.66, 440.0].forEach((freq, idx) => {
                         const osc = ctx.createOscillator();
@@ -2217,7 +1519,6 @@
                     });
                     setTimeout(() => { try { ctx.close(); } catch (_) {} }, (dur + 0.15) * 1000);
                 } else {
-                    // Gentle Chime (scaled by user's alert volume)
                     const dur = 0.45;
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -2237,7 +1538,7 @@
         }
 
         /* ==========================================================================
-           DEFAULT DATA & PROFILE SANITIZATION (MR. HUANG ONLY, 5 AGENDAS PER TEACHER)
+           DEFAULT DATA & PROFILE SANITIZATION
            ========================================================================== */
         function buildDefaultTeacherAgendas(teacherName = 'Mr. Huang', subject = 'Biology') {
             const nowIso = new Date().toISOString();
@@ -2339,6 +1640,23 @@
             ];
         }
 
+        function createBoardScreen({ id = uid('screen'), teacherId, name, initialAgendaId }) {
+            return {
+                id,
+                teacherId,
+                name,
+                theme: 'theme-daylight-sky',
+                customBgUrl: '',
+                customBgColor: '',
+                bgType: 'theme',
+                bgVideoUrl: '',
+                bgVideoDim: true,
+                bgVideoMuted: true,
+                bgVideoVolume: 0,
+                widgets: createStarterWidgets(initialAgendaId)
+            };
+        }
+
         function buildDefaultSeedData() {
             const staffAgendas = buildDefaultTeacherAgendas('Staff', 'Science Department');
             const huangAgendas = buildDefaultTeacherAgendas('Mr. Huang', 'Biology');
@@ -2366,76 +1684,52 @@
             ];
 
             const screens = [
-                {
+                createBoardScreen({
                     id: 'screen_staff_main',
                     teacherId: 'prof_staff',
                     name: 'Department Main Board',
-                    theme: 'theme-daylight-sky',
-                    customBgUrl: '',
-                    customBgColor: '',
-                    bgType: 'theme',
-                    bgVideoUrl: '',
-                    bgVideoDim: true,
-                    bgVideoMuted: true,
-                    bgVideoVolume: 0,
-                    widgets: createStarterWidgets(staffAgendas[0].id)
-                },
-                {
+                    initialAgendaId: staffAgendas[0].id
+                }),
+                createBoardScreen({
                     id: 'screen_huang_daily',
                     teacherId: 'prof_huang',
                     name: '1st Period - Daily Warm-Up',
-                    theme: 'theme-daylight-sky',
-                    customBgUrl: '',
-                    customBgColor: '',
-                    bgType: 'theme',
-                    bgVideoUrl: '',
-                    bgVideoDim: true,
-                    bgVideoMuted: true,
-                    bgVideoVolume: 0,
-                    widgets: createStarterWidgets(huangAgendas[0].id)
-                }
+                    initialAgendaId: huangAgendas[0].id
+                })
             ];
 
             return { teachers, screens };
         }
 
         function buildGuestLocalSeedData() {
-            const nowIso = new Date().toISOString();
             const localAgenda = {
                 id: 'ag_local_guest_1',
                 title: 'Classroom Warm-Up & Goals',
-                updatedAt: nowIso,
+                updatedAt: new Date().toISOString(),
                 content: '<h2>Today\'s Classroom Board</h2><p><strong>Local Sandbox Mode:</strong> Changes here are saved only on this computer.</p><ul><li>Review daily warm-up prompt</li><li>Check timer and lab work mode</li><li>Enter staff password to load your teacher profile</li></ul>'
             };
-            const teachers = [
-                {
-                    id: 'local_guest',
-                    name: 'Local Board',
-                    subject: 'Classroom Guest',
-                    color: '#475569',
-                    rosters: {
-                        'Class Roster': ['Student 1', 'Student 2', 'Student 3', 'Student 4', 'Student 5', 'Student 6']
-                    },
-                    agendas: [localAgenda]
-                }
-            ];
-            const screens = [
-                {
-                    id: 'screen_local_guest_1',
-                    teacherId: 'local_guest',
-                    name: 'Local Classroom Board',
-                    theme: 'theme-daylight-sky',
-                    customBgUrl: '',
-                    customBgColor: '',
-                    bgType: 'theme',
-                    bgVideoUrl: '',
-                    bgVideoDim: true,
-                    bgVideoMuted: true,
-                    bgVideoVolume: 0,
-                    widgets: createStarterWidgets(localAgenda.id)
-                }
-            ];
-            return { teachers, screens };
+            return {
+                teachers: [
+                    {
+                        id: 'local_guest',
+                        name: 'Local Board',
+                        subject: 'Classroom Guest',
+                        color: '#475569',
+                        rosters: {
+                            'Class Roster': ['Student 1', 'Student 2', 'Student 3', 'Student 4', 'Student 5', 'Student 6']
+                        },
+                        agendas: [localAgenda]
+                    }
+                ],
+                screens: [
+                    createBoardScreen({
+                        id: 'screen_local_guest_1',
+                        teacherId: 'local_guest',
+                        name: 'Local Classroom Board',
+                        initialAgendaId: localAgenda.id
+                    })
+                ]
+            };
         }
 
         function getDefaultStartupTeacherId() {
@@ -2458,32 +1752,37 @@
             } catch (_) {}
         }
 
-        function loadGuestLocalCache() {
+        function readStorageCache(storageKey, requireNonEmptyTeachers = false) {
             try {
-                const raw = localStorage.getItem(GUEST_LOCAL_STORAGE_KEY);
+                const raw = localStorage.getItem(storageKey);
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
-                if (!parsed || !Array.isArray(parsed.teachers) || parsed.teachers.length === 0) return null;
+                if (requireNonEmptyTeachers && (!parsed || !Array.isArray(parsed.teachers) || parsed.teachers.length === 0)) {
+                    return null;
+                }
                 return parsed;
             } catch (_) {
                 return null;
             }
         }
 
-        function saveGuestLocalCache() {
+        function writeStorageCache(storageKey, payload) {
             try {
-                localStorage.setItem(GUEST_LOCAL_STORAGE_KEY, JSON.stringify({
-                    version: 1,
-                    updatedAt: new Date().toISOString(),
-                    activeTeacherId: 'local_guest',
-                    activeScreenId: state.activeScreenId,
-                    teachers: state.teachers,
-                    screens: state.screens
-                }));
+                localStorage.setItem(storageKey, JSON.stringify(payload));
             } catch (err) {
-                console.warn('Guest LocalStorage write skipped:', err);
+                console.warn('LocalStorage write skipped:', err);
             }
         }
+
+        const loadGuestLocalCache = () => readStorageCache(GUEST_LOCAL_STORAGE_KEY, true);
+        const saveGuestLocalCache = () => writeStorageCache(GUEST_LOCAL_STORAGE_KEY, {
+            version: 1,
+            updatedAt: new Date().toISOString(),
+            activeTeacherId: 'local_guest',
+            activeScreenId: state.activeScreenId,
+            teachers: state.teachers,
+            screens: state.screens
+        });
 
         function enterLocalGuestMode(showFeedback = false) {
             clearTimeout(state.syncTimer);
@@ -2692,20 +1991,12 @@
                 ensureTeacherAgendas(huang);
                 const huangScreens = filteredScreens.filter(s => s.teacherId === huang.id);
                 if (huangScreens.length === 0) {
-                    filteredScreens.push({
+                    filteredScreens.push(createBoardScreen({
                         id: 'screen_huang_daily',
                         teacherId: huang.id,
                         name: '1st Period - Daily Warm-Up',
-                        theme: 'theme-daylight-sky',
-                        customBgUrl: '',
-                        customBgColor: '',
-                        bgType: 'theme',
-                        bgVideoUrl: '',
-                        bgVideoDim: true,
-                        bgVideoMuted: true,
-                        bgVideoVolume: 0,
-                        widgets: createStarterWidgets(huang.agendas[0]?.id)
-                    });
+                        initialAgendaId: huang.agendas[0]?.id
+                    }));
                     changed = true;
                 }
             }
@@ -2727,20 +2018,12 @@
                     agendas: staffAgendas
                 };
                 filteredTeachers.unshift(staff);
-                filteredScreens.unshift({
+                filteredScreens.unshift(createBoardScreen({
                     id: 'screen_staff_main',
-                    teacherId: 'prof_staff',
+                    teacherId: staff.id,
                     name: 'Department Main Board',
-                    theme: 'theme-daylight-sky',
-                    customBgUrl: '',
-                    customBgColor: '',
-                    bgType: 'theme',
-                    bgVideoUrl: '',
-                    bgVideoDim: true,
-                    bgVideoMuted: true,
-                    bgVideoVolume: 0,
-                    widgets: createStarterWidgets(staffAgendas[0]?.id)
-                });
+                    initialAgendaId: staffAgendas[0]?.id
+                }));
                 changed = true;
             } else {
                 ensureTeacherAgendas(staff);
@@ -2752,20 +2035,12 @@
                 }
                 const staffScreens = filteredScreens.filter(s => s.teacherId === staff.id);
                 if (staffScreens.length === 0) {
-                    filteredScreens.unshift({
+                    filteredScreens.unshift(createBoardScreen({
                         id: 'screen_staff_main',
                         teacherId: staff.id,
                         name: 'Department Main Board',
-                        theme: 'theme-daylight-sky',
-                        customBgUrl: '',
-                        customBgColor: '',
-                        bgType: 'theme',
-                        bgVideoUrl: '',
-                        bgVideoDim: true,
-                        bgVideoMuted: true,
-                        bgVideoVolume: 0,
-                        widgets: createStarterWidgets(staff.agendas[0]?.id)
-                    });
+                        initialAgendaId: staff.agendas[0]?.id
+                    }));
                     changed = true;
                 }
             }
@@ -2850,23 +2125,8 @@
             };
         }
 
-        function saveToLocalCache() {
-            try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(serializeWorkspace()));
-            } catch (err) {
-                console.warn('LocalStorage write skipped:', err);
-            }
-        }
-
-        function loadFromLocalCache() {
-            try {
-                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-                if (!raw) return null;
-                return JSON.parse(raw);
-            } catch (_) {
-                return null;
-            }
-        }
+        const saveToLocalCache = () => writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
+        const loadFromLocalCache = () => readStorageCache(LOCAL_STORAGE_KEY, false);
 
         function scheduleWorkspaceSave() {
             if (!state.isStaffUnlocked) {
@@ -3030,20 +2290,11 @@
             state.activeTeacherId = target.id;
             const screens = getTeacherScreens(target.id);
             if (screens.length === 0) {
-                const created = {
-                    id: uid('screen'),
+                const created = createBoardScreen({
                     teacherId: target.id,
                     name: 'Daily Agenda Board',
-                    theme: 'theme-daylight-sky',
-                    customBgUrl: '',
-                    customBgColor: '',
-                    bgType: 'theme',
-                    bgVideoUrl: '',
-                    bgVideoDim: true,
-                    bgVideoMuted: true,
-                    bgVideoVolume: 0,
-                    widgets: createStarterWidgets(target.agendas[0]?.id)
-                };
+                    initialAgendaId: target.agendas[0]?.id
+                });
                 state.screens.push(created);
                 state.activeScreenId = created.id;
             } else {
@@ -3722,7 +2973,7 @@
                             }
                         });
                         vidEl.addEventListener('error', () => {
-                            showToast('Background video could not load — falling back to daylight sky.');
+                            showToast("Background video didn't load — check the URL or choose another.");
                             screen.bgType = 'theme';
                             applyScreenBackground(screen);
                             scheduleWorkspaceSave();
@@ -3749,10 +3000,7 @@
                     const probe = new Image();
                     probe.onerror = () => {
                         if (getActiveScreen()?.id !== screen.id || screen.bgType === 'video') return;
-                        const svgFallback = findFallbackForWallpaperUrl(rawUrl);
-                        screen.customBgUrl = svgFallback;
-                        canvas.style.backgroundImage = `linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), url("${svgFallback.replace(/"/g, '%22')}")`;
-                        scheduleWorkspaceSave();
+                        showToast("Background image didn't load — check the link or choose another.");
                     };
                     probe.src = rawUrl;
                 }
@@ -4926,7 +4174,7 @@
             registerWidgetCleanup(widget.id, () => clearInterval(timerId));
         }
 
-        /* 4. VOLUME METER WIDGET (Immediate Mic/Audio Teardown on Close) */
+        /* 4. VOLUME METER WIDGET */
         function renderVolumeWidget(widget, bodyEl) {
             if (typeof widget.data.threshold !== 'number') widget.data.threshold = 65;
             if (!widget.data.soundType) {
@@ -5197,7 +4445,7 @@
             });
         }
 
-        /* 5. AD-FREE VIDEO PLAYER WIDGET (Start Timestamp, Loop & Fill-Board Theater Mode) */
+        /* 5. AD-FREE VIDEO PLAYER WIDGET */
         function parseYouTubeId(input) {
             const raw = String(input || '').trim();
             if (!raw) return null;
@@ -5470,7 +4718,7 @@
             });
         }
 
-        /* 5B. IMAGE WIDGET (Bell Schedule, Diagrams, Photo Upload or Online URL) */
+        /* 5B. IMAGE WIDGET */
         function compressImageFileToDataUrl(file, maxDimension = 1400, quality = 0.84) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -5610,7 +4858,7 @@
 
             const imgEl = bodyEl.querySelector('img');
             imgEl?.addEventListener('error', () => {
-                showToast('Image URL could not be loaded.');
+                showToast("Image didn't load — check the URL or choose another.");
             }, { once: true });
 
             bodyEl.querySelector('[data-img-exit-full-board]')?.addEventListener('click', (e) => {
@@ -6207,7 +5455,7 @@
             }
         }
 
-        /* 6B. TEXT BOX WIDGET (External Floating Toolbar with Text Type, Font Color & Selection-Aware Resize) */
+        /* 6B. TEXT BOX WIDGET */
         function renderTextBoxWidget(widget, bodyEl) {
             if (typeof widget.data.fontSize !== 'number') widget.data.fontSize = 18;
             const align = widget.data.align || 'left';
@@ -6351,7 +5599,6 @@
                 { id: 'lab', label: 'Lab', icon: 'flask-conical' }
             ];
 
-            // Backward-compatible mapping from legacy mode keys
             const legacyModeMap = {
                 silence: 'individual',
                 whisper: 'pairs',
@@ -6648,7 +5895,7 @@
             });
         }
 
-        /* 11. SKETCH PAD WIDGET (Pen + Eraser Tools & Small/Medium/Large Brush Sizes) */
+        /* 11. SKETCH PAD WIDGET */
         function renderSketchWidget(widget, bodyEl) {
             const penColors = ['#0f172a', '#0d9488', '#e11d48', '#2563eb', '#d97706'];
             const sizeOptions = [
@@ -7753,20 +7000,12 @@
                             agendas: initialAgendas
                         });
 
-                        state.screens.push({
+                        state.screens.push(createBoardScreen({
                             id: newScreenId,
                             teacherId: newTeacherId,
                             name: `${name}'s Board`,
-                            theme: 'theme-daylight-sky',
-                            customBgUrl: '',
-                            customBgColor: '',
-                            bgType: 'theme',
-                            bgVideoUrl: '',
-                            bgVideoDim: true,
-                            bgVideoMuted: true,
-                            bgVideoVolume: 0,
-                            widgets: createStarterWidgets(initialAgendas[0]?.id)
-                        });
+                            initialAgendaId: initialAgendas[0]?.id
+                        }));
 
                         state.activeTeacherId = newTeacherId;
                         state.activeScreenId = newScreenId;
@@ -7803,20 +7042,11 @@
                     `,
                     onConfirm: () => {
                         const screenName = document.getElementById('newScreenNameInput')?.value.trim() || `Screen ${existing.length + 1}`;
-                        const created = {
-                            id: uid('screen'),
+                        const created = createBoardScreen({
                             teacherId: teacher.id,
                             name: screenName,
-                            theme: 'theme-daylight-sky',
-                            customBgUrl: '',
-                            customBgColor: '',
-                            bgType: 'theme',
-                            bgVideoUrl: '',
-                            bgVideoDim: true,
-                            bgVideoMuted: true,
-                            bgVideoVolume: 0,
-                            widgets: createStarterWidgets(agendas[0]?.id)
-                        };
+                            initialAgendaId: agendas[0]?.id
+                        });
                         state.screens.push(created);
                         state.activeScreenId = created.id;
                         renderTeacherUI();
@@ -7996,7 +7226,7 @@
                                     ${WALLPAPER_TOPIC_COLLECTIONS.map(topic => `
                                         <button type="button" data-open-topic="${topic.id}" class="topic-banner-card">
                                             <div class="topic-banner-visual">
-                                                <img src="${escapeHtml(topic.bannerUrl)}" data-fallback-src="${escapeHtml(topic.bannerFallback)}" alt="${escapeHtml(topic.title)}" loading="lazy" />
+                                                <img src="${escapeHtml(topic.bannerUrl)}" alt="${escapeHtml(topic.title)}" loading="lazy" />
                                                 <div class="topic-banner-scrim">
                                                     <div>
                                                         <div class="text-xs font-extrabold">${escapeHtml(topic.title)}</div>
@@ -8069,13 +7299,21 @@
                 setTimeout(() => {
                     const bindWallpaperCardClicks = (containerEl) => {
                         if (!containerEl) return;
-                        containerEl.querySelectorAll('img[data-fallback-src]').forEach(img => {
+                        containerEl.querySelectorAll('.daily-wallpaper-thumb-wrap img').forEach(img => {
+                            const overlay = img.parentElement?.querySelector('.daily-wallpaper-retry-overlay');
+                            const primaryUrl = img.getAttribute('data-primary-url') || img.src;
                             img.addEventListener('error', () => {
-                                const fb = img.getAttribute('data-fallback-src');
-                                if (fb && img.src !== fb) {
-                                    img.src = fb;
-                                }
-                            }, { once: true });
+                                overlay?.classList.add('is-visible');
+                            });
+                            img.addEventListener('load', () => {
+                                overlay?.classList.remove('is-visible');
+                            });
+                            overlay?.querySelector('[data-retry-wp]')?.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                overlay.classList.remove('is-visible');
+                                const sep = primaryUrl.includes('?') ? '&' : '?';
+                                img.src = `${primaryUrl}${sep}retry=${Date.now()}`;
+                            });
                         });
                         containerEl.querySelectorAll('[data-daily-wp-url]').forEach(btn => {
                             btn.addEventListener('click', () => {
