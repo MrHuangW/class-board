@@ -8136,9 +8136,13 @@
                         if (diagEl) diagEl.textContent = 'Testing connection...';
                         const res = await fetchFromAppsScript();
                         if (diagEl) {
-                            diagEl.innerHTML = res.ok
-                                ? '<span class="text-emerald-700 font-bold">✓ Connected to Google Apps Script!</span>'
-                                : '<span class="text-rose-600 font-bold">Could not reach endpoint. Check Web App deployment permissions.</span>';
+                            if (!res.ok) {
+                                diagEl.innerHTML = '<span class="text-rose-600 font-bold">Could not reach endpoint. Check Web App deployment permissions.</span>';
+                            } else if (res.data?.backendVersion === 5) {
+                                diagEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Connected to v5 Multi-Tab Backend! (${res.data.migrated ? 'Multi-tab sheets active' : 'Ready — click Force Push to create tabs'})</span>`;
+                            } else {
+                                diagEl.innerHTML = '<span class="text-amber-700 font-bold">⚠ Connected, but Google Sheet is still running the OLD single-cell script. In Apps Script, press Ctrl+S then Deploy → Manage deployments → Edit → Version: New version → Deploy.</span>';
+                            }
                         }
                     });
 
