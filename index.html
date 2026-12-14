@@ -2291,10 +2291,11 @@
             refreshIcons();
         }
 
-        function serializeWorkspace() {
+        function serializeWorkspace(targetTeacherId = null) {
             return {
-                version: 4,
+                version: 5,
                 updatedAt: new Date().toISOString(),
+                targetTeacherId: targetTeacherId || null,
                 activeTeacherId: state.activeTeacherId,
                 activeScreenId: state.activeScreenId,
                 teachers: state.teachers,
@@ -2305,7 +2306,7 @@
         const saveToLocalCache = () => writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
         const loadFromLocalCache = () => readStorageCache(LOCAL_STORAGE_KEY, false);
 
-        function scheduleWorkspaceSave() {
+        function scheduleWorkspaceSave(fullWorkspaceSync = false) {
             if (!state.isStaffUnlocked) {
                 saveGuestLocalCache();
                 setSaveStatus('local-guest');
@@ -2314,12 +2315,13 @@
             saveToLocalCache();
             setSaveStatus('syncing');
             clearTimeout(state.syncTimer);
+            const scopedId = fullWorkspaceSync ? null : state.activeTeacherId;
             state.syncTimer = setTimeout(() => {
-                pushToAppsScript(false);
+                pushToAppsScript(false, scopedId);
             }, 900);
         }
 
-        async function pushToAppsScript(showFeedback = false) {
+        async function pushToAppsScript(showFeedback = false, targetTeacherId = null) {
             if (!state.isStaffUnlocked) return false;
             const url = getAppsScriptUrl();
             if (!url) {
@@ -2327,7 +2329,7 @@
                 return false;
             }
             setSaveStatus('syncing');
-            const payload = JSON.stringify(serializeWorkspace());
+            const payload = JSON.stringify(serializeWorkspace(targetTeacherId));
 
             try {
                 const response = await fetch(url, {
@@ -6908,7 +6910,7 @@
                         renderTeacherUI();
                         renderScreenDropdown();
                         loadActiveScreenToCanvas();
-                        scheduleWorkspaceSave();
+                        scheduleWorkspaceSave(true);
                         showToast(`Created profile for ${name}${pin ? ' (PIN protected)' : ''}!`);
                     }
                 });
@@ -7679,7 +7681,7 @@
                         cloned.widgets = (cloned.widgets || []).map(w => ({ ...w, id: uid('w') }));
                         state.screens.push(cloned);
                         renderTeacherUI();
-                        scheduleWorkspaceSave();
+                        scheduleWorkspaceSave(true);
                         showToast(`Cloned "${activeScreen.name}" to ${targetTeacher.name}!`);
                     }
                 });
