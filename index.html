@@ -2291,11 +2291,10 @@
             refreshIcons();
         }
 
-        function serializeWorkspace(targetTeacherId = null) {
+        function serializeWorkspace() {
             return {
-                version: 5,
+                version: 4,
                 updatedAt: new Date().toISOString(),
-                targetTeacherId: targetTeacherId || null,
                 activeTeacherId: state.activeTeacherId,
                 activeScreenId: state.activeScreenId,
                 teachers: state.teachers,
@@ -2306,7 +2305,7 @@
         const saveToLocalCache = () => writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
         const loadFromLocalCache = () => readStorageCache(LOCAL_STORAGE_KEY, false);
 
-        function scheduleWorkspaceSave(fullWorkspaceSync = false) {
+        function scheduleWorkspaceSave() {
             if (!state.isStaffUnlocked) {
                 saveGuestLocalCache();
                 setSaveStatus('local-guest');
@@ -2315,13 +2314,12 @@
             saveToLocalCache();
             setSaveStatus('syncing');
             clearTimeout(state.syncTimer);
-            const scopedId = fullWorkspaceSync ? null : state.activeTeacherId;
             state.syncTimer = setTimeout(() => {
-                pushToAppsScript(false, scopedId);
+                pushToAppsScript(false);
             }, 900);
         }
 
-        async function pushToAppsScript(showFeedback = false, targetTeacherId = null) {
+        async function pushToAppsScript(showFeedback = false) {
             if (!state.isStaffUnlocked) return false;
             const url = getAppsScriptUrl();
             if (!url) {
@@ -2329,7 +2327,7 @@
                 return false;
             }
             setSaveStatus('syncing');
-            const payload = JSON.stringify(serializeWorkspace(targetTeacherId));
+            const payload = JSON.stringify(serializeWorkspace());
 
             try {
                 const response = await fetch(url, {
@@ -2372,43 +2370,14 @@
             try {
                 const sep = url.includes('?') ? '&' : '?';
                 const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET' });
-                if (res.ok) {
-                    const text = await res.text();
-                    const parsed = JSON.parse(text);
-                    return { ok: true, data: parsed };
-                }
+                if (!res.ok) return { ok: false, data: null };
+                const text = await res.text();
+                const parsed = JSON.parse(text);
+                return { ok: true, data: parsed };
             } catch (err) {
-                console.warn('Apps Script GET failed, trying JSONP fallback:', err);
+                console.warn('Apps Script GET failed:', err);
+                return { ok: false, data: null };
             }
-
-            return await new Promise((resolve) => {
-                const cbName = `__cb_sb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-                const script = document.createElement('script');
-                const timer = setTimeout(() => {
-                    cleanup();
-                    resolve({ ok: false, data: null });
-                }, 10000);
-
-                const cleanup = () => {
-                    clearTimeout(timer);
-                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
-                    if (script.parentNode) script.parentNode.removeChild(script);
-                };
-
-                window[cbName] = (data) => {
-                    cleanup();
-                    resolve({ ok: true, data });
-                };
-
-                script.onerror = () => {
-                    cleanup();
-                    resolve({ ok: false, data: null });
-                };
-
-                const sep = url.includes('?') ? '&' : '?';
-                script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
-                document.head.appendChild(script);
-            });
         }
 
         function applyRemoteWorkspaceData(data, preferredTeacherId = null) {
@@ -6939,7 +6908,7 @@
                         renderTeacherUI();
                         renderScreenDropdown();
                         loadActiveScreenToCanvas();
-                        scheduleWorkspaceSave(true);
+                        scheduleWorkspaceSave();
                         showToast(`Created profile for ${name}${pin ? ' (PIN protected)' : ''}!`);
                     }
                 });
@@ -7710,7 +7679,7 @@
                         cloned.widgets = (cloned.widgets || []).map(w => ({ ...w, id: uid('w') }));
                         state.screens.push(cloned);
                         renderTeacherUI();
-                        scheduleWorkspaceSave(true);
+                        scheduleWorkspaceSave();
                         showToast(`Cloned "${activeScreen.name}" to ${targetTeacher.name}!`);
                     }
                 });
