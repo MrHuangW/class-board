@@ -2426,7 +2426,8 @@
             }
 
             const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) && result.data.teachers.length > 0;
-            if (hasRemoteTeachers) {
+            const hasRemoteScreens = result.data && Array.isArray(result.data.screens) && result.data.screens.length > 0;
+            if (hasRemoteTeachers && hasRemoteScreens) {
                 const { cleaned } = applyRemoteWorkspaceData(result.data, preferredTeacherId);
                 if (cleaned) {
                     return await pushToAppsScript(false);
@@ -2437,7 +2438,7 @@
             }
 
             if (notifyIfEmpty) {
-                showToast('Cloud sheet initialized with Mr. Huang.');
+                showToast('Syncing your saved local screens to Google Sheet...');
             }
             return await pushToAppsScript(false);
         }
