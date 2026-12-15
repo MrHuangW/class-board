@@ -3351,9 +3351,9 @@
                     }
                     resolve(window.YT);
                 };
-                if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+                if (!document.querySelector('script[src*="youtube-nocookie.com/iframe_api"], script[src*="youtube.com/iframe_api"]')) {
                     const tag = document.createElement('script');
-                    tag.src = 'https://www.youtube.com/iframe_api';
+                    tag.src = 'https://www.youtube-nocookie.com/iframe_api';
                     tag.async = true;
                     document.head.appendChild(tag);
                 }
@@ -3626,6 +3626,8 @@
                                 controls: 0,
                                 modestbranding: 1,
                                 rel: 0,
+                                fs: 0,
+                                cc_load_policy: 0,
                                 playsinline: 1,
                                 iv_load_policy: 3,
                                 disablekb: 1,
@@ -5507,11 +5509,20 @@
             }
 
             let playerHtml = '';
+            const ytMountId = ytId ? `yt_widget_player_${widget.id}_${uid('v')}` : '';
             if (ytId) {
-                const loopParams = loop ? `&loop=1&playlist=${ytId}` : '';
-                const startParams = startSec > 0 ? `&start=${startSec}` : '';
-                const embedSrc = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1${startParams}${loopParams}`;
-                playerHtml = `<iframe src="${embedSrc}" class="w-full h-full border-0 rounded-xl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                playerHtml = `
+                    <div class="relative w-full h-full">
+                        <div id="${ytMountId}" class="w-full h-full"></div>
+                        <div data-yt-ended-cover class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-xs flex flex-col items-center justify-center gap-2.5 text-white z-10">
+                            <div class="text-xs font-extrabold tracking-tight text-slate-200">Video Finished</div>
+                            <button type="button" data-yt-replay-btn class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Replay Video</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
             } else {
                 const baseVideoUrl = url.split('#')[0];
                 const mediaSrc = startSec > 0 ? `${escapeHtml(baseVideoUrl)}#t=${startSec}` : escapeHtml(url);
@@ -5545,6 +5556,73 @@
                     </div>
                 </div>
             `;
+
+            let widgetYtPlayer = null;
+            if (ytId && ytMountId) {
+                const endedCover = bodyEl.querySelector('[data-yt-ended-cover]');
+                const replayBtn = bodyEl.querySelector('[data-yt-replay-btn]');
+                ensureYouTubeIframeApi().then((YT) => {
+                    const mountNode = document.getElementById(ytMountId);
+                    if (!mountNode) return;
+                    widgetYtPlayer = new YT.Player(ytMountId, {
+                        host: 'https://www.youtube-nocookie.com',
+                        videoId: ytId,
+                        width: '100%',
+                        height: '100%',
+                        playerVars: {
+                            rel: 0,
+                            modestbranding: 1,
+                            iv_load_policy: 3,
+                            playsinline: 1,
+                            cc_load_policy: 0,
+                            start: startSec > 0 ? startSec : undefined,
+                            loop: widget.data.loop ? 1 : 0,
+                            playlist: widget.data.loop ? ytId : undefined,
+                            origin: window.location.origin
+                        },
+                        events: {
+                            onReady: (ev) => {
+                                const iframeEl = ev.target?.getIframe?.();
+                                if (iframeEl) {
+                                    iframeEl.className = 'w-full h-full border-0 rounded-xl';
+                                }
+                            },
+                            onStateChange: (ev) => {
+                                if (ev.data === YT.PlayerState.PLAYING) {
+                                    endedCover?.classList.add('hidden');
+                                } else if (ev.data === YT.PlayerState.ENDED) {
+                                    if (widget.data.loop) {
+                                        try {
+                                            ev.target.seekTo(startSec > 0 ? startSec : 0, true);
+                                            ev.target.playVideo();
+                                        } catch (_) {}
+                                    } else {
+                                        endedCover?.classList.remove('hidden');
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+
+                replayBtn?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    endedCover?.classList.add('hidden');
+                    if (widgetYtPlayer && typeof widgetYtPlayer.seekTo === 'function') {
+                        try {
+                            widgetYtPlayer.seekTo(startSec > 0 ? startSec : 0, true);
+                            widgetYtPlayer.playVideo();
+                        } catch (_) {}
+                    }
+                });
+
+                registerWidgetCleanup(widget.id, () => {
+                    if (widgetYtPlayer && typeof widgetYtPlayer.destroy === 'function') {
+                        try { widgetYtPlayer.destroy(); } catch (_) {}
+                        widgetYtPlayer = null;
+                    }
+                });
+            }
 
             bodyEl.querySelector('[data-video-loop]')?.addEventListener('click', (e) => {
                 e.stopPropagation();
