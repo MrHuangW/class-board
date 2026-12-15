@@ -2306,7 +2306,7 @@
         const saveToLocalCache = () => writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
         const loadFromLocalCache = () => readStorageCache(LOCAL_STORAGE_KEY, false);
 
-        function scheduleWorkspaceSave(fullWorkspaceSync = false) {
+        function scheduleWorkspaceSave(fullWorkspaceSync = false, immediate = false) {
             if (!state.isStaffUnlocked) {
                 saveGuestLocalCache();
                 setSaveStatus('local-guest');
@@ -2316,9 +2316,52 @@
             setSaveStatus('syncing');
             clearTimeout(state.syncTimer);
             const scopedId = fullWorkspaceSync ? null : state.activeTeacherId;
+            if (immediate) {
+                pushToAppsScript(false, scopedId);
+                return;
+            }
             state.syncTimer = setTimeout(() => {
                 pushToAppsScript(false, scopedId);
             }, 900);
+        }
+        async function syncInitialFromCloud(notifyIfEmpty = false, preferredTeacherId = null, forceOverwriteLocal = false) {
+            if (!state.isStaffUnlocked) return false;
+            const url = getAppsScriptUrl();
+            if (!url) {
+                setSaveStatus('local');
+                return false;
+            }
+            const localBeforeFetch = loadFromLocalCache();
+            setSaveStatus('syncing');
+            const result = await fetchFromAppsScript();
+            if (!result.ok) {
+                setSaveStatus('error');
+                return false;
+            }
+
+            const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) && result.data.teachers.length > 0;
+            const hasRemoteScreens = result.data && Array.isArray(result.data.screens) && result.data.screens.length > 0;
+
+            // Protect recent local edits (such as an image upload right before a page refresh)
+            // from being overwritten by an older cloud snapshot that hadn't finished saving yet.
+            const localTs = Date.parse(localBeforeFetch?.updatedAt || '') || 0;
+            const remoteTs = Date.parse(result.data?.updatedAt || '') || 0;
+            const localIsNewer = !forceOverwriteLocal && localTs > 0 && (Date.now() - localTs < 20000) && localTs >= (remoteTs - 1500);
+
+            if (hasRemoteTeachers && hasRemoteScreens && !localIsNewer) {
+                const { cleaned } = applyRemoteWorkspaceData(result.data, preferredTeacherId);
+                if (cleaned) {
+                    return await pushToAppsScript(false);
+                }
+                state.lastSyncedAt = Date.now();
+                setSaveStatus('synced');
+                return true;
+            }
+
+            if (notifyIfEmpty) {
+                showToast('Syncing your saved local screens to Google Sheet...');
+            }
+            return await pushToAppsScript(false, state.activeTeacherId);
         }
 
         async function pushToAppsScript(showFeedback = false, targetTeacherId = null) {
@@ -2409,38 +2452,6 @@
             renderScreenDropdown();
             loadActiveScreenToCanvas();
             return { applied: true, cleaned: sanitized.changed };
-        }
-
-        async function syncInitialFromCloud(notifyIfEmpty = false, preferredTeacherId = null) {
-            if (!state.isStaffUnlocked) return false;
-            const url = getAppsScriptUrl();
-            if (!url) {
-                setSaveStatus('local');
-                return false;
-            }
-            setSaveStatus('syncing');
-            const result = await fetchFromAppsScript();
-            if (!result.ok) {
-                setSaveStatus('error');
-                return false;
-            }
-
-            const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) && result.data.teachers.length > 0;
-            const hasRemoteScreens = result.data && Array.isArray(result.data.screens) && result.data.screens.length > 0;
-            if (hasRemoteTeachers && hasRemoteScreens) {
-                const { cleaned } = applyRemoteWorkspaceData(result.data, preferredTeacherId);
-                if (cleaned) {
-                    return await pushToAppsScript(false);
-                }
-                state.lastSyncedAt = Date.now();
-                setSaveStatus('synced');
-                return true;
-            }
-
-            if (notifyIfEmpty) {
-                showToast('Syncing your saved local screens to Google Sheet...');
-            }
-            return await pushToAppsScript(false);
         }
 
         /* ==========================================================================
@@ -5167,8 +5178,8 @@
                         widget.data.url = compressedDataUrl;
                         renderImageWidget(widget, bodyEl);
                         refreshIcons();
-                        scheduleWorkspaceSave();
-                        showToast('Image loaded!');
+                        scheduleWorkspaceSave(false, true);
+                        showToast('Image loaded & syncing...');
                     } catch (_) {
                         showToast('Could not load that image file.');
                     } finally {
@@ -7993,7 +8004,7 @@
                             screen.customBgUrl = compressed;
                             screen.customBgColor = '';
                             applyScreenBackground(screen);
-                            scheduleWorkspaceSave();
+                            scheduleWorkspaceSave(false, true);
                             closeModal();
                             showToast('Custom wallpaper uploaded!');
                         } catch (_) {
@@ -8170,7 +8181,7 @@
                         const targetUrl = (urlInput?.value || '').trim();
                         if (targetUrl) setAppsScriptUrl(targetUrl);
                         if (diagEl) diagEl.textContent = 'Pulling latest workspace from cloud...';
-                        const ok = await syncInitialFromCloud(false, state.activeTeacherId);
+                        const ok = await syncInitialFromCloud(false, state.activeTeacherId, true);
                         if (diagEl) {
                             diagEl.innerHTML = ok
                                 ? '<span class="text-emerald-700 font-bold">✓ Pulled latest state from Google Sheet!</span>'
