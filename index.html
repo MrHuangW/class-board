@@ -2415,14 +2415,44 @@
             try {
                 const sep = url.includes('?') ? '&' : '?';
                 const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET' });
-                if (!res.ok) return { ok: false, data: null };
-                const text = await res.text();
-                const parsed = JSON.parse(text);
-                return { ok: true, data: parsed };
+                if (res.ok) {
+                    const text = await res.text();
+                    const parsed = JSON.parse(text);
+                    return { ok: true, data: parsed };
+                }
             } catch (err) {
-                console.warn('Apps Script GET failed:', err);
-                return { ok: false, data: null };
+                console.warn('Apps Script fetch GET failed, trying JSONP fallback for Google Sites iframe:', err);
             }
+
+            // Fallback for sandboxed iframes (such as Google Sites embeds) where cross-origin fetch is blocked
+            return await new Promise((resolve) => {
+                const cbName = `__cb_science_board_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+                const script = document.createElement('script');
+                const timeoutId = setTimeout(() => {
+                    cleanup();
+                    resolve({ ok: false, data: null });
+                }, 10000);
+
+                const cleanup = () => {
+                    clearTimeout(timeoutId);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve({ ok: true, data });
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    resolve({ ok: false, data: null });
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
+                document.head.appendChild(script);
+            });
         }
 
         function applyRemoteWorkspaceData(data, preferredTeacherId = null) {
