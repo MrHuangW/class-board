@@ -2372,14 +2372,43 @@
             try {
                 const sep = url.includes('?') ? '&' : '?';
                 const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET' });
-                if (!res.ok) return { ok: false, data: null };
-                const text = await res.text();
-                const parsed = JSON.parse(text);
-                return { ok: true, data: parsed };
+                if (res.ok) {
+                    const text = await res.text();
+                    const parsed = JSON.parse(text);
+                    return { ok: true, data: parsed };
+                }
             } catch (err) {
-                console.warn('Apps Script GET failed:', err);
-                return { ok: false, data: null };
+                console.warn('Apps Script GET failed, trying JSONP fallback:', err);
             }
+
+            return await new Promise((resolve) => {
+                const cbName = `__cb_sb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve({ ok: false, data: null });
+                }, 10000);
+
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve({ ok: true, data });
+                };
+
+                script.onerror = () => {
+                    cleanup();
+                    resolve({ ok: false, data: null });
+                };
+
+                const sep = url.includes('?') ? '&' : '?';
+                script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
+                document.head.appendChild(script);
+            });
         }
 
         function applyRemoteWorkspaceData(data, preferredTeacherId = null) {
