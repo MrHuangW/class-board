@@ -3351,9 +3351,9 @@
                     }
                     resolve(window.YT);
                 };
-                if (!document.querySelector('script[src*="youtube-nocookie.com/iframe_api"], script[src*="youtube.com/iframe_api"]')) {
+                if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
                     const tag = document.createElement('script');
-                    tag.src = 'https://www.youtube-nocookie.com/iframe_api';
+                    tag.src = 'https://www.youtube.com/iframe_api';
                     tag.async = true;
                     document.head.appendChild(tag);
                 }
