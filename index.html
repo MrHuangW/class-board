@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Science Team Classroom Board</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind precompiled + Lucide icons inlined: no runtime CDN
+         compiler, works offline except fonts/wallpapers/video. -->
+    <style id="tailwind-precompiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-2\.5{right:-.625rem}.-top-3{top:-.75rem}.bottom-0{bottom:0}.bottom-20{bottom:5rem}.bottom-3{bottom:.75rem}.bottom-4{bottom:1rem}.left-0{left:0}.left-1\/2{left:50%}.left-3{left:.75rem}.right-2{right:.5rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-2{top:.5rem}.top-3{top:.75rem}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-0\.5{margin-left:.125rem;margin-right:.125rem}.my-0\.5{margin-top:.125rem;margin-bottom:.125rem}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-\[1px\]{margin-top:1px}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0{height:0}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[2\.5px\]{height:2.5px}.h-full{height:100%}.max-h-36{max-height:9rem}.max-h-44{max-height:11rem}.max-h-56{max-height:14rem}.max-h-60{max-height:15rem}.max-h-\[52vh\]{max-height:52vh}.max-h-\[88vh\]{max-height:88vh}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-\[18px\]{min-height:18px}.min-h-\[36px\]{min-height:36px}.w-0{width:0}.w-0\.5{width:.125rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-8{width:2rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[46px\]{min-width:46px}.min-w-\[56px\]{min-width:56px}.min-w-\[62px\]{min-width:62px}.max-w-\[115px\]{max-width:115px}.max-w-\[125px\]{max-width:125px}.max-w-\[150px\]{max-width:150px}.max-w-\[155px\]{max-width:155px}.max-w-\[260px\]{max-width:260px}.max-w-\[94vw\]{max-width:94vw}.max-w-\[96vw\]{max-width:96vw}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-none{max-width:none}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.scale-110,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-cell{cursor:cell}.cursor-crosshair{cursor:crosshair}.cursor-default{cursor:default}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11/var(--tw-border-opacity,1))}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228/var(--tw-border-opacity,1))}.border-teal-200\/80{border-color:rgba(153,246,228,.8)}.border-teal-300{--tw-border-opacity:1;border-color:rgb(94 234 212/var(--tw-border-opacity,1))}.border-teal-500{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.border-teal-600{--tw-border-opacity:1;border-color:rgb(13 148 136/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-violet-100{--tw-border-opacity:1;border-color:rgb(237 233 254/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/80{border-color:hsla(0,0%,100%,.8)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/25{background-color:rgba(251,191,36,.25)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-cyan-100\/80{background-color:rgba(207,250,254,.8)}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-lime-100\/80{background-color:hsla(80,89%,89%,.8)}.bg-red-800{--tw-bg-opacity:1;background-color:rgb(153 27 27/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/70{background-color:rgba(255,241,242,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/25{background-color:rgba(244,63,94,.25)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-100\/90{background-color:rgba(241,245,249,.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-200\/60{background-color:rgba(226,232,240,.6)}.bg-slate-300\/60{background-color:rgba(203,213,225,.6)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/45{background-color:rgba(15,23,42,.45)}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-900\/95{background-color:rgba(15,23,42,.95)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-teal-50\/40{background-color:rgba(240,253,250,.4)}.bg-teal-50\/90{background-color:rgba(240,253,250,.9)}.bg-teal-50\/95{background-color:rgba(240,253,250,.95)}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166/var(--tw-bg-opacity,1))}.bg-teal-600{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-violet-50\/80{background-color:rgba(245,243,255,.8)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-cover{background-size:cover}.bg-center{background-position:50%}.fill-current{fill:currentColor}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pr-0\.5{padding-right:.125rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-cyan-600{--tw-text-opacity:1;color:rgb(8 145 178/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-fuchsia-600{--tw-text-opacity:1;color:rgb(192 38 211/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-lime-600{--tw-text-opacity:1;color:rgb(101 163 13/var(--tw-text-opacity,1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-red-900\/90{color:rgba(127,29,29,.9)}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-100{--tw-text-opacity:1;color:rgb(204 251 241/var(--tw-text-opacity,1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136/var(--tw-text-opacity,1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-teal-900{--tw-text-opacity:1;color:rgb(19 78 74/var(--tw-text-opacity,1))}.text-violet-600{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/85{color:hsla(0,0%,100%,.85)}.underline{text-decoration-line:underline}.accent-indigo-600{accent-color:#4f46e5}.accent-rose-500{accent-color:#f43f5e}.accent-rose-600{accent-color:#e11d48}.accent-teal-600{accent-color:#0d9488}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-40{opacity:.4}.opacity-45{opacity:.45}.opacity-50{opacity:.5}.opacity-65{opacity:.65}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77/var(--tw-ring-opacity,1))}.ring-emerald-400{--tw-ring-opacity:1;--tw-ring-color:rgb(52 211 153/var(--tw-ring-opacity,1))}.ring-rose-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133/var(--tw-ring-opacity,1))}.ring-rose-500\/20{--tw-ring-color:rgba(244,63,94,.2)}.ring-slate-400{--tw-ring-opacity:1;--tw-ring-color:rgb(148 163 184/var(--tw-ring-opacity,1))}.ring-teal-500\/30{--tw-ring-color:rgba(20,184,166,.3)}.ring-teal-500\/40{--tw-ring-color:rgba(20,184,166,.4)}.ring-teal-500\/45{--tw-ring-color:rgba(20,184,166,.45)}.ring-teal-500\/50{--tw-ring-color:rgba(20,184,166,.5)}.ring-teal-600{--tw-ring-opacity:1;--tw-ring-color:rgb(13 148 136/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-xl{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-75{transition-duration:75ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05}.hover\:scale-105:hover,.hover\:scale-110:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.hover\:border-teal-400:hover{--tw-border-opacity:1;border-color:rgb(45 212 191/var(--tw-border-opacity,1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.hover\:bg-black\/5:hover{background-color:rgba(0,0,0,.05)}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-cyan-50:hover{--tw-bg-opacity:1;background-color:rgb(236 254 255/var(--tw-bg-opacity,1))}.hover\:bg-cyan-700:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-fuchsia-50:hover{--tw-bg-opacity:1;background-color:rgb(253 244 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-lime-50:hover{--tw-bg-opacity:1;background-color:rgb(247 254 231/var(--tw-bg-opacity,1))}.hover\:bg-orange-50:hover{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-200\/80:hover{background-color:rgba(226,232,240,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-teal-100:hover{--tw-bg-opacity:1;background-color:rgb(204 251 241/var(--tw-bg-opacity,1))}.hover\:bg-teal-100\/80:hover{background-color:rgba(204,251,241,.8)}.hover\:bg-teal-50:hover{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.hover\:bg-teal-50\/90:hover{background-color:rgba(240,253,250,.9)}.hover\:bg-teal-700:hover{--tw-bg-opacity:1;background-color:rgb(15 118 110/var(--tw-bg-opacity,1))}.hover\:bg-violet-50:hover{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.hover\:bg-violet-700:hover{--tw-bg-opacity:1;background-color:rgb(109 40 217/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.hover\:bg-white\/60:hover{background-color:hsla(0,0%,100%,.6)}.hover\:text-amber-700:hover{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.hover\:text-cyan-800:hover{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.hover\:text-emerald-700:hover{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.hover\:text-fuchsia-700:hover{--tw-text-opacity:1;color:rgb(162 28 175/var(--tw-text-opacity,1))}.hover\:text-indigo-700:hover{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.hover\:text-indigo-800:hover{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.hover\:text-lime-800:hover{--tw-text-opacity:1;color:rgb(63 98 18/var(--tw-text-opacity,1))}.hover\:text-orange-700:hover{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.hover\:text-sky-700:hover{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.hover\:text-sky-800:hover{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:text-teal-700:hover{--tw-text-opacity:1;color:rgb(15 118 110/var(--tw-text-opacity,1))}.hover\:text-teal-800:hover{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.hover\:text-violet-700:hover{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.focus\:border-rose-500:focus{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.focus\:border-sky-500:focus{--tw-border-opacity:1;border-color:rgb(14 165 233/var(--tw-border-opacity,1))}.focus\:border-teal-500:focus{--tw-border-opacity:1;border-color:rgb(20 184 166/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-1:focus,.focus\:ring-2:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-cyan-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(6 182 212/var(--tw-ring-opacity,1))}.focus\:ring-teal-500\/20:focus{--tw-ring-color:rgba(20,184,166,.2)}.active\:cursor-grabbing:active{cursor:grabbing}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-20{width:5rem}.sm\:w-36{width:9rem}.sm\:max-w-\[185px\]{max-width:185px}.sm\:max-w-\[210px\]{max-width:210px}.sm\:gap-1\.5{gap:.375rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -871,31 +872,93 @@
         const DEFAULT_STARTUP_TEACHER_KEY = 'science_classroom_default_teacher_v1';
         const APPS_SCRIPT_URL_KEY = 'science_classroom_apps_script_url_v1';
         const SNAP_MODE_STORAGE_KEY = 'science_classroom_snap_mode_v1';
+        const AUTH_TOKEN_KEY = 'science_classroom_auth_token_v6';
         const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBVwcMgKHP1CfpLlcTBVFJyDOnOLZLU4bhSBBBb4CVqGV4hMWtLtW0LKOlwosvJBWZyQ/exec';
 
-        async function sha256Hex(text) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(String(text || ''));
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuffer))
-                .map(b => b.toString(16).padStart(2, '0'))
-                .join('');
+        /* Passwords are verified by the Apps Script backend (v6).
+           The board only stores the signed token returned by login. */
+        function loadAuthToken() {
+            try {
+                const raw = localStorage.getItem(AUTH_TOKEN_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed.token || !parsed.expiresAt ||
+                    new Date(parsed.expiresAt).getTime() < Date.now()) return null;
+                return parsed;
+            } catch (_) { return null; }
+        }
+
+        function storeAuthToken(token, expiresAt) {
+            state.authToken = token || '';
+            state.authExpiresAt = expiresAt || '';
+            try {
+                if (token) localStorage.setItem(AUTH_TOKEN_KEY,
+                    JSON.stringify({ token, expiresAt }));
+                else localStorage.removeItem(AUTH_TOKEN_KEY);
+            } catch (_) {}
+        }
+
+        function hasValidAuthToken() {
+            if (!state.authToken) {
+                const saved = loadAuthToken();
+                if (saved) { state.authToken = saved.token; state.authExpiresAt = saved.expiresAt; }
+            }
+            return Boolean(state.authToken &&
+                (!state.authExpiresAt || new Date(state.authExpiresAt).getTime() > Date.now()));
+        }
+
+        async function apiRequest(action, payload = {}) {
+            const url = getAppsScriptUrl();
+            if (!url) {
+                const err = new Error('No Apps Script URL is configured.');
+                err.code = 'NO_URL';
+                throw err;
+            }
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action, token: state.authToken || '', ...payload })
+            });
+            let data = null;
+            try { data = await response.json(); } catch (_) {}
+            if (!response.ok || !data || data.ok !== true) {
+                const err = new Error((data && data.error) ||
+                    `Cloud request failed (${response.status}).`);
+                err.code = (data && data.code) || 'HTTP_' + response.status;
+                err.data = data;
+                if (err.code === 'UNAUTHORIZED') storeAuthToken('', '');
+                throw err;
+            }
+            return data;
         }
 
         async function verifyDepartmentPassword(candidate) {
             const clean = String(candidate || '').trim();
             if (!clean) return false;
-            const digest = await sha256Hex(clean);
-            const expected = await sha256Hex('khsscience');
-            return digest === expected;
+            try {
+                const result = await apiRequest('login', { password: clean, token: '' });
+                storeAuthToken(result.token, result.expiresAt);
+                return true;
+            } catch (err) {
+                if (err.code !== 'BAD_PASSWORD') {
+                    showToast(err.message || 'Could not reach the cloud backend.');
+                }
+                return false;
+            }
         }
 
         async function verifyAdminDeletePassword(candidate) {
             const clean = String(candidate || '').trim();
             if (!clean) return false;
-            const digest = await sha256Hex(clean);
-            const expected = await sha256Hex('9346Huang');
-            return digest === expected;
+            try {
+                const result = await apiRequest('verifyAdmin', { password: clean });
+                return result.ok === true;
+            } catch (err) {
+                if (err.code === 'UNAUTHORIZED') {
+                    showToast('Staff unlock expired. Unlock profiles again, then retry.');
+                }
+                return false;
+            }
         }
 
         const LEGACY_SAMPLE_IDS = new Set(['prof_rivera', 'prof_chen', 'prof_patel', 'teacher_rivera', 'teacher_chen', 'teacher_patel']);
@@ -946,8 +1009,8 @@
         /* ==========================================================================
            WALLPAPER CATALOGS (URL-BASED, COMPACT PHOTO-ID CATALOG)
            ========================================================================== */
-        const unsplashUrl = (photoId, q = 80) =>
-            `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=1600&q=${q}`;
+        const unsplashUrl = (photoId, q = 80, width = 1600) =>
+            `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=${width}&q=${q}`;
 
         const RAW_WALLPAPER_TOPICS = [
             {
@@ -1084,11 +1147,13 @@
             tag: topic.tag,
             description: topic.description,
             bannerUrl: unsplashUrl(topic.bannerPhotoId),
+            bannerThumbUrl: unsplashUrl(topic.bannerPhotoId, 65, 800),
             wallpapers: topic.items.map(([id, title, tag, photoId, q]) => ({
                 id,
                 title,
                 tag,
-                url: unsplashUrl(photoId, q || 80)
+                url: unsplashUrl(photoId, q || 80),
+                thumbUrl: unsplashUrl(photoId, 60, 480)
             }))
         }));
 
@@ -1109,7 +1174,8 @@
             id,
             title,
             tag,
-            url: unsplashUrl(photoId)
+            url: unsplashUrl(photoId),
+            thumbUrl: unsplashUrl(photoId, 60, 480)
         }));
 
         function getDateKey(dateObj = new Date()) {
@@ -1144,10 +1210,10 @@
                 return `
                     <div class="daily-wallpaper-card ${isActive ? 'is-active' : ''}">
                         <div class="daily-wallpaper-thumb-wrap cursor-pointer" data-daily-wp-url="${escapeHtml(wp.url)}">
-                            <img src="${escapeHtml(wp.url)}"
+                            <img src="${escapeHtml(wp.thumbUrl || wp.url)}"
                                  data-primary-url="${escapeHtml(wp.url)}"
                                  alt="${escapeHtml(wp.title)}"
-                                 loading="lazy" />
+                                 loading="lazy" decoding="async" />
                             <div class="daily-wallpaper-retry-overlay">
                                 <i data-lucide="image-off" class="w-4 h-4"></i>
                                 <span class="text-[10px] font-extrabold">Didn't load</span>
@@ -1195,7 +1261,11 @@
 
         function clearSnapGuides() {
             const overlay = document.getElementById('snapGuidesOverlay');
-            if (overlay) overlay.innerHTML = '';
+            if (overlay && overlay.dataset.guideKey !== '') {
+                overlay.innerHTML = '';
+                overlay.dataset.guideKey = '';
+            }
+            state.cachedSnapTargets = null;
         }
 
         function renderSnapGuides(vPositions = [], hPositions = []) {
@@ -1203,12 +1273,19 @@
             if (!overlay) return;
             const uniqueV = [...new Set(vPositions.map(v => Math.round(v)))];
             const uniqueH = [...new Set(hPositions.map(h => Math.round(h)))];
+            const guideKey = uniqueV.join(',') + '|' + uniqueH.join(',');
+            if (overlay.dataset.guideKey === guideKey) return;
+            overlay.dataset.guideKey = guideKey;
             overlay.innerHTML =
                 uniqueV.map(x => `<div class="snap-guide-line-v" style="left: ${x}px;"></div>`).join('') +
                 uniqueH.map(y => `<div class="snap-guide-line-h" style="top: ${y}px;"></div>`).join('');
         }
 
         function getSnapTargets(excludeWidgetId) {
+            if (state.cachedSnapTargets &&
+                state.cachedSnapTargets.excludeWidgetId === excludeWidgetId) {
+                return state.cachedSnapTargets;
+            }
             const screen = getActiveScreen();
             const others = (screen?.widgets || []).filter(w => w.id !== excludeWidgetId);
             const xTargets = [window.innerWidth / 2];
@@ -1218,7 +1295,8 @@
                 xTargets.push(w.x, w.x + w.w / 2, w.x + w.w);
                 yTargets.push(w.y, w.y + w.h / 2, w.y + w.h);
             });
-            return { xTargets, yTargets };
+            state.cachedSnapTargets = { excludeWidgetId, xTargets, yTargets };
+            return state.cachedSnapTargets;
         }
 
         function computeDragSnap(rawX, rawY, w, h, excludeWidgetId, disableSnap = false) {
@@ -1351,6 +1429,15 @@
             barsHidden: false,
             widgetsHidden: false,
             bgVideoPaused: false,
+            authToken: '',
+            authExpiresAt: '',
+            dirtyTeacherIds: new Set(),
+            pinChanges: {},
+            historyLoadedTeacherIds: new Set(),
+            localSaveTimer: null,
+            guestSaveTimer: null,
+            saveInFlight: null,
+            cachedSnapTargets: null,
             bgYtPlayer: null,
             bgVideoProgressTimer: null,
             bgVideoScrubbing: false
@@ -1396,6 +1483,64 @@
                 .replace(/'/g, '&#39;');
         }
 
+        const RICH_TEXT_ALLOWED_TAGS = new Set([
+            'H2', 'H3', 'P', 'DIV', 'BR', 'UL', 'OL', 'LI', 'STRONG', 'B',
+            'EM', 'I', 'U', 'SPAN', 'A', 'BLOCKQUOTE'
+        ]);
+        const RICH_TEXT_ALLOWED_STYLES = new Set([
+            'color', 'background-color', 'font-size', 'font-weight',
+            'font-style', 'text-decoration', 'text-align'
+        ]);
+
+        function sanitizeRichHtml(html) {
+            const template = document.createElement('template');
+            template.innerHTML = String(html || '');
+            const walk = (node) => {
+                Array.from(node.childNodes).forEach(child => {
+                    if (child.nodeType === Node.COMMENT_NODE) { child.remove(); return; }
+                    if (child.nodeType !== Node.ELEMENT_NODE) return;
+                    if (!RICH_TEXT_ALLOWED_TAGS.has(child.tagName)) {
+                        if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED',
+                             'LINK', 'META', 'FORM'].includes(child.tagName)) {
+                            child.remove();
+                        } else {
+                            child.replaceWith(document.createTextNode(child.textContent || ''));
+                        }
+                        return;
+                    }
+                    Array.from(child.attributes).forEach(attr => {
+                        const name = attr.name.toLowerCase();
+                        if (name === 'style') {
+                            const kept = [];
+                            attr.value.split(';').forEach(decl => {
+                                const idx = decl.indexOf(':');
+                                if (idx < 0) return;
+                                const prop = decl.slice(0, idx).trim().toLowerCase();
+                                const val = decl.slice(idx + 1).trim();
+                                if (RICH_TEXT_ALLOWED_STYLES.has(prop) &&
+                                    !/url\s*\(|expression|javascript:/i.test(val)) {
+                                    kept.push(prop + ': ' + val);
+                                }
+                            });
+                            if (kept.length) child.setAttribute('style', kept.join('; '));
+                            else child.removeAttribute('style');
+                        } else if (child.tagName === 'A' && name === 'href') {
+                            if (!/^(https?:|mailto:)/i.test(attr.value.trim())) {
+                                child.removeAttribute('href');
+                            } else {
+                                child.setAttribute('rel', 'noopener noreferrer');
+                            }
+                        } else {
+                            child.removeAttribute(attr.name);
+                        }
+                    });
+                    walk(child);
+                });
+            };
+            walk(template.content);
+            return template.innerHTML;
+        }
+
         function getInitials(name) {
             const parts = String(name || 'T').trim().split(/\s+/);
             if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
@@ -1422,12 +1567,70 @@
             return h === '#fdba74' || h === '#fed7aa' || h === '#fb923c';
         }
 
-        function refreshIcons() {
-            try {
-                if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                    window.lucide.createIcons();
+        const ICON_PATHS = {"align-center":"<path d=\"M21 5H3\" /> <path d=\"M17 12H7\" /> <path d=\"M19 19H5\" />","align-left":"<path d=\"M21 5H3\" /> <path d=\"M15 12H3\" /> <path d=\"M17 19H3\" />","align-right":"<path d=\"M21 5H3\" /> <path d=\"M21 12H9\" /> <path d=\"M21 19H7\" />","arrow-down":"<path d=\"M12 5v14\" /> <path d=\"m19 12-7 7-7-7\" />","arrow-left":"<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />","arrow-up":"<path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" />","bar-chart-2":"<path d=\"M5 21v-6\" /> <path d=\"M12 21V3\" /> <path d=\"M19 21V9\" />","bell-off":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742\" /> <path d=\"m2 2 20 20\" /> <path d=\"M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05\" />","bell-ring":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M22 8c0-2.3-.8-4.3-2-6\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" /> <path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />","bookmark-check":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" /> <path d=\"m9 10 2 2 4-4\" />","calendar":"<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevrons-up-down":"<path d=\"m7 15 5 5 5-5\" /> <path d=\"m7 9 5-5 5 5\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />","cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" />","copy-plus":"<line x1=\"15\" x2=\"15\" y1=\"12\" y2=\"18\" /> <line x1=\"12\" x2=\"18\" y1=\"15\" y2=\"15\" /> <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","eraser":"<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\" /> <path d=\"m5.082 11.09 8.828 8.828\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" /> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /> <path d=\"m2 2 20 20\" />","file-code":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 12.5 8 15l2 2.5\" /> <path d=\"m14 12.5 2 2.5-2 2.5\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />","film":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M7 3v18\" /> <path d=\"M3 7.5h4\" /> <path d=\"M3 12h18\" /> <path d=\"M3 16.5h4\" /> <path d=\"M17 3v18\" /> <path d=\"M17 7.5h4\" /> <path d=\"M17 16.5h4\" />","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" /> <path d=\"M6.453 15h11.094\" /> <path d=\"M8.5 2h7\" />","grip-vertical":"<circle cx=\"9\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"5\" r=\"1\" /> <circle cx=\"9\" cy=\"19\" r=\"1\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"15\" cy=\"5\" r=\"1\" /> <circle cx=\"15\" cy=\"19\" r=\"1\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","image-off":"<line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\" /> <path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\" /> <line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\" /> <line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\" /> <path d=\"M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\" /> <path d=\"M21 15V5a2 2 0 0 0-2-2H9\" />","image-plus":"<path d=\"M16 5h6\" /> <path d=\"M19 2v6\" /> <path d=\"M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" />","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />","list":"<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","magnet":"<path d=\"m12 15 4 4\" /> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\" /> <path d=\"m5 8 4 4\" />","maximize-2":"<path d=\"M15 3h6v6\" /> <path d=\"m21 3-7 7\" /> <path d=\"m3 21 7-7\" /> <path d=\"M9 21H3v-6\" />","messages-square":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" /> <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />","mic":"<path d=\"M12 19v3\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />","minimize-2":"<path d=\"m14 10 7-7\" /> <path d=\"M20 10h-6V4\" /> <path d=\"m3 21 7-7\" /> <path d=\"M4 14h6v6\" />","more-horizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","more-vertical":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"12\" cy=\"5\" r=\"1\" /> <circle cx=\"12\" cy=\"19\" r=\"1\" />","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","panels-top-left":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M9 21V9\" />","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />","pen-tool":"<path d=\"m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18\" /> <path d=\"M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z\" /> <path d=\"m3 3 6.586 6.586\" /> <circle cx=\"11\" cy=\"11\" r=\"2\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />","pin":"<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","play-square":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","plus-circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 12h8\" /> <path d=\"M12 8v8\" />","qr-code":"<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />","save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />","shuffle":"<path d=\"m18 14 4 4-4 4\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" />","sliders-horizontal":"<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","sun-dim":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 4h.01\" /> <path d=\"M20 12h.01\" /> <path d=\"M12 20h.01\" /> <path d=\"M4 12h.01\" /> <path d=\"M17.657 6.343h.01\" /> <path d=\"M17.657 17.657h.01\" /> <path d=\"M6.343 17.657h.01\" /> <path d=\"M6.343 6.343h.01\" />","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />","traffic-cone":"<path d=\"M16.05 10.966a5 2.5 0 0 1-8.1 0\" /> <path d=\"m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04\" /> <path d=\"M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z\" /> <path d=\"M9.194 6.57a5 2.5 0 0 0 5.61 0\" />","trash-2":"<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","type":"<path d=\"M12 4v16\" /> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\" /> <path d=\"M9 20h6\" />","upload":"<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />","user-check":"<path d=\"m16 11 2 2 4-4\" /> <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />","volume-1":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" />","volume-2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />","volume-x":"<path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\" /> <path d=\"m16.5 14.5 5-5\" /> <path d=\"m16.5 9.5 5 5\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />"};
+
+        function renderIconElement(el) {
+            const name = el.getAttribute('data-lucide');
+            const inner = ICON_PATHS[name];
+            if (!inner) return;
+            if (el.tagName.toLowerCase() === 'svg' &&
+                el.getAttribute('data-icon-rendered') === name) return;
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            for (const attr of Array.from(el.attributes)) {
+                svg.setAttribute(attr.name, attr.value);
+            }
+            const cls = (el.getAttribute('class') || '').trim();
+            svg.setAttribute('class', (cls ? cls + ' ' : '') + 'lucide lucide-' + name);
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '2');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.setAttribute('data-icon-rendered', name);
+            svg.innerHTML = inner;
+            el.replaceWith(svg);
+        }
+
+        function refreshIcons(root) {
+            const scope = root && root.querySelectorAll ? root : document;
+            if (scope !== document && scope.getAttribute &&
+                scope.getAttribute('data-lucide')) renderIconElement(scope);
+            scope.querySelectorAll('i[data-lucide], svg[data-lucide]').forEach(renderIconElement);
+        }
+
+        let iconObserverStarted = false;
+        function startIconObserver() {
+            if (iconObserverStarted || typeof MutationObserver === 'undefined') return;
+            iconObserverStarted = true;
+            let queued = false;
+            const pending = new Set();
+            const flush = () => {
+                queued = false;
+                pending.forEach(el => { if (el.isConnected) renderIconElement(el); });
+                pending.clear();
+            };
+            const queue = (el) => {
+                if (!el || el.nodeType !== 1) return;
+                if (el.matches && el.matches('i[data-lucide], svg[data-lucide]')) pending.add(el);
+                if (el.querySelectorAll) {
+                    el.querySelectorAll('i[data-lucide], svg[data-lucide]')
+                        .forEach(node => pending.add(node));
                 }
-            } catch (_) {}
+                if (!queued && pending.size) {
+                    queued = true;
+                    requestAnimationFrame(flush);
+                }
+            };
+            new MutationObserver(mutations => {
+                mutations.forEach(m => {
+                    if (m.type === 'attributes') queue(m.target);
+                    m.addedNodes.forEach(queue);
+                });
+            }).observe(document.documentElement, {
+                childList: true, subtree: true,
+                attributes: true, attributeFilter: ['data-lucide']
+            });
         }
 
         function showToast(message, duration = 2800) {
@@ -1620,6 +1823,13 @@
             if (!Array.isArray(teacher.agendaHistory)) {
                 teacher.agendaHistory = [];
             }
+            if (typeof teacher.historyCount !== 'number') {
+                teacher.historyCount = teacher.agendaHistory.length;
+            }
+            if (typeof teacher.hasPin !== 'boolean') {
+                teacher.hasPin = Boolean(String(teacher.pin || '').trim());
+            }
+            delete teacher.pin;
             return teacher.agendas;
         }
 
@@ -1656,6 +1866,7 @@
             });
             const nowIso = new Date().toISOString();
 
+            const loggedEntries = [];
             agendas.forEach(ag => {
                 const existingIdx = teacher.agendaHistory.findIndex(
                     h => h.dateKey === dateKey && h.sourceAgendaId === ag.id
@@ -1667,8 +1878,9 @@
                     savedAt: nowIso,
                     sourceAgendaId: ag.id,
                     title: ag.title || 'Daily Agenda',
-                    content: ag.content || ''
+                    content: sanitizeRichHtml(ag.content || '')
                 };
+                loggedEntries.push(entry);
                 if (existingIdx >= 0) {
                     teacher.agendaHistory[existingIdx] = entry;
                 } else {
@@ -1679,11 +1891,13 @@
             if (teacher.agendaHistory.length > 180) {
                 teacher.agendaHistory = teacher.agendaHistory.slice(0, 180);
             }
+            teacher.historyCount = Math.max(teacher.historyCount || 0,
+                teacher.agendaHistory.length);
             updateAgendaHistoryBadge();
             if (notify) {
                 showToast(`Saved board & logged ${agendas.length} agenda${agendas.length === 1 ? '' : 's'} for ${niceDate}!`);
             }
-            return agendas.length;
+            return loggedEntries;
         }
 
         function updateAgendaHistoryBadge() {
@@ -1691,7 +1905,7 @@
             const teacher = getActiveTeacher();
             if (!badge || !teacher) return;
             ensureTeacherAgendas(teacher);
-            badge.textContent = String(teacher.agendaHistory.length);
+            badge.textContent = String(teacher.historyCount ?? teacher.agendaHistory.length);
         }
 
         function triggerFileDownload(filename, content, mimeType) {
@@ -1726,7 +1940,7 @@
                     <section style="margin-bottom: 24px; padding: 18px 20px; border: 1px solid #cbd5e1; border-radius: 14px; background: #ffffff;">
                         <div style="font-size: 12px; font-weight: 700; color: #0f766e; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;">Agenda ${idx + 1}</div>
                         <h1 style="margin: 0 0 12px 0; font-size: 20px; color: #0f172a;">${escapeHtml(ag.title)}</h1>
-                        <div style="font-size: 15px; line-height: 1.55; color: #1e293b;">${ag.content || ''}</div>
+                        <div style="font-size: 15px; line-height: 1.55; color: #1e293b;">${sanitizeRichHtml(ag.content || '')}</div>
                     </section>
                 `).join('');
                 const doc = `<!DOCTYPE html>
@@ -2021,7 +2235,7 @@
             renderTeacherUI();
             renderScreenDropdown();
             loadActiveScreenToCanvas();
-            setSaveStatus(getAppsScriptUrl() ? 'syncing' : 'local');
+            setSaveStatus(hasValidAuthToken() ? 'syncing' : 'error');
             if (showFeedback) {
                 showToast('Staff profiles unlocked!');
             }
@@ -2128,9 +2342,10 @@
                     t.id = 'prof_huang';
                     changed = true;
                 }
-                if (typeof t.pin !== 'string') {
-                    t.pin = '';
+                if (typeof t.hasPin !== 'boolean') {
+                    t.hasPin = Boolean(String(t.pin || '').trim());
                 }
+                delete t.pin;
                 if (!t.rosters || typeof t.rosters !== 'object') {
                     t.rosters = { '1st Period Bio': ['Maya', 'Liam', 'Sofia', 'Noah', 'Elena', 'Marcus'] };
                 }
@@ -2259,22 +2474,21 @@
             if (!dot || !text) return;
 
             dot.className = 'w-2 h-2 rounded-full';
+            const setIcon = (name, cls) => {
+                if (!icon) return;
+                if (icon.getAttribute('data-lucide') !== name) {
+                    icon.setAttribute('data-lucide', name);
+                }
+                icon.setAttribute('class', cls);
+                refreshIcons(icon.parentElement || icon);
+            };
             if (status === 'local-guest' || !state.isStaffUnlocked) {
                 dot.classList.add('bg-amber-500');
                 text.textContent = 'Staff Unlock';
-                if (icon) {
-                    icon.setAttribute('data-lucide', 'lock');
-                    icon.setAttribute('class', 'w-3.5 h-3.5 text-amber-600');
-                }
-                refreshIcons();
+                setIcon('lock', 'w-3.5 h-3.5 text-amber-600');
                 return;
             }
-
-            if (icon) {
-                icon.setAttribute('data-lucide', 'cloud');
-                icon.setAttribute('class', 'w-3.5 h-3.5 text-sky-600');
-            }
-
+            setIcon('cloud', 'w-3.5 h-3.5 text-sky-600');
             if (status === 'synced') {
                 dot.classList.add('bg-emerald-500');
                 text.textContent = 'Synced';
@@ -2288,101 +2502,223 @@
                 dot.classList.add('bg-sky-500');
                 text.textContent = 'Saved';
             }
-            refreshIcons();
         }
 
+        /* Local cache: staff history lives on the backend and is loaded
+           on demand, so it is kept out of the hot local save. */
         function serializeWorkspace(targetTeacherId = null) {
             return {
-                version: 5,
+                version: 6,
                 updatedAt: new Date().toISOString(),
                 targetTeacherId: targetTeacherId || null,
                 activeTeacherId: state.activeTeacherId,
                 activeScreenId: state.activeScreenId,
-                teachers: state.teachers,
+                teachers: state.teachers.map(teacher => {
+                    const copy = { ...teacher };
+                    delete copy.pin;
+                    if (state.isStaffUnlocked) copy.agendaHistory = [];
+                    return copy;
+                }),
                 screens: state.screens
             };
         }
 
-        const saveToLocalCache = () => writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
+        function saveToLocalCache() {
+            clearTimeout(state.localSaveTimer);
+            state.localSaveTimer = null;
+            writeStorageCache(LOCAL_STORAGE_KEY, serializeWorkspace());
+        }
+
+        function scheduleLocalCacheSave() {
+            clearTimeout(state.localSaveTimer);
+            state.localSaveTimer = setTimeout(saveToLocalCache, 350);
+        }
+
+        function scheduleGuestCacheSave() {
+            clearTimeout(state.guestSaveTimer);
+            state.guestSaveTimer = setTimeout(() => {
+                state.guestSaveTimer = null;
+                saveGuestLocalCache();
+            }, 350);
+        }
+
+        function flushPendingLocalSaves() {
+            if (state.localSaveTimer) saveToLocalCache();
+            if (state.guestSaveTimer) {
+                clearTimeout(state.guestSaveTimer);
+                state.guestSaveTimer = null;
+                saveGuestLocalCache();
+            }
+        }
+
         const loadFromLocalCache = () => readStorageCache(LOCAL_STORAGE_KEY, false);
 
-        function scheduleWorkspaceSave(fullWorkspaceSync = false, immediate = false) {
+        function markTeachersDirty(teacherIds) {
+            (teacherIds || []).forEach(id => {
+                if (id) state.dirtyTeacherIds.add(id);
+            });
+        }
+
+        function scheduleWorkspaceSave(fullWorkspaceSync = false, teacherIds = null) {
             if (!state.isStaffUnlocked) {
-                saveGuestLocalCache();
+                scheduleGuestCacheSave();
                 setSaveStatus('local-guest');
                 return;
             }
-            saveToLocalCache();
-            setSaveStatus('syncing');
-            clearTimeout(state.syncTimer);
-            const scopedId = fullWorkspaceSync ? null : state.activeTeacherId;
-            if (immediate) {
-                pushToAppsScript(false, scopedId);
+            if (fullWorkspaceSync) {
+                markTeachersDirty(state.teachers.map(teacher => teacher.id));
+            } else if (teacherIds && teacherIds.length) {
+                markTeachersDirty(teacherIds);
+            } else {
+                markTeachersDirty([state.activeTeacherId]);
+            }
+            scheduleLocalCacheSave();
+            if (!hasValidAuthToken()) {
+                setSaveStatus('error');
                 return;
             }
-            state.syncTimer = setTimeout(() => {
-                pushToAppsScript(false, scopedId);
-            }, 900);
+            setSaveStatus('syncing');
+            clearTimeout(state.syncTimer);
+            state.syncTimer = setTimeout(() => { pushToAppsScript(false); }, 900);
+        }
+
+        function teacherSyncItem(teacher) {
+            const copy = JSON.parse(JSON.stringify(teacher));
+            delete copy.pin;
+            delete copy.agendaHistory;
+            const item = {
+                teacher: copy,
+                screens: JSON.parse(JSON.stringify(
+                    state.screens.filter(s => s.teacherId === teacher.id))),
+                baseRevision: Number(teacher.revision) || 0
+            };
+            if (Object.prototype.hasOwnProperty.call(state.pinChanges, teacher.id)) {
+                item.pinChange = state.pinChanges[teacher.id];
+            }
+            return item;
+        }
+
+        async function ensureKnownRevisions() {
+            const unknown = state.teachers.filter(teacher =>
+                state.dirtyTeacherIds.has(teacher.id) &&
+                (teacher.revision === undefined || teacher.revision === null));
+            if (!unknown.length) return;
+            const data = await apiRequest('getWorkspace');
+            const revisions = {};
+            (data.teachers || []).forEach(teacher => {
+                revisions[teacher.id] = Number(teacher.revision) || 0;
+            });
+            unknown.forEach(teacher => {
+                teacher.revision = revisions[teacher.id] || 0;
+            });
         }
 
         async function pushToAppsScript(showFeedback = false, targetTeacherId = null) {
             if (!state.isStaffUnlocked) return false;
-            const url = getAppsScriptUrl();
-            if (!url) {
-                setSaveStatus('local');
+            if (targetTeacherId) markTeachersDirty([targetTeacherId]);
+            if (!hasValidAuthToken()) {
+                setSaveStatus('error');
+                if (showFeedback) showToast('Saved locally. Unlock staff profiles to sync.');
                 return false;
             }
-            setSaveStatus('syncing');
-            const payload = JSON.stringify(serializeWorkspace(targetTeacherId));
-
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: payload
-                });
-                if (response.ok) {
-                    state.lastSyncedAt = Date.now();
-                    setSaveStatus('synced');
-                    if (showFeedback) showToast('Saved to Google Sheet cloud!');
-                    return true;
-                }
-            } catch (_) {
-                try {
-                    await fetch(url, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: payload
-                    });
-                    state.lastSyncedAt = Date.now();
-                    setSaveStatus('synced');
-                    if (showFeedback) showToast('Sent update to Google Sheet!');
-                    return true;
-                } catch (err2) {
-                    console.warn('Apps Script POST failed:', err2);
-                }
+            if (state.saveInFlight) {
+                return state.saveInFlight.then(() => pushToAppsScript(showFeedback));
+            }
+            clearTimeout(state.syncTimer);
+            flushPendingLocalSaves();
+            if (!state.dirtyTeacherIds.size) {
+                setSaveStatus('synced');
+                if (showFeedback) showToast('Already synced to Google Sheet cloud!');
+                return true;
             }
 
-            setSaveStatus('error');
-            if (showFeedback) showToast('Saved locally (cloud offline).');
-            return false;
+            const run = async () => {
+                setSaveStatus('syncing');
+                try {
+                    await ensureKnownRevisions();
+                    const dirtyIds = Array.from(state.dirtyTeacherIds);
+                    const items = dirtyIds
+                        .map(id => state.teachers.find(teacher => teacher.id === id))
+                        .filter(Boolean)
+                        .map(teacherSyncItem);
+                    dirtyIds.forEach(id => state.dirtyTeacherIds.delete(id));
+                    if (!items.length) {
+                        setSaveStatus('synced');
+                        return true;
+                    }
+                    const result = await apiRequest(
+                        items.length === 1 ? 'saveTeacher' : 'saveTeachers',
+                        items.length === 1 ? items[0] : { items });
+                    Object.entries(result.revisions || {}).forEach(([id, revision]) => {
+                        const teacher = state.teachers.find(t => t.id === id);
+                        if (teacher) teacher.revision = Number(revision) || teacher.revision;
+                        delete state.pinChanges[id];
+                    });
+                    state.lastSyncedAt = Date.now();
+                    scheduleLocalCacheSave();
+                    if (state.dirtyTeacherIds.size) {
+                        clearTimeout(state.syncTimer);
+                        state.syncTimer = setTimeout(() => { pushToAppsScript(false); }, 250);
+                        setSaveStatus('syncing');
+                    } else {
+                        setSaveStatus('synced');
+                    }
+                    if (showFeedback) showToast('Saved to Google Sheet cloud!');
+                    return true;
+                } catch (err) {
+                    setSaveStatus('error');
+                    if (err.code === 'CONFLICT') {
+                        showToast('This profile changed on another computer. Reload to get the newest version; your local copy is kept in this browser.');
+                    } else if (err.code === 'UNAUTHORIZED') {
+                        showToast('Saved locally. Staff unlock expired — unlock profiles again to sync.');
+                    } else if (showFeedback) {
+                        showToast('Saved locally (cloud offline).');
+                    }
+                    return false;
+                } finally {
+                    state.saveInFlight = null;
+                }
+            };
+            state.saveInFlight = run();
+            return state.saveInFlight;
         }
 
         async function fetchFromAppsScript() {
-            const url = getAppsScriptUrl();
-            if (!url) return { ok: false, data: null };
-
             try {
-                const sep = url.includes('?') ? '&' : '?';
-                const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET' });
-                if (!res.ok) return { ok: false, data: null };
-                const text = await res.text();
-                const parsed = JSON.parse(text);
-                return { ok: true, data: parsed };
+                const data = await apiRequest('getWorkspace');
+                return { ok: true, data };
             } catch (err) {
-                console.warn('Apps Script GET failed:', err);
-                return { ok: false, data: null };
+                return { ok: false, data: null, error: err };
+            }
+        }
+
+        async function ensureAgendaHistoryLoaded(teacher) {
+            if (!teacher || !state.isStaffUnlocked) return teacher?.agendaHistory || [];
+            if (state.historyLoadedTeacherIds.has(teacher.id)) return teacher.agendaHistory;
+            const result = await apiRequest('getHistory', { teacherId: teacher.id });
+            teacher.agendaHistory = Array.isArray(result.entries) ? result.entries : [];
+            teacher.historyCount = teacher.agendaHistory.length;
+            state.historyLoadedTeacherIds.add(teacher.id);
+            updateAgendaHistoryBadge();
+            return teacher.agendaHistory;
+        }
+
+        async function syncLoggedHistory(teacher, entries) {
+            if (!teacher || !state.isStaffUnlocked || !entries?.length) return true;
+            try {
+                const result = await apiRequest('logHistory', {
+                    teacherId: teacher.id, entries
+                });
+                teacher.agendaHistory = Array.isArray(result.entries)
+                    ? result.entries : teacher.agendaHistory;
+                teacher.historyCount = Number(result.historyCount) ??
+                    teacher.agendaHistory.length;
+                state.historyLoadedTeacherIds.add(teacher.id);
+                updateAgendaHistoryBadge();
+                return true;
+            } catch (err) {
+                showToast('Board saved locally, but agenda history could not sync yet.');
+                return false;
             }
         }
 
@@ -2391,13 +2727,34 @@
                 return { applied: false, cleaned: false };
             }
             const sanitized = sanitizeWorkspaceProfiles(data.teachers, data.screens);
-            state.teachers = sanitized.teachers;
-            state.screens = sanitized.screens;
+            const localById = {};
+            state.teachers.forEach(teacher => { localById[teacher.id] = teacher; });
+
+            const nextTeachers = sanitized.teachers.map(remote => {
+                const local = localById[remote.id];
+                if (local && state.dirtyTeacherIds.has(remote.id)) return local;
+                if (local && state.historyLoadedTeacherIds.has(remote.id)) {
+                    remote.agendaHistory = local.agendaHistory;
+                }
+                return remote;
+            });
+            const dirtyScreens = state.screens.filter(screen =>
+                state.dirtyTeacherIds.has(screen.teacherId));
+            const nextScreens = sanitized.screens
+                .filter(screen => !state.dirtyTeacherIds.has(screen.teacherId))
+                .concat(dirtyScreens);
+
+            const unchanged =
+                JSON.stringify(state.teachers.map(t => ({ ...t, agendaHistory: [] }))) ===
+                    JSON.stringify(nextTeachers.map(t => ({ ...t, agendaHistory: [] }))) &&
+                JSON.stringify(state.screens) === JSON.stringify(nextScreens);
+            state.teachers = nextTeachers;
+            state.screens = nextScreens;
 
             const desiredId = preferredTeacherId || state.defaultStartupTeacherId || sanitized.staffId;
             if (desiredId && state.teachers.some(t => t.id === desiredId)) {
                 state.activeTeacherId = desiredId;
-            } else {
+            } else if (!state.teachers.some(t => t.id === state.activeTeacherId)) {
                 state.activeTeacherId = sanitized.staffId;
             }
 
@@ -2409,46 +2766,49 @@
             }
 
             saveToLocalCache();
-            renderTeacherUI();
-            renderScreenDropdown();
-            loadActiveScreenToCanvas();
-            return { applied: true, cleaned: sanitized.changed };
+            if (!unchanged) {
+                renderTeacherUI();
+                renderScreenDropdown();
+                loadActiveScreenToCanvas();
+            }
+            return { applied: true, cleaned: sanitized.changed, unchanged };
         }
 
-        async function syncInitialFromCloud(notifyIfEmpty = false, preferredTeacherId = null, forceOverwriteLocal = false) {
+        async function syncInitialFromCloud(notifyIfEmpty = false, preferredTeacherId = null) {
             if (!state.isStaffUnlocked) return false;
-            const url = getAppsScriptUrl();
-            if (!url) {
-                setSaveStatus('local');
+            if (!hasValidAuthToken()) {
+                setSaveStatus('error');
                 return false;
             }
-            const localBeforeFetch = loadFromLocalCache();
             setSaveStatus('syncing');
             const result = await fetchFromAppsScript();
             if (!result.ok) {
                 setSaveStatus('error');
                 return false;
             }
-
-            const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) && result.data.teachers.length > 0;
-            const localTs = Date.parse(localBeforeFetch?.updatedAt || '') || 0;
-            const remoteTs = Date.parse(result.data?.updatedAt || '') || 0;
-            const localIsNewer = !forceOverwriteLocal && localTs > 0 && (Date.now() - localTs < 20000) && localTs >= (remoteTs - 1500);
-
-            if (hasRemoteTeachers && !localIsNewer) {
+            const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) &&
+                result.data.teachers.length > 0;
+            if (hasRemoteTeachers) {
                 const { cleaned } = applyRemoteWorkspaceData(result.data, preferredTeacherId);
                 if (cleaned) {
-                    return await pushToAppsScript(false);
+                    markTeachersDirty(state.teachers
+                        .filter(teacher => !result.data.teachers.some(t => t.id === teacher.id))
+                        .map(teacher => teacher.id));
+                    if (state.dirtyTeacherIds.size) return await pushToAppsScript(false);
                 }
                 state.lastSyncedAt = Date.now();
-                setSaveStatus('synced');
+                setSaveStatus(state.dirtyTeacherIds.size ? 'syncing' : 'synced');
+                if (state.dirtyTeacherIds.size) {
+                    clearTimeout(state.syncTimer);
+                    state.syncTimer = setTimeout(() => { pushToAppsScript(false); }, 250);
+                }
                 return true;
             }
-
             if (notifyIfEmpty) {
                 showToast('Cloud sheet initialized with Mr. Huang.');
             }
-            return await pushToAppsScript(false, state.activeTeacherId);
+            markTeachersDirty(state.teachers.map(teacher => teacher.id));
+            return await pushToAppsScript(false);
         }
 
         /* ==========================================================================
@@ -2497,8 +2857,7 @@
             const target = state.teachers.find(t => t.id === teacherId);
             if (!target) return;
 
-            const requiredPin = String(target.pin || '').trim();
-            if (!skipPinCheck && requiredPin && target.id !== state.activeTeacherId) {
+            if (!skipPinCheck && target.hasPin && target.id !== state.activeTeacherId) {
                 openModal({
                     title: `Enter PIN — ${target.name}`,
                     confirmText: 'Unlock Profile',
@@ -2516,7 +2875,16 @@
                         const pinInp = document.getElementById('teacherPinUnlockInput');
                         const errEl = document.getElementById('teacherPinUnlockError');
                         const entered = (pinInp?.value || '').trim();
-                        const isValid = entered === requiredPin || (await verifyAdminDeletePassword(entered));
+                        let isValid = false;
+                        try {
+                            const result = await apiRequest('verifyPin', {
+                                teacherId: target.id, pin: entered
+                            });
+                            isValid = result.ok === true;
+                        } catch (err) {
+                            showToast('Could not verify PIN while offline. Try again when connected.');
+                            return false;
+                        }
                         if (!isValid) {
                             errEl?.classList.remove('hidden');
                             pinInp?.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
@@ -2623,7 +2991,7 @@
             listEl.innerHTML = state.teachers.map(t => {
                 const isSelected = t.id === teacher.id;
                 const isPinnedDefault = defaultTeacherId === t.id;
-                const hasPin = Boolean(String(t.pin || '').trim());
+                const hasPin = Boolean(t.hasPin);
                 const count = getTeacherScreens(t.id).length;
                 return `
                     <div class="flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl cursor-pointer transition ${isSelected ? 'bg-teal-50 border border-teal-300' : 'hover:bg-slate-100'}" data-select-teacher="${t.id}">
@@ -2665,7 +3033,7 @@
                     if (!targetTeacher) return;
 
                     document.getElementById('userDropdownMenu')?.classList.add('hidden');
-                    const currentPin = String(targetTeacher.pin || '').trim();
+                    const currentPin = targetTeacher.hasPin ? 'set' : '';
                     openModal({
                         title: `Edit Profile — ${targetTeacher.name}`,
                         confirmText: 'Save Changes',
@@ -2683,9 +3051,10 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
                                         <label for="editTeacherPinInput" class="font-bold text-slate-700">Profile PIN (Optional)</label>
-                                        <span class="text-[10px] font-semibold text-slate-400">${currentPin ? 'PIN active — leave blank to remove' : '4–8 digits to lock switching'}</span>
+                                        <span class="text-[10px] font-semibold text-slate-400">${currentPin ? 'PIN active — leave blank to keep it' : '4–8 digits to lock switching'}</span>
                                     </div>
-                                    <input id="editTeacherPinInput" type="password" inputmode="numeric" maxlength="12" value="${escapeHtml(currentPin)}" placeholder="Leave blank for no PIN" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-bold tracking-widest text-slate-800" />
+                                    <input id="editTeacherPinInput" type="password" inputmode="numeric" maxlength="12" value="" placeholder="${currentPin ? 'Enter a new PIN to change it' : 'Leave blank for no PIN'}" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-bold tracking-widest text-slate-800" />
+                                    ${currentPin ? '<label class="flex items-center gap-1.5 mt-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer"><input id="removeTeacherPinCheckbox" type="checkbox" class="accent-rose-600" /> Remove PIN</label>' : ''}
                                     <p id="editTeacherPinError" class="hidden text-[11px] font-bold text-rose-600 mt-1">PIN must be 4–12 digits (numbers only).</p>
                                 </div>
                                 ${canDeleteProfiles ? `
@@ -2732,10 +3101,18 @@
                                 return false;
                             }
                             const nextSubject = (subjInp?.value || '').trim() || 'Science';
+                            const removePin = Boolean(
+                                document.getElementById('removeTeacherPinCheckbox')?.checked);
                             targetTeacher.name = nextName;
                             targetTeacher.subject = nextSubject;
-                            targetTeacher.pin = nextPin;
-
+                            if (removePin) {
+                                state.pinChanges[targetId] = '';
+                                targetTeacher.hasPin = false;
+                            } else if (nextPin) {
+                                state.pinChanges[targetId] = nextPin;
+                                targetTeacher.hasPin = true;
+                            }
+                            markTeachersDirty([targetId]);
                             saveToLocalCache();
                             renderTeacherUI();
                             renderScreenDropdown();
@@ -2743,7 +3120,7 @@
                                 refreshTeacherAgendaWidgets(targetId);
                             }
                             await pushToAppsScript(false);
-                            showToast(`Updated profile for ${nextName}${nextPin ? ' (PIN set)' : ''}.`);
+                            showToast(`Updated profile for ${nextName}${targetTeacher.hasPin ? ' (PIN set)' : ''}.`);
                         }
                     });
 
@@ -2775,14 +3152,25 @@
 
                         const executeProfileDelete = async () => {
                             const pwdVal = (delInp?.value || '').trim();
-                            if (!(await verifyAdminDeletePassword(pwdVal))) {
+                            try {
+                                await apiRequest('deleteTeacher', {
+                                    teacherId: targetId, adminPassword: pwdVal
+                                });
+                            } catch (err) {
                                 const errEl = document.getElementById('deleteTeacherPwdError');
-                                errEl?.classList.remove('hidden');
+                                if (errEl) {
+                                    errEl.textContent = err.code === 'BAD_PASSWORD'
+                                        ? 'Incorrect admin password. Profile was not removed.'
+                                        : (err.message || 'Could not delete profile while offline.');
+                                    errEl.classList.remove('hidden');
+                                }
                                 delInp?.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
                                 delInp?.focus();
                                 delInp?.select();
                                 return;
                             }
+                            state.dirtyTeacherIds.delete(targetId);
+                            delete state.pinChanges[targetId];
 
                             state.teachers = state.teachers.filter(t => t.id !== targetId);
                             state.screens = state.screens.filter(s => s.teacherId !== targetId);
@@ -2799,7 +3187,6 @@
                             renderTeacherUI();
                             renderScreenDropdown();
                             loadActiveScreenToCanvas();
-                            await pushToAppsScript(false);
                             showToast(`Removed ${targetTeacher.name}.`);
                         };
 
@@ -3052,7 +3439,7 @@
         function startBgVideoProgressLoop() {
             stopBgVideoProgressLoop();
             state.bgVideoProgressTimer = setInterval(() => {
-                if (state.bgVideoScrubbing) return;
+                if (state.bgVideoScrubbing || document.hidden) return;
                 const screen = getActiveScreen();
                 if (!screen || screen.bgType !== 'video') {
                     stopBgVideoProgressLoop();
@@ -3069,7 +3456,7 @@
                     const ratio = Math.max(0, Math.min(1, current / duration));
                     scrubEl.value = String(Math.round(ratio * 1000));
                 }
-            }, 300);
+            }, 500);
         }
 
         function syncBgVideoControlsUI(screen) {
@@ -3422,8 +3809,10 @@
             let origX = widget.x;
             let origY = widget.y;
             let dragPointerId = null;
+            let dragFrame = null;
+            let pendingDragEvent = null;
 
-            const onDragMove = (e) => {
+            const applyDragMove = (e) => {
                 if (!isDragging) return;
                 if (dragPointerId !== null && e.pointerId !== dragPointerId) return;
                 const dx = e.clientX - startX;
@@ -3450,7 +3839,24 @@
                 }
             };
 
+            const onDragMove = (e) => {
+                pendingDragEvent = {
+                    clientX: e.clientX, clientY: e.clientY,
+                    pointerId: e.pointerId, altKey: e.altKey
+                };
+                if (dragFrame) return;
+                dragFrame = requestAnimationFrame(() => {
+                    dragFrame = null;
+                    if (pendingDragEvent) applyDragMove(pendingDragEvent);
+                    pendingDragEvent = null;
+                });
+            };
+
             const onDragEnd = (e) => {
+                if (dragFrame) cancelAnimationFrame(dragFrame);
+                dragFrame = null;
+                if (pendingDragEvent) applyDragMove(pendingDragEvent);
+                pendingDragEvent = null;
                 if (!isDragging) return;
                 if (e && dragPointerId !== null && e.pointerId !== dragPointerId) return;
                 isDragging = false;
@@ -3494,8 +3900,11 @@
             let rStartY = 0;
             let origW = widget.w;
             let origH = widget.h;
+            let resizeFrame = null;
+            let pendingResizeEvent = null;
+            let lastResizeRenderAt = 0;
 
-            const onResizeMove = (e) => {
+            const applyResizeMove = (e) => {
                 if (!isResizing) return;
                 const dx = e.clientX - rStartX;
                 const dy = e.clientY - rStartY;
@@ -3513,15 +3922,34 @@
                 el.style.width = `${widget.w}px`;
                 el.style.height = `${widget.h}px`;
 
-                if (widget.type === 'calendar') {
-                    renderCalendarWidget(widget, bodyEl);
-                } else if (widget.type === 'clock') {
-                    renderClockWidget(widget, bodyEl);
-                    refreshIcons();
+                const nowMs = performance.now();
+                if (nowMs - lastResizeRenderAt > 90) {
+                    lastResizeRenderAt = nowMs;
+                    if (widget.type === 'calendar') {
+                        renderCalendarWidget(widget, bodyEl);
+                    } else if (widget.type === 'clock') {
+                        renderClockWidget(widget, bodyEl);
+                    }
                 }
             };
 
+            const onResizeMove = (e) => {
+                pendingResizeEvent = {
+                    clientX: e.clientX, clientY: e.clientY, altKey: e.altKey
+                };
+                if (resizeFrame) return;
+                resizeFrame = requestAnimationFrame(() => {
+                    resizeFrame = null;
+                    if (pendingResizeEvent) applyResizeMove(pendingResizeEvent);
+                    pendingResizeEvent = null;
+                });
+            };
+
             const onResizeEnd = () => {
+                if (resizeFrame) cancelAnimationFrame(resizeFrame);
+                resizeFrame = null;
+                if (pendingResizeEvent) applyResizeMove(pendingResizeEvent);
+                pendingResizeEvent = null;
                 if (!isResizing) return;
                 isResizing = false;
                 clearSnapGuides();
@@ -3529,9 +3957,10 @@
                 window.removeEventListener('pointermove', onResizeMove);
                 window.removeEventListener('pointerup', onResizeEnd);
                 window.removeEventListener('pointercancel', onResizeEnd);
-                if (widget.type === 'sketch') {
+                if (widget.type === 'sketch' || widget.type === 'calendar' ||
+                    widget.type === 'clock') {
                     renderWidgetContent(widget, bodyEl);
-                    refreshIcons();
+                    refreshIcons(bodyEl);
                 }
                 scheduleWorkspaceSave();
             };
@@ -3602,10 +4031,14 @@
                 `;
             }).join('');
 
+            let cardVisualFrame = null;
             const updateCardVisual = () => {
                 applyWidgetCardStyle(cardEl, widget);
-                if (widget.type === 'calendar') {
-                    renderCalendarWidget(widget, cardEl.querySelector('.widget-body'));
+                if (widget.type === 'calendar' && !cardVisualFrame) {
+                    cardVisualFrame = requestAnimationFrame(() => {
+                        cardVisualFrame = null;
+                        renderCalendarWidget(widget, cardEl.querySelector('.widget-body'));
+                    });
                 }
                 scheduleWorkspaceSave();
             };
@@ -3682,8 +4115,13 @@
                     const pct = Number(e.target.value) || 100;
                     widget.data.fontScale = pct / 100;
                     if (calScaleVal) calScaleVal.textContent = `${pct}%`;
-                    renderCalendarWidget(widget, cardEl.querySelector('.widget-body'));
-                    refreshIcons();
+                    if (!calScaleSlider.dataset.renderQueued) {
+                        calScaleSlider.dataset.renderQueued = '1';
+                        requestAnimationFrame(() => {
+                            delete calScaleSlider.dataset.renderQueued;
+                            renderCalendarWidget(widget, cardEl.querySelector('.widget-body'));
+                        });
+                    }
                 });
                 calScaleSlider?.addEventListener('change', () => {
                     scheduleWorkspaceSave();
@@ -3772,7 +4210,13 @@
                     const pct = Number(e.target.value) || 100;
                     widget.data.fontScale = pct / 100;
                     if (clkScaleVal) clkScaleVal.textContent = `${pct}%`;
-                    renderClockWidget(widget, cardEl.querySelector('.widget-body'));
+                    if (!clkScaleSlider.dataset.renderQueued) {
+                        clkScaleSlider.dataset.renderQueued = '1';
+                        requestAnimationFrame(() => {
+                            delete clkScaleSlider.dataset.renderQueued;
+                            renderClockWidget(widget, cardEl.querySelector('.widget-body'));
+                        });
+                    }
                 });
                 clkScaleSlider?.addEventListener('change', () => {
                     scheduleWorkspaceSave();
@@ -3835,10 +4279,10 @@
                     const v = Number(e.target.value) || 85;
                     widget.data.alertVolume = v;
                     if (alertValEl) alertValEl.textContent = `${v}%`;
-                    renderVolumeWidget(widget, cardEl.querySelector('.widget-body'));
-                    refreshIcons();
                 });
                 alertSlider?.addEventListener('change', () => {
+                    renderVolumeWidget(widget, cardEl.querySelector('.widget-body'));
+                    refreshIcons(cardEl);
                     scheduleWorkspaceSave();
                     playVolumeAlertSound(widget.data.soundType || 'school-bell', widget.data.alertVolume ?? 85);
                 });
@@ -3901,8 +4345,15 @@
                     const capInp = specEl.querySelector('#popImgCaptionInput');
                     capInp?.addEventListener('input', (e) => {
                         widget.data.caption = e.target.value;
-                        renderImageWidget(widget, cardEl.querySelector('.widget-body'));
-                        refreshIcons();
+                        const captionEl = cardEl.querySelector('[data-image-caption]');
+                        if (captionEl) {
+                            captionEl.textContent = e.target.value.trim();
+                            captionEl.parentElement.style.display =
+                                e.target.value.trim() ? '' : 'none';
+                        } else if (e.target.value.trim()) {
+                            renderImageWidget(widget, cardEl.querySelector('.widget-body'));
+                            refreshIcons(cardEl);
+                        }
                         scheduleWorkspaceSave();
                     });
 
@@ -4455,15 +4906,24 @@
                 `;
             }
 
+            const clockEls = {
+                hour: bodyEl.querySelector('[data-hand-hour]'),
+                min: bodyEl.querySelector('[data-hand-min]'),
+                sec: bodyEl.querySelector('[data-hand-sec]'),
+                hm: bodyEl.querySelector('[data-clock-hm]'),
+                secText: bodyEl.querySelector('[data-clock-sec]'),
+                ampm: bodyEl.querySelector('[data-clock-ampm]'),
+                date: bodyEl.querySelector('[data-clock-date]')
+            };
             const updateClock = () => {
                 const now = new Date();
                 if (effectiveMode === 'analog') {
                     const sec = now.getSeconds();
                     const min = now.getMinutes() + sec / 60;
                     const hr = (now.getHours() % 12) + min / 60;
-                    bodyEl.querySelector('[data-hand-hour]')?.setAttribute('transform', `rotate(${hr * 30} 60 60)`);
-                    bodyEl.querySelector('[data-hand-min]')?.setAttribute('transform', `rotate(${min * 6} 60 60)`);
-                    const secHand = bodyEl.querySelector('[data-hand-sec]');
+                    clockEls.hour?.setAttribute('transform', `rotate(${hr * 30} 60 60)`);
+                    clockEls.min?.setAttribute('transform', `rotate(${min * 6} 60 60)`);
+                    const secHand = clockEls.sec;
                     if (secHand) {
                         secHand.style.display = widget.data.showSeconds === false ? 'none' : 'block';
                         secHand.setAttribute('transform', `rotate(${sec * 6} 60 60)`);
@@ -4477,10 +4937,10 @@
                         h = h % 12 || 12;
                     }
                     const hStr = widget.data.is24h ? String(h).padStart(2, '0') : String(h);
-                    const hmEl = bodyEl.querySelector('[data-clock-hm]');
-                    const secEl = bodyEl.querySelector('[data-clock-sec]');
-                    const aEl = bodyEl.querySelector('[data-clock-ampm]');
-                    const dEl = bodyEl.querySelector('[data-clock-date]');
+                    const hmEl = clockEls.hm;
+                    const secEl = clockEls.secText;
+                    const aEl = clockEls.ampm;
+                    const dEl = clockEls.date;
                     if (hmEl) hmEl.textContent = `${hStr}:${m}`;
                     if (secEl) {
                         secEl.style.display = widget.data.showSeconds === false ? 'none' : 'inline';
@@ -4493,9 +4953,16 @@
                 }
             };
 
-            updateClock();
-            const timerId = setInterval(updateClock, 500);
-            registerWidgetCleanup(widget.id, () => clearInterval(timerId));
+            let clockTimer = null;
+            const tickClock = () => {
+                updateClock();
+                const nowMs = Date.now();
+                const showSeconds = widget.data.showSeconds !== false;
+                const period = showSeconds ? 1000 : 60000;
+                clockTimer = setTimeout(tickClock, period - (nowMs % period) + 20);
+            };
+            tickClock();
+            registerWidgetCleanup(widget.id, () => clearTimeout(clockTimer));
         }
 
         /* 4. VOLUME METER WIDGET (Immediate Mic/Audio Teardown on Close) */
@@ -4688,8 +5155,14 @@
                     }
 
                     const dataArray = new Uint8Array(analyser.frequencyBinCount);
-                    const tick = () => {
+                    let lastTickAt = 0;
+                    const tick = (timestamp) => {
                         if (isDestroyed || activeMode !== 'mic' || !analyser) return;
+                        if (timestamp - lastTickAt < 66) {
+                            rafId = requestAnimationFrame(tick);
+                            return;
+                        }
+                        lastTickAt = timestamp;
                         analyser.getByteTimeDomainData(dataArray);
                         let sumSquares = 0;
                         for (let i = 0; i < dataArray.length; i++) {
@@ -5043,58 +5516,44 @@
         }
 
         /* 5B. IMAGE WIDGET (Bell Schedule, Diagrams, Photo Upload or Online URL) */
-        function compressImageFileToDataUrl(file, maxDimension = 1280, quality = 0.82, maxChars = 42000) {
+        function compressImageFileToDataUrl(file, maxDimension = 1400, quality = 0.84) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('Could not read file.'));
                 reader.onload = () => {
                     const dataUrl = String(reader.result || '');
-                    if ((file.type === 'image/svg+xml' || file.type === 'image/gif') && dataUrl.length <= maxChars) {
+                    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
                         resolve(dataUrl);
                         return;
                     }
                     const img = new Image();
                     img.onerror = () => resolve(dataUrl);
                     img.onload = () => {
-                        const origW = img.naturalWidth || img.width || 800;
-                        const origH = img.naturalHeight || img.height || 600;
-                        if (origW <= maxDimension && origH <= maxDimension && dataUrl.length <= maxChars) {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (w <= maxDimension && h <= maxDimension && dataUrl.length < 320000) {
                             resolve(dataUrl);
                             return;
                         }
-
-                        const renderScaled = (dim, q) => {
-                            const scale = Math.min(1, dim / Math.max(origW, origH));
-                            const w = Math.max(1, Math.round(origW * scale));
-                            const h = Math.max(1, Math.round(origH * scale));
-                            const canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            const ctx = canvas.getContext('2d');
-                            if (!ctx) return dataUrl;
-                            // Fill white background before JPEG export so transparent PNG schedules stay crisp
-                            ctx.fillStyle = '#ffffff';
-                            ctx.fillRect(0, 0, w, h);
-                            ctx.drawImage(img, 0, 0, w, h);
-                            return canvas.toDataURL('image/jpeg', q);
-                        };
-
-                        let dim = maxDimension;
-                        let q = quality;
-                        let result = renderScaled(dim, q);
-                        let attempts = 0;
-
-                        while (result.length > maxChars && attempts < 8) {
-                            attempts += 1;
-                            if (q > 0.56) {
-                                q = Number((q - 0.1).toFixed(2));
-                            } else {
-                                dim = Math.max(420, Math.round(dim * 0.78));
-                            }
-                            result = renderScaled(dim, q);
+                        const scale = Math.min(1, maxDimension / Math.max(w, h));
+                        w = Math.max(1, Math.round(w * scale));
+                        h = Math.max(1, Math.round(h * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            resolve(dataUrl);
+                            return;
                         }
-
-                        resolve(result);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        let outUrl = canvas.toDataURL('image/webp', quality);
+                        if (!outUrl.startsWith('data:image/webp')) {
+                            outUrl = canvas.toDataURL(
+                                file.type === 'image/png' ? 'image/png' : 'image/jpeg',
+                                quality);
+                        }
+                        resolve(outUrl);
                     };
                     img.src = dataUrl;
                 };
@@ -5175,8 +5634,8 @@
                         widget.data.url = compressedDataUrl;
                         renderImageWidget(widget, bodyEl);
                         refreshIcons();
-                        scheduleWorkspaceSave(false, true);
-                        showToast('Image loaded & syncing...');
+                        scheduleWorkspaceSave();
+                        showToast('Image loaded!');
                     } catch (_) {
                         showToast('Could not load that image file.');
                     } finally {
@@ -5190,7 +5649,7 @@
                 <div class="w-full h-full ${isFillBoard ? 'p-3 bg-slate-950' : 'p-2'} flex flex-col gap-1.5 relative">
                     ${caption ? `
                         <div class="px-2 py-0.5 text-center shrink-0">
-                            <span class="text-xs font-extrabold tracking-tight ${isFillBoard ? 'text-white' : 'text-slate-800'}">${escapeHtml(caption)}</span>
+                            <span data-image-caption class="text-xs font-extrabold tracking-tight ${isFillBoard ? 'text-white' : 'text-slate-800'}">${escapeHtml(caption)}</span>
                         </div>
                     ` : ''}
                     <div class="relative flex-1 w-full min-h-0 overflow-hidden ${isFillBoard ? 'rounded-xl' : 'rounded-2xl'} flex items-center justify-center">
@@ -5408,7 +5867,7 @@
                 <div class="w-full h-full p-4 flex flex-col">
                     <div data-agenda-editor contenteditable="${isReadOnlyPreview ? 'false' : 'true'}"
                         class="selectable-text rich-text-content flex-1 w-full overflow-y-auto outline-none max-w-none leading-snug ${isReadOnlyPreview ? 'text-slate-700 bg-slate-50/70 rounded-xl p-2.5 border border-slate-200/70 cursor-default' : 'text-slate-800'}"
-                        style="font-size: ${widget.data.fontSize}px;">${displayedAgenda?.content || ''}</div>
+                        style="font-size: ${widget.data.fontSize}px;">${sanitizeRichHtml(displayedAgenda?.content || '')}</div>
                 </div>
             `;
 
@@ -5525,7 +5984,10 @@
                     if (metaEl) {
                         metaEl.innerHTML = `<strong>${escapeHtml(activeTeacher.name)}</strong> · ${ownIndex + 1}/${MAX_AGENDAS_PER_USER}${updatedTime ? ` · ${updatedTime}` : ''}`;
                     }
-                    refreshTeacherAgendaWidgets(activeTeacher.id, widget.id);
+                    clearTimeout(agendaRefreshTimer);
+                    agendaRefreshTimer = setTimeout(() => {
+                        refreshTeacherAgendaWidgets(activeTeacher.id, widget.id);
+                    }, 250);
                     scheduleWorkspaceSave();
                 };
 
@@ -5597,7 +6059,7 @@
                             id: uid('ag'),
                             title: copiedTitle,
                             updatedAt: nowIso,
-                            content: previewAgendaObj.content
+                            content: sanitizeRichHtml(previewAgendaObj.content)
                         };
                         ownAgendas.push(clonedAgenda);
                         widget.data.selectedAgendaId = clonedAgenda.id;
@@ -5627,7 +6089,7 @@
                                 const targetSlot = ownAgendas.find(a => a.id === targetSlotId) || ownAgendas[0];
                                 if (targetSlot) {
                                     targetSlot.title = copiedTitle;
-                                    targetSlot.content = previewAgendaObj.content;
+                                    targetSlot.content = sanitizeRichHtml(previewAgendaObj.content);
                                     targetSlot.updatedAt = new Date().toISOString();
                                     widget.data.selectedAgendaId = targetSlot.id;
                                 }
@@ -5787,10 +6249,10 @@
             }
 
             if (!isReadOnlyPreview) {
+                let agendaRefreshTimer = null;
                 const persistOwnAgendaEdit = () => {
                     if (isReadOnlyPreview) return;
-                    const html = editor?.innerHTML || '';
-                    ownAgendaObj.content = html;
+                    ownAgendaObj.content = sanitizeRichHtml(editor?.innerHTML || '');
                     ownAgendaObj.updatedAt = new Date().toISOString();
                     const metaEl = cardEl?.querySelector('[data-agenda-owner-meta]');
                     const updatedTime = formatAgendaTimestamp(ownAgendaObj.updatedAt);
@@ -5816,7 +6278,7 @@
                 <div class="w-full h-full p-4 flex flex-col">
                     <div data-tb-editor contenteditable="true"
                         class="selectable-text rich-text-content flex-1 w-full overflow-y-auto outline-none leading-snug text-slate-800"
-                        style="font-size: ${widget.data.fontSize}px; text-align: ${align};">${widget.data.content || ''}</div>
+                        style="font-size: ${widget.data.fontSize}px; text-align: ${align};">${sanitizeRichHtml(widget.data.content || '')}</div>
                 </div>
             `;
 
@@ -5873,7 +6335,7 @@
                 const editor = bodyEl.querySelector('[data-tb-editor]');
                 editor?.addEventListener('focus', activateThisTextBox);
                 editor?.addEventListener('input', () => {
-                    widget.data.content = editor.innerHTML;
+                    widget.data.content = sanitizeRichHtml(editor.innerHTML);
                     scheduleWorkspaceSave();
                 });
 
@@ -5883,12 +6345,12 @@
                     e.stopPropagation();
                     activateThisTextBox();
                     applyRichTextBlockType(editor, e.target.value);
-                    widget.data.content = editor?.innerHTML || '';
+                    widget.data.content = sanitizeRichHtml(editor?.innerHTML || '');
                     scheduleWorkspaceSave();
                 });
 
                 bindCompactColorPicker(toolbarEl, 'tb', editor, () => {
-                    widget.data.content = editor?.innerHTML || '';
+                    widget.data.content = sanitizeRichHtml(editor?.innerHTML || '');
                     scheduleWorkspaceSave();
                 }, activateThisTextBox);
 
@@ -5899,7 +6361,7 @@
                         activateThisTextBox();
                         editor?.focus();
                         document.execCommand(btn.getAttribute('data-tb-cmd'), false, null);
-                        widget.data.content = editor?.innerHTML || '';
+                        widget.data.content = sanitizeRichHtml(editor?.innerHTML || '');
                         scheduleWorkspaceSave();
                     });
                 });
@@ -5923,7 +6385,7 @@
                         const delta = Number(btn.getAttribute('data-tb-font')) || 0;
                         if (hasActiveSelectionInEditor(editor)) {
                             adjustHighlightedTextSize(editor, delta, widget.data.fontSize || 18);
-                            widget.data.content = editor?.innerHTML || '';
+                            widget.data.content = sanitizeRichHtml(editor?.innerHTML || '');
                             scheduleWorkspaceSave();
                         } else {
                             widget.data.fontSize = Math.max(12, Math.min(64, (widget.data.fontSize || 18) + delta));
@@ -6362,26 +6824,28 @@
             let movedInStroke = false;
             let lastX = 0;
             let lastY = 0;
+            let strokeRect = null;
 
             canvas.addEventListener('pointerdown', (e) => {
                 e.stopPropagation();
                 drawing = true;
                 movedInStroke = false;
                 canvas.setPointerCapture(e.pointerId);
-                const rect = canvas.getBoundingClientRect();
-                lastX = e.clientX - rect.left;
-                lastY = e.clientY - rect.top;
+                strokeRect = canvas.getBoundingClientRect();
+                lastX = e.clientX - strokeRect.left;
+                lastY = e.clientY - strokeRect.top;
                 applyBrushContext();
                 ctx.beginPath();
                 ctx.moveTo(lastX, lastY);
             });
 
             canvas.addEventListener('pointermove', (e) => {
-                if (!drawing) return;
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                if (!drawing || !strokeRect) return;
+                const x = e.clientX - strokeRect.left;
+                const y = e.clientY - strokeRect.top;
                 movedInStroke = true;
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
                 ctx.lineTo(x, y);
                 ctx.stroke();
                 lastX = x;
@@ -6649,10 +7113,12 @@
             document.getElementById('quickSaveBoardNowBtn')?.addEventListener('click', async () => {
                 saveExportMenu?.classList.add('hidden');
                 const teacher = getActiveTeacher();
-                logTodayAgendaSnapshot(teacher, true);
+                const entries = logTodayAgendaSnapshot(teacher, true);
                 if (state.isStaffUnlocked) {
+                    markTeachersDirty([teacher?.id]);
                     saveToLocalCache();
                     await pushToAppsScript(false);
+                    await syncLoggedHistory(teacher, entries);
                 } else {
                     saveGuestLocalCache();
                 }
@@ -6668,11 +7134,28 @@
                 exportTeacherAgendasFile('html');
             });
 
-            document.getElementById('openAgendaHistoryBtn')?.addEventListener('click', () => {
+            document.getElementById('openAgendaHistoryBtn')?.addEventListener('click', async () => {
                 saveExportMenu?.classList.add('hidden');
                 const teacher = getActiveTeacher();
                 if (!teacher) return;
                 ensureTeacherAgendas(teacher);
+                if (state.isStaffUnlocked &&
+                    !state.historyLoadedTeacherIds.has(teacher.id)) {
+                    try {
+                        await ensureAgendaHistoryLoaded(teacher);
+                    } catch (err) {
+                        showToast('Could not load agenda history while offline.');
+                    }
+                }
+                const plainTextCache = new Map();
+                const plainTextFor = (item) => {
+                    const key = item.id + ':' + String(item.content || '').length;
+                    if (!plainTextCache.has(key)) {
+                        plainTextCache.set(key,
+                            htmlToPlainAgendaText(item.content).toLowerCase());
+                    }
+                    return plainTextCache.get(key);
+                };
 
                 const renderHistoryModalContent = (filterQuery = '') => {
                     const q = filterQuery.trim().toLowerCase();
@@ -6682,7 +7165,7 @@
                             String(item.dateLabel || '').toLowerCase().includes(q) ||
                             String(item.dateKey || '').toLowerCase().includes(q) ||
                             String(item.title || '').toLowerCase().includes(q) ||
-                            htmlToPlainAgendaText(item.content).toLowerCase().includes(q)
+                            plainTextFor(item).includes(q)
                         );
                     });
 
@@ -6695,7 +7178,7 @@
                         `;
                     }
 
-                    return entries.map(entry => {
+                    return entries.slice(0, 60).map(entry => {
                         const timeStr = formatAgendaTimestamp(entry.savedAt);
                         return `
                             <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
@@ -6715,10 +7198,12 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="rich-text-content text-xs text-slate-700 bg-white rounded-xl p-2.5 border border-slate-200/70 max-h-36 overflow-y-auto">${entry.content || '<em class="text-slate-400">Empty agenda</em>'}</div>
+                                <div class="rich-text-content text-xs text-slate-700 bg-white rounded-xl p-2.5 border border-slate-200/70 max-h-36 overflow-y-auto">${entry.content ? sanitizeRichHtml(entry.content) : '<em class="text-slate-400">Empty agenda</em>'}</div>
                             </div>
                         `;
-                    }).join('');
+                    }).join('') + (entries.length > 60
+                        ? `<div class="text-center text-[11px] font-semibold text-slate-500 py-1">Showing newest 60 of ${entries.length} matches — search to narrow the list.</div>`
+                        : '');
                 };
 
                 openModal({
@@ -6773,7 +7258,7 @@
                                 const agendaWidget = (screen?.widgets || []).find(w => w.type === 'agenda');
                                 const targetAgenda = (agendaWidget && ownAgendas.find(a => a.id === agendaWidget.data.selectedAgendaId)) || ownAgendas[0];
                                 if (targetAgenda) {
-                                    targetAgenda.content = item.content;
+                                    targetAgenda.content = sanitizeRichHtml(item.content);
                                     targetAgenda.updatedAt = new Date().toISOString();
                                 }
                                 refreshTeacherAgendaWidgets(teacher.id);
@@ -6784,31 +7269,55 @@
                         });
 
                         listContainer.querySelectorAll('[data-delete-history-id]').forEach(btn => {
-                            btn.addEventListener('click', () => {
+                            btn.addEventListener('click', async () => {
                                 const id = btn.getAttribute('data-delete-history-id');
+                                if (state.isStaffUnlocked) {
+                                    try {
+                                        const result = await apiRequest('deleteHistory', {
+                                            teacherId: teacher.id, entryId: id
+                                        });
+                                        teacher.historyCount = Number(result.historyCount) || 0;
+                                    } catch (err) {
+                                        showToast('Could not delete history entry while offline.');
+                                        return;
+                                    }
+                                }
                                 teacher.agendaHistory = teacher.agendaHistory.filter(h => h.id !== id);
+                                if (!state.isStaffUnlocked) {
+                                    teacher.historyCount = teacher.agendaHistory.length;
+                                    scheduleWorkspaceSave();
+                                }
                                 updateAgendaHistoryBadge();
-                                scheduleWorkspaceSave();
                                 listContainer.innerHTML = renderHistoryModalContent(searchInp?.value || '');
                                 bindHistoryItemActions();
-                                refreshIcons();
+                                refreshIcons(listContainer);
                             });
                         });
-                        refreshIcons();
+                        refreshIcons(listContainer);
                     };
 
                     bindHistoryItemActions();
 
+                    let historySearchTimer = null;
                     searchInp?.addEventListener('input', () => {
-                        if (listContainer) {
-                            listContainer.innerHTML = renderHistoryModalContent(searchInp.value);
-                            bindHistoryItemActions();
-                        }
+                        clearTimeout(historySearchTimer);
+                        historySearchTimer = setTimeout(() => {
+                            if (listContainer) {
+                                listContainer.innerHTML = renderHistoryModalContent(searchInp.value);
+                                bindHistoryItemActions();
+                            }
+                        }, 120);
                     });
 
-                    document.getElementById('logTodayInsideHistoryBtn')?.addEventListener('click', () => {
-                        logTodayAgendaSnapshot(teacher, true);
-                        scheduleWorkspaceSave();
+                    document.getElementById('logTodayInsideHistoryBtn')?.addEventListener('click', async () => {
+                        const entries = logTodayAgendaSnapshot(teacher, true);
+                        if (state.isStaffUnlocked) {
+                            markTeachersDirty([teacher.id]);
+                            await pushToAppsScript(false);
+                            await syncLoggedHistory(teacher, entries);
+                        } else {
+                            scheduleWorkspaceSave();
+                        }
                         if (listContainer) {
                             listContainer.innerHTML = renderHistoryModalContent(searchInp?.value || '');
                             bindHistoryItemActions();
@@ -6914,11 +7423,15 @@
                         const initialAgendas = buildDefaultTeacherAgendas(name, subject);
                         const newScreenId = uid('screen');
 
+                        if (pin) state.pinChanges[newTeacherId] = pin;
                         state.teachers.push({
                             id: newTeacherId,
                             name,
                             subject,
-                            pin,
+                            hasPin: Boolean(pin),
+                            revision: 0,
+                            historyCount: 0,
+                            agendaHistory: [],
                             color,
                             rosters: {
                                 '1st Period': ['Student 1', 'Student 2', 'Student 3', 'Student 4']
@@ -6938,7 +7451,7 @@
                         renderTeacherUI();
                         renderScreenDropdown();
                         loadActiveScreenToCanvas();
-                        scheduleWorkspaceSave(true);
+                        scheduleWorkspaceSave(false, [newTeacherId]);
                         showToast(`Created profile for ${name}${pin ? ' (PIN protected)' : ''}!`);
                     }
                 });
@@ -7709,7 +8222,7 @@
                         cloned.widgets = (cloned.widgets || []).map(w => ({ ...w, id: uid('w') }));
                         state.screens.push(cloned);
                         renderTeacherUI();
-                        scheduleWorkspaceSave(true);
+                        scheduleWorkspaceSave(false, [targetTeacher.id]);
                         showToast(`Cloned "${activeScreen.name}" to ${targetTeacher.name}!`);
                     }
                 });
@@ -7804,7 +8317,7 @@
                                     ${WALLPAPER_TOPIC_COLLECTIONS.map(topic => `
                                         <button type="button" data-open-topic="${topic.id}" class="topic-banner-card">
                                             <div class="topic-banner-visual">
-                                                <img src="${escapeHtml(topic.bannerUrl)}" alt="${escapeHtml(topic.title)}" loading="lazy" />
+                                                <img src="${escapeHtml(topic.bannerThumbUrl || topic.bannerUrl)}" alt="${escapeHtml(topic.title)}" loading="lazy" decoding="async" />
                                                 <div class="topic-banner-scrim">
                                                     <div>
                                                         <div class="text-xs font-extrabold">${escapeHtml(topic.title)}</div>
@@ -7996,14 +8509,14 @@
                         const file = e.target.files?.[0];
                         if (!file) return;
                         try {
-                            const compressed = await compressImageFileToDataUrl(file, 1440, 0.82, 42000);
+                            const compressed = await compressImageFileToDataUrl(file, 1600, 0.85);
                             screen.bgType = 'image';
                             screen.customBgUrl = compressed;
                             screen.customBgColor = '';
                             applyScreenBackground(screen);
-                            scheduleWorkspaceSave(false, true);
+                            scheduleWorkspaceSave();
                             closeModal();
-                            showToast('Custom wallpaper uploaded & syncing...');
+                            showToast('Custom wallpaper uploaded!');
                         } catch (_) {
                             showToast("That image couldn't be loaded.");
                         }
@@ -8174,7 +8687,7 @@
                         const targetUrl = (urlInput?.value || '').trim();
                         if (targetUrl) setAppsScriptUrl(targetUrl);
                         if (diagEl) diagEl.textContent = 'Pulling latest workspace from cloud...';
-                        const ok = await syncInitialFromCloud(false, state.activeTeacherId, true);
+                        const ok = await syncInitialFromCloud(false, state.activeTeacherId);
                         if (diagEl) {
                             diagEl.innerHTML = ok
                                 ? '<span class="text-emerald-700 font-bold">✓ Pulled latest state from Google Sheet!</span>'
@@ -8186,6 +8699,7 @@
                         const targetUrl = (urlInput?.value || '').trim();
                         if (targetUrl) setAppsScriptUrl(targetUrl);
                         if (diagEl) diagEl.textContent = 'Pushing current workspace to cloud...';
+                        markTeachersDirty(state.teachers.map(teacher => teacher.id));
                         const pushed = await pushToAppsScript(true);
                         if (diagEl) {
                             diagEl.innerHTML = pushed
@@ -8212,8 +8726,18 @@
             const defaultTeacherId = getDefaultStartupTeacherId();
             state.defaultStartupTeacherId = defaultTeacherId;
 
-            if (defaultTeacherId) {
+            startIconObserver();
+            window.addEventListener('beforeunload', flushPendingLocalSaves);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') flushPendingLocalSaves();
+            });
+            if (defaultTeacherId && hasValidAuthToken()) {
                 unlockStaffMode(defaultTeacherId, false);
+            } else if (defaultTeacherId) {
+                enterLocalGuestMode(false);
+                openStaffUnlockModal(() => {
+                    switchTeacherProfile(defaultTeacherId, true);
+                });
             } else {
                 enterLocalGuestMode(false);
             }
