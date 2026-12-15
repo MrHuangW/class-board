@@ -202,6 +202,9 @@
             transform: translateY(0);
             pointer-events: auto;
         }
+        .rich-text-color-popover.hidden {
+            display: none !important;
+        }
         .rich-text-color-popover {
             position: absolute;
             top: calc(100% + 6px);
@@ -305,6 +308,15 @@
         .selectable-text, input, textarea, select {
             user-select: text;
             touch-action: pan-y;
+        }
+        .widget-card {
+            -webkit-touch-callout: none;
+        }
+        .widget-card [contenteditable="true"] {
+            overscroll-behavior: contain;
+        }
+        body.is-interacting-widget .widget-card [contenteditable="true"] {
+            user-select: none !important;
         }
         [data-picker-tab] ~ div,
         [data-make-groups] ~ div {
@@ -3919,11 +3931,32 @@
                 }
             };
 
+            el.addEventListener('contextmenu', (e) => {
+                if (isDragging) e.preventDefault();
+            });
             el.addEventListener('pointerdown', (e) => {
                 if (e.button !== 0 && e.pointerType === 'mouse') return;
                 if (el.classList.contains('is-video-fill-board')) return;
-                if (e.target.closest('button, input, label, textarea, select, iframe, canvas, [contenteditable="true"], [data-timer-display], .widget-resize-handle')) {
+                if (e.target.closest('button, input, label, textarea, select, iframe, canvas, [data-timer-display], .widget-resize-handle')) {
                     return;
+                }
+                if (e.target.closest('[contenteditable="true"]')) {
+                    const rect = el.getBoundingClientRect();
+                    const edge = 22;
+                    const nearEdge =
+                        e.clientX - rect.left <= edge ||
+                        rect.right - e.clientX <= edge ||
+                        e.clientY - rect.top <= edge ||
+                        rect.bottom - e.clientY <= edge;
+                    if (!nearEdge) return;
+                    e.preventDefault();
+                    if (document.activeElement &&
+                        document.activeElement !== document.body) {
+                        document.activeElement.blur();
+                    }
+                }
+                if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+                    e.preventDefault();
                 }
                 isDragging = true;
                 didMove = false;
@@ -5788,9 +5821,40 @@
             document.execCommand('formatBlock', false, `<${tagArg}>`);
         }
 
-        function applyRichTextColor(editorEl, hexColor) {
+        function applyRichTextColor(editorEl, hexColor, savedRange) {
             if (!editorEl || !hexColor) return;
             editorEl.focus();
+            const sel = window.getSelection();
+            let range = null;
+            if (savedRange && editorEl.contains(savedRange.commonAncestorContainer)) {
+                range = savedRange.cloneRange();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            } else if (sel && sel.rangeCount > 0) {
+                const current = sel.getRangeAt(0);
+                if (editorEl.contains(current.commonAncestorContainer)) {
+                    range = current;
+                }
+            }
+            if (range && !range.collapsed) {
+                const fragment = range.extractContents();
+                fragment.querySelectorAll('font').forEach(el => {
+                    el.replaceWith(document.createTextNode(el.textContent || ''));
+                });
+                fragment.querySelectorAll('[style]').forEach(el => {
+                    el.style.color = '';
+                });
+                const span = document.createElement('span');
+                span.style.color = hexColor;
+                span.appendChild(fragment);
+                range.insertNode(span);
+                const newRange = document.createRange();
+                newRange.selectNodeContents(span);
+                sel.removeAllRanges();
+                sel.addRange(newRange);
+                editorEl.dispatchEvent(new Event('input', { bubbles: true }));
+                return;
+            }
             try {
                 document.execCommand('styleWithCSS', false, true);
             } catch (_) {}
@@ -5829,12 +5893,24 @@
             const barEl = containerEl.querySelector(`[data-${prefix}-color-bar]`);
             const customInp = containerEl.querySelector(`[data-${prefix}-custom-color]`);
 
+            let savedRange = null;
+            const saveSelection = () => {
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount > 0 && editorEl) {
+                    const range = sel.getRangeAt(0);
+                    if (editorEl.contains(range.commonAncestorContainer)) {
+                        savedRange = range.cloneRange();
+                    }
+                }
+            };
+
             const setActiveIndicator = (hex) => {
                 if (barEl && hex) barEl.style.backgroundColor = hex;
                 if (customInp && hex) customInp.value = hex;
             };
 
-            triggerBtn?.addEventListener('mousedown', (e) => {
+            triggerBtn?.addEventListener('pointerdown', (e) => {
+                saveSelection();
                 e.preventDefault();
                 e.stopPropagation();
                 if (typeof onActivate === 'function') onActivate();
@@ -5846,24 +5922,25 @@
             });
 
             containerEl.querySelectorAll(`[data-${prefix}-color]`).forEach(btn => {
-                btn.addEventListener('mousedown', (e) => {
+                btn.addEventListener('pointerdown', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     if (typeof onActivate === 'function') onActivate();
                     const hex = btn.getAttribute(`data-${prefix}-color`);
                     setActiveIndicator(hex);
-                    applyRichTextColor(editorEl, hex);
+                    applyRichTextColor(editorEl, hex, savedRange);
                     menuEl?.classList.add('hidden');
                     if (typeof onAfterColorApplied === 'function') onAfterColorApplied();
                 });
             });
 
+            customInp?.closest('label')?.addEventListener('pointerdown', saveSelection);
             customInp?.addEventListener('input', (e) => {
                 e.stopPropagation();
                 if (typeof onActivate === 'function') onActivate();
                 const hex = e.target.value;
                 setActiveIndicator(hex);
-                applyRichTextColor(editorEl, hex);
+                applyRichTextColor(editorEl, hex, savedRange);
                 if (typeof onAfterColorApplied === 'function') onAfterColorApplied();
             });
 
