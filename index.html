@@ -879,7 +879,12 @@
            The board only stores the signed token returned by login. */
         function loadAuthToken() {
             try {
-                const raw = localStorage.getItem(AUTH_TOKEN_KEY);
+                let raw = localStorage.getItem(AUTH_TOKEN_KEY);
+                if (!raw) {
+                    const match = document.cookie.match(
+                        new RegExp('(?:^|; )' + AUTH_TOKEN_KEY + '=([^;]*)'));
+                    if (match) raw = decodeURIComponent(match[1]);
+                }
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
                 if (!parsed.token || !parsed.expiresAt ||
@@ -892,9 +897,19 @@
             state.authToken = token || '';
             state.authExpiresAt = expiresAt || '';
             try {
-                if (token) localStorage.setItem(AUTH_TOKEN_KEY,
-                    JSON.stringify({ token, expiresAt }));
-                else localStorage.removeItem(AUTH_TOKEN_KEY);
+                if (token) {
+                    const value = JSON.stringify({ token, expiresAt });
+                    localStorage.setItem(AUTH_TOKEN_KEY, value);
+                    document.cookie = AUTH_TOKEN_KEY + '=' +
+                        encodeURIComponent(value) +
+                        '; max-age=' + (180 * 24 * 60 * 60) +
+                        '; path=/; SameSite=Lax' +
+                        (location.protocol === 'https:' ? '; Secure' : '');
+                } else {
+                    localStorage.removeItem(AUTH_TOKEN_KEY);
+                    document.cookie = AUTH_TOKEN_KEY +
+                        '=; max-age=0; path=/; SameSite=Lax';
+                }
             } catch (_) {}
         }
 
@@ -937,6 +952,10 @@
             if (!clean) return false;
             try {
                 const result = await apiRequest('login', { password: clean, token: '' });
+                if (!result.token) {
+                    showToast('Backend did not return a login token. Deploy the new Apps Script version, then unlock again.');
+                    return false;
+                }
                 storeAuthToken(result.token, result.expiresAt);
                 return true;
             } catch (err) {
@@ -2240,7 +2259,13 @@
                 showToast('Staff profiles unlocked!');
             }
 
-            await syncInitialFromCloud(false, preferredTeacherId || state.defaultStartupTeacherId || sanitizedDefaultStaffId());
+            const syncPreferredId = preferredTeacherId ||
+                state.defaultStartupTeacherId || sanitizedDefaultStaffId();
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    syncInitialFromCloud(false, syncPreferredId).catch(() => {});
+                }, 0);
+            });
         }
 
         function sanitizedDefaultStaffId() {
@@ -2685,7 +2710,18 @@
 
         async function fetchFromAppsScript() {
             try {
-                const data = await apiRequest('getWorkspace');
+                const knownRevisions = {};
+                const knownHistoryCounts = {};
+                state.teachers.forEach(teacher => {
+                    if (Number(teacher.revision) > 0) {
+                        knownRevisions[teacher.id] = Number(teacher.revision);
+                        knownHistoryCounts[teacher.id] =
+                            Number(teacher.historyCount) || 0;
+                    }
+                });
+                const data = await apiRequest('getWorkspace', {
+                    knownRevisions, knownHistoryCounts
+                });
                 return { ok: true, data };
             } catch (err) {
                 return { ok: false, data: null, error: err };
@@ -2785,6 +2821,15 @@
             if (!result.ok) {
                 setSaveStatus('error');
                 return false;
+            }
+            if (result.data && result.data.unchanged) {
+                state.lastSyncedAt = Date.now();
+                setSaveStatus(state.dirtyTeacherIds.size ? 'syncing' : 'synced');
+                if (state.dirtyTeacherIds.size) {
+                    clearTimeout(state.syncTimer);
+                    state.syncTimer = setTimeout(() => { pushToAppsScript(false); }, 250);
+                }
+                return true;
             }
             const hasRemoteTeachers = result.data && Array.isArray(result.data.teachers) &&
                 result.data.teachers.length > 0;
