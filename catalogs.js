@@ -38,7 +38,7 @@ const MIN_WIDGET_SIZES = {
     qr: { w: 210, h: 230 },
     poll: { w: 260, h: 220 },
     sketch: { w: 260, h: 220 },
-    bellschedule: { w: 250, h: 220 },
+    bellschedule: { w: 120, h: 76 },
     scienceref: { w: 340, h: 250 }
 };
 
