@@ -3206,380 +3206,711 @@ function bindGlobalEvents() {
         document.getElementById('openBgModalBtn')?.click();
     });
 
-    document.getElementById('manageRostersBtn')?.addEventListener('click', () => {
-        userMenu?.classList.add('hidden');
-        const teacher = getActiveTeacher();
-        if (!teacher) return;
-        if (!teacher.rosters || typeof teacher.rosters !== 'object') {
-            teacher.rosters = {};
-        }
-        const visibleRosterEntries = Object.entries(teacher.rosters).filter(([name]) => !String(name).startsWith('__'));
-        if (visibleRosterEntries.length === 0) {
-            teacher.rosters['1st Period Bio'] = ['Maya', 'Liam', 'Sofia', 'Noah', 'Elena', 'Marcus'];
-        }
+window.openRosterManagerModal = function openRosterManagerModal(initialPeriodName = '', initialTab = 'students') {
+    const teacher = getActiveTeacher();
+    if (!teacher) return;
+    if (!teacher.rosters || typeof teacher.rosters !== 'object') {
+        teacher.rosters = {};
+    }
+    const visibleRosterEntries = Object.entries(teacher.rosters).filter(([name]) => !String(name).startsWith('__'));
+    if (visibleRosterEntries.length === 0) {
+        teacher.rosters['1st Period Bio'] = ['Maya', 'Liam', 'Sofia', 'Noah', 'Elena', 'Marcus'];
+    }
 
-        let workingEntries = Object.entries(teacher.rosters)
-            .filter(([name]) => !String(name).startsWith('__'))
-            .map(([name, students]) => ({
-                originalName: name,
-                name,
-                students: Array.isArray(students) ? [...students] : []
-            }));
-        let selectedIdx = 0;
-        const renameMap = new Map();
-
-        const parseNames = (raw) => String(raw || '')
-            .split(/[\n,]+/)
-            .map(s => s.trim())
-            .filter(Boolean);
-
-        openModal({
-            title: `${teacher.name} — Class Rosters`,
-            confirmText: 'Save Roster',
-            bodyHtml: `
-                <div class="space-y-3.5 text-xs">
-                    <div class="flex items-center gap-1.5">
-                        <select id="rosterModalSelect" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 outline-none focus:border-teal-500"></select>
-                        <button type="button" id="focusRenameRosterBtn" title="Edit Roster Name" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 font-bold text-slate-700 shrink-0 transition">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5 text-teal-700"></i>
-                            <span>Rename</span>
-                        </button>
-                        <button type="button" id="addNewRosterPeriodBtn" class="px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 font-bold text-teal-800 shrink-0 transition">+ Period</button>
-                    </div>
-
-                    <div id="rosterRenameBox" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 transition">
-                        <div class="flex items-center justify-between mb-1">
-                            <label for="rosterRenameInput" class="font-bold text-slate-700 flex items-center gap-1">
-                                <i data-lucide="tag" class="w-3 h-3 text-teal-600"></i>
-                                <span>Roster / Period Name</span>
-                            </label>
-                            <span class="text-[10px] font-semibold text-slate-400">Type to rename active roster</span>
-                        </div>
-                        <input id="rosterRenameInput" type="text" placeholder="e.g., 1st Period Bio" class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-800 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none" />
-                    </div>
-
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="font-bold text-slate-700">Student Names (one per line or comma-separated)</label>
-                            <span id="rosterStudentCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 students</span>
-                        </div>
-                        <textarea id="rosterStudentsTextarea" rows="5" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none"></textarea>
-                    </div>
-
-                    <div class="pt-2.5 border-t border-slate-100">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="font-bold text-slate-700">Saved Rosters Order</span>
-                            <span class="text-[10px] font-semibold text-slate-400">Drag or use arrows to reorder</span>
-                        </div>
-                        <div id="rosterOrderList" class="space-y-1.5 max-h-44 overflow-y-auto pr-0.5"></div>
-                    </div>
-                </div>
-            `,
-            onConfirm: () => {
-                const renameInp = document.getElementById('rosterRenameInput');
-                const txt = document.getElementById('rosterStudentsTextarea');
-
-                if (workingEntries[selectedIdx]) {
-                    const typedName = (renameInp?.value || '').trim();
-                    if (typedName) {
-                        const oldName = workingEntries[selectedIdx].name;
-                        if (oldName !== typedName) {
-                            const duplicateIdx = workingEntries.findIndex((item, i) => i !== selectedIdx && item.name.toLowerCase() === typedName.toLowerCase());
-                            if (duplicateIdx === -1) {
-                                renameMap.set(oldName, typedName);
-                                workingEntries[selectedIdx].name = typedName;
-                            } else {
-                                showToast(`"${typedName}" already exists — keeping "${oldName}".`);
-                            }
-                        }
-                    }
-                    workingEntries[selectedIdx].students = parseNames(txt?.value);
-                }
-
-                const orderedRosters = {};
-                Object.entries(teacher.rosters || {}).forEach(([k, v]) => {
-                    if (String(k).startsWith('__')) orderedRosters[k] = v;
-                });
-                workingEntries.forEach(entry => {
-                    const finalKey = entry.name.trim() || 'Period';
-                    orderedRosters[finalKey] = entry.students;
-                });
-                teacher.rosters = orderedRosters;
-
-                if (renameMap.size > 0) {
-                    const resolveFinalName = (initial) => {
-                        let cur = initial;
-                        const visited = new Set();
-                        while (renameMap.has(cur) && !visited.has(cur)) {
-                            visited.add(cur);
-                            cur = renameMap.get(cur);
-                        }
-                        return cur;
-                    };
-
-                    state.screens.forEach(scr => {
-                        if (scr.teacherId !== teacher.id || !Array.isArray(scr.widgets)) return;
-                        scr.widgets.forEach(w => {
-                            if (w.type === 'picker' && w.data && w.data.period) {
-                                w.data.period = resolveFinalName(w.data.period);
-                            }
-                        });
-                    });
-                }
-
-                loadActiveScreenToCanvas();
-                scheduleWorkspaceSave();
-                const activeEntry = workingEntries[selectedIdx] || workingEntries[0];
-                showToast(`Saved ${workingEntries.length} roster${workingEntries.length === 1 ? '' : 's'} (${activeEntry?.students.length || 0} students in ${activeEntry?.name || 'roster'}).`);
+    const dedupeStudents = (arr) => {
+        const out = [];
+        const seen = new Set();
+        (Array.isArray(arr) ? arr : []).forEach(s => {
+            const name = String(s || '').trim();
+            if (name && !seen.has(name)) {
+                seen.add(name);
+                out.push(name);
             }
         });
+        return out;
+    };
+    const parseNames = (raw) => dedupeStudents(
+        String(raw || '').split(/[\n,]+/).map(s => s.trim()).filter(Boolean)
+    );
 
-        setTimeout(() => {
-            const sel = document.getElementById('rosterModalSelect');
-            const renameBox = document.getElementById('rosterRenameBox');
+    const rawAllRules = (teacher.rosters.__rosterRules && typeof teacher.rosters.__rosterRules === 'object' && !Array.isArray(teacher.rosters.__rosterRules))
+        ? teacher.rosters.__rosterRules
+        : {};
+
+    let workingEntries = Object.entries(teacher.rosters)
+        .filter(([name]) => !String(name).startsWith('__'))
+        .map(([name, students]) => {
+            const cleanStudents = dedupeStudents(students);
+            return {
+                originalName: name,
+                name,
+                students: cleanStudents,
+                rules: sanitizePeriodRosterRules(cleanStudents, rawAllRules[name])
+            };
+        });
+
+    let selectedIdx = 0;
+    if (initialPeriodName) {
+        const matchIdx = workingEntries.findIndex(e => e.name === initialPeriodName);
+        if (matchIdx >= 0) selectedIdx = matchIdx;
+    }
+    let activeTab = ['students', 'bulk', 'periods'].includes(initialTab) ? initialTab : 'students';
+    let selectedStudent = workingEntries[selectedIdx]?.students[0] || '';
+    let studentSearchQuery = '';
+    const renameMap = new Map();
+
+    openModal({
+        title: `${teacher.name} — Class Rosters & Grouping Rules`,
+        confirmText: 'Save Rosters',
+        wide: true,
+        bodyHtml: `
+            <div class="space-y-3 text-xs">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <select id="rosterModalSelect" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 outline-none focus:border-teal-500"></select>
+                    <button type="button" id="focusRenameRosterBtn" title="Edit Roster Name" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 font-bold text-slate-700 shrink-0 transition">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5 text-teal-700"></i>
+                        <span>Rename</span>
+                    </button>
+                    <button type="button" id="addNewRosterPeriodBtn" class="px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 font-bold text-teal-800 shrink-0 transition">+ Period</button>
+                </div>
+
+                <div id="rosterRenameBox" class="p-2 rounded-xl bg-slate-50 border border-slate-200/80 transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="rosterRenameInput" class="font-bold text-slate-700 flex items-center gap-1">
+                            <i data-lucide="tag" class="w-3 h-3 text-teal-600"></i>
+                            <span>Roster / Period Name</span>
+                        </label>
+                        <span class="text-[10px] font-semibold text-slate-400">Type to rename active roster</span>
+                    </div>
+                    <input id="rosterRenameInput" type="text" placeholder="e.g., 1st Period Bio" class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-bold text-slate-800 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+                </div>
+
+                <div class="roster-modal-tabs">
+                    <button type="button" data-roster-tab="students" class="roster-tab-btn">Students &amp; Rules</button>
+                    <button type="button" data-roster-tab="bulk" class="roster-tab-btn">Bulk Paste</button>
+                    <button type="button" data-roster-tab="periods" class="roster-tab-btn">Manage Periods</button>
+                </div>
+
+                <div id="rosterTabStudents" class="space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <input id="rosterAddStudentInput" type="text" placeholder="Add student name (or comma-separated)..." autocomplete="off" style="min-width: 180px;" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white focus:border-teal-500 outline-none font-semibold text-slate-800" />
+                        <button type="button" id="rosterAddStudentBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold shrink-0 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Add Student</span>
+                        </button>
+                        <input id="rosterStudentSearchInput" type="text" placeholder="Filter students..." autocomplete="off" style="width: 150px;" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-500 outline-none font-semibold text-slate-700" />
+                        <span id="rosterRulesSummaryBadge" class="text-[10px] font-extrabold px-2 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0">0 rules</span>
+                    </div>
+                    <div class="roster-split-layout">
+                        <div class="roster-pane">
+                            <div class="px-2.5 py-2 border-b border-slate-200/80 flex items-center justify-between bg-white">
+                                <span class="text-[11px] font-extrabold text-slate-700">Students</span>
+                                <span id="rosterListCountLabel" class="text-[10px] font-bold text-slate-400">0</span>
+                            </div>
+                            <div id="rosterStudentList" class="roster-student-list"></div>
+                        </div>
+                        <div class="roster-pane">
+                            <div id="rosterStudentInspector" class="p-3 flex flex-col gap-3 h-full overflow-y-auto" style="max-height: 315px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rosterTabBulk" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="font-bold text-slate-700">Student Names (one per line or comma-separated)</label>
+                        <span id="rosterStudentCountBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 students</span>
+                    </div>
+                    <textarea id="rosterStudentsTextarea" rows="8" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-teal-500 outline-none"></textarea>
+                    <p class="text-[10px] text-slate-500">Existing pairing &amp; exclusion rules are kept automatically for students whose names stay on the list.</p>
+                </div>
+
+                <div id="rosterTabPeriods" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-700">Saved Rosters Order</span>
+                        <span class="text-[10px] font-semibold text-slate-400">Drag or use arrows to reorder</span>
+                    </div>
+                    <div id="rosterOrderList" class="space-y-1.5 overflow-y-auto pr-0.5" style="max-height: 260px;"></div>
+                </div>
+            </div>
+        `,
+        onConfirm: () => {
             const renameInp = document.getElementById('rosterRenameInput');
             const txt = document.getElementById('rosterStudentsTextarea');
-            const countBadge = document.getElementById('rosterStudentCountBadge');
-            const orderList = document.getElementById('rosterOrderList');
 
-            const highlightAndFocusRename = () => {
-                if (!renameInp) return;
-                renameBox?.classList.add('ring-2', 'ring-teal-500/40', 'bg-teal-50/40');
-                renameInp.focus();
-                renameInp.select();
-                setTimeout(() => {
-                    renameBox?.classList.remove('ring-2', 'ring-teal-500/40', 'bg-teal-50/40');
-                }, 1100);
-            };
-
-            const updateCountBadge = () => {
-                if (!countBadge || !txt) return;
-                const cnt = parseNames(txt.value).length;
-                countBadge.textContent = `${cnt} student${cnt === 1 ? '' : 's'}`;
-            };
-
-            const commitCurrentEditorToWorking = () => {
-                const entry = workingEntries[selectedIdx];
-                if (!entry) return;
-                if (txt) {
-                    entry.students = parseNames(txt.value);
-                }
-                if (renameInp) {
-                    const nextName = renameInp.value.trim();
-                    if (nextName && nextName !== entry.name) {
-                        const collision = workingEntries.some((it, idx) => idx !== selectedIdx && it.name.toLowerCase() === nextName.toLowerCase());
-                        if (!collision) {
-                            renameMap.set(entry.name, nextName);
-                            entry.name = nextName;
+            if (workingEntries[selectedIdx]) {
+                const typedName = (renameInp?.value || '').trim();
+                if (typedName) {
+                    const oldName = workingEntries[selectedIdx].name;
+                    if (oldName !== typedName) {
+                        const duplicateIdx = workingEntries.findIndex((item, i) => i !== selectedIdx && item.name.toLowerCase() === typedName.toLowerCase());
+                        if (duplicateIdx === -1) {
+                            renameMap.set(oldName, typedName);
+                            workingEntries[selectedIdx].name = typedName;
+                        } else {
+                            showToast(`"${typedName}" already exists — keeping "${oldName}".`);
                         }
                     }
                 }
-            };
+                if (activeTab === 'bulk' && txt) {
+                    workingEntries[selectedIdx].students = parseNames(txt.value);
+                }
+                workingEntries[selectedIdx].rules = sanitizePeriodRosterRules(
+                    workingEntries[selectedIdx].students,
+                    workingEntries[selectedIdx].rules
+                );
+            }
 
-            const syncRosterModalUI = () => {
-                if (!sel || !renameInp || !txt || !orderList) return;
-                if (selectedIdx >= workingEntries.length) selectedIdx = Math.max(0, workingEntries.length - 1);
-                const current = workingEntries[selectedIdx];
+            const orderedRosters = {};
+            Object.entries(teacher.rosters || {}).forEach(([k, v]) => {
+                if (String(k).startsWith('__') && k !== '__rosterRules') {
+                    orderedRosters[k] = v;
+                }
+            });
+            const nextRulesByPeriod = {};
+            let totalRulePairs = 0;
+            workingEntries.forEach(entry => {
+                const finalKey = entry.name.trim() || 'Period';
+                const cleanStudents = dedupeStudents(entry.students);
+                const cleanRules = sanitizePeriodRosterRules(cleanStudents, entry.rules);
+                orderedRosters[finalKey] = cleanStudents;
+                const rCount = countPeriodRosterRules(cleanRules).total;
+                if (rCount > 0) {
+                    nextRulesByPeriod[finalKey] = cleanRules;
+                    totalRulePairs += rCount;
+                }
+            });
+            if (Object.keys(nextRulesByPeriod).length > 0) {
+                orderedRosters.__rosterRules = nextRulesByPeriod;
+            }
+            teacher.rosters = orderedRosters;
 
-                sel.innerHTML = workingEntries.map((entry, idx) => `
-                    <option value="${idx}" ${idx === selectedIdx ? 'selected' : ''}>${escapeHtml(entry.name)} (${entry.students.length})</option>
-                `).join('');
+            if (renameMap.size > 0) {
+                const resolveFinalName = (initial) => {
+                    let cur = initial;
+                    const visited = new Set();
+                    while (renameMap.has(cur) && !visited.has(cur)) {
+                        visited.add(cur);
+                        cur = renameMap.get(cur);
+                    }
+                    return cur;
+                };
 
-                renameInp.value = current ? current.name : '';
-                txt.value = current ? current.students.join('\n') : '';
-                updateCountBadge();
+                state.screens.forEach(scr => {
+                    if (scr.teacherId !== teacher.id || !Array.isArray(scr.widgets)) return;
+                    scr.widgets.forEach(w => {
+                        if (w.type === 'picker' && w.data && w.data.period) {
+                            w.data.period = resolveFinalName(w.data.period);
+                        }
+                    });
+                });
+            }
 
-                const canDelete = workingEntries.length > 1;
-                orderList.innerHTML = workingEntries.map((entry, idx) => {
-                    const isSelected = idx === selectedIdx;
+            loadActiveScreenToCanvas();
+            scheduleWorkspaceSave();
+            const activeEntry = workingEntries[selectedIdx] || workingEntries[0];
+            showToast(`Saved ${workingEntries.length} roster${workingEntries.length === 1 ? '' : 's'} (${activeEntry?.students.length || 0} students${totalRulePairs ? `, ${totalRulePairs} rule${totalRulePairs === 1 ? '' : 's'}` : ''}).`);
+        }
+    });
+
+    setTimeout(() => {
+        const sel = document.getElementById('rosterModalSelect');
+        const renameBox = document.getElementById('rosterRenameBox');
+        const renameInp = document.getElementById('rosterRenameInput');
+        const txt = document.getElementById('rosterStudentsTextarea');
+        const countBadge = document.getElementById('rosterStudentCountBadge');
+        const orderList = document.getElementById('rosterOrderList');
+        const tabStudentsEl = document.getElementById('rosterTabStudents');
+        const tabBulkEl = document.getElementById('rosterTabBulk');
+        const tabPeriodsEl = document.getElementById('rosterTabPeriods');
+        const studentListEl = document.getElementById('rosterStudentList');
+        const inspectorEl = document.getElementById('rosterStudentInspector');
+        const listCountEl = document.getElementById('rosterListCountLabel');
+        const rulesSummaryEl = document.getElementById('rosterRulesSummaryBadge');
+        const addStudentInp = document.getElementById('rosterAddStudentInput');
+        const addStudentBtn = document.getElementById('rosterAddStudentBtn');
+        const searchStudentInp = document.getElementById('rosterStudentSearchInput');
+
+        const highlightAndFocusRename = () => {
+            if (!renameInp) return;
+            renameBox?.classList.add('ring-2', 'ring-teal-500/40', 'bg-teal-50/40');
+            renameInp.focus();
+            renameInp.select();
+            setTimeout(() => {
+                renameBox?.classList.remove('ring-2', 'ring-teal-500/40', 'bg-teal-50/40');
+            }, 1100);
+        };
+
+        const updateCountBadge = () => {
+            if (!countBadge || !txt) return;
+            const cnt = parseNames(txt.value).length;
+            countBadge.textContent = `${cnt} student${cnt === 1 ? '' : 's'}`;
+        };
+
+        const commitCurrentEditorToWorking = () => {
+            const entry = workingEntries[selectedIdx];
+            if (!entry) return;
+            if (activeTab === 'bulk' && txt) {
+                entry.students = parseNames(txt.value);
+                entry.rules = sanitizePeriodRosterRules(entry.students, entry.rules);
+            }
+            if (renameInp) {
+                const nextName = renameInp.value.trim();
+                if (nextName && nextName !== entry.name) {
+                    const collision = workingEntries.some((it, idx) => idx !== selectedIdx && it.name.toLowerCase() === nextName.toLowerCase());
+                    if (!collision) {
+                        renameMap.set(entry.name, nextName);
+                        entry.name = nextName;
+                    }
+                }
+            }
+        };
+
+        const renderStudentRulesPane = () => {
+            const current = workingEntries[selectedIdx];
+            if (!current || !studentListEl || !inspectorEl) return;
+            current.rules = sanitizePeriodRosterRules(current.students, current.rules);
+            if (!current.students.includes(selectedStudent)) {
+                selectedStudent = current.students[0] || '';
+            }
+
+            const counts = countPeriodRosterRules(current.rules);
+            if (rulesSummaryEl) {
+                rulesSummaryEl.textContent = counts.total === 0
+                    ? '0 rules'
+                    : `${counts.includePairs} pair · ${counts.excludePairs} excl`;
+                rulesSummaryEl.className = counts.total > 0
+                    ? 'text-[10px] font-extrabold px-2 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0'
+                    : 'text-[10px] font-extrabold px-2 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0';
+            }
+            if (listCountEl) listCountEl.textContent = String(current.students.length);
+
+            const q = studentSearchQuery.trim().toLowerCase();
+            const filteredStudents = current.students.filter(s => !q || s.toLowerCase().includes(q));
+
+            if (filteredStudents.length === 0) {
+                studentListEl.innerHTML = `<div class="p-3 text-center text-[11px] text-slate-400 font-semibold">${current.students.length ? 'No students match filter.' : 'Add students above to configure rules.'}</div>`;
+            } else {
+                studentListEl.innerHTML = filteredStudents.map(name => {
+                    const entryRules = current.rules[name] || { include: [], exclude: [] };
+                    const incCnt = entryRules.include.length;
+                    const excCnt = entryRules.exclude.length;
+                    const isActive = name === selectedStudent;
                     return `
-                        <div draggable="true" data-roster-row="${idx}"
-                             class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-teal-50/90 border-teal-300' : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80'}">
-                            <div class="flex items-center gap-2 min-w-0 flex-1">
-                                <span class="text-slate-400 cursor-grab active:cursor-grabbing shrink-0" title="Drag to reorder">
-                                    <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
-                                </span>
-                                <span class="w-4 h-4 rounded-md ${isSelected ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600'} text-[10px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
-                                <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(entry.name)}</span>
-                                <span class="text-[10px] font-semibold text-slate-400 shrink-0">(${entry.students.length})</span>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" data-quick-rename-roster="${idx}" title="Rename Roster"
-                                    class="p-1 rounded-lg bg-white hover:bg-teal-50 border border-slate-200 text-slate-600 hover:text-teal-700 transition">
-                                    <i data-lucide="pencil" class="w-3 h-3"></i>
-                                </button>
-                                <button type="button" data-move-roster-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up"
-                                    class="p-1 rounded-lg bg-white hover:bg-slate-200 disabled:opacity-30 border border-slate-200 text-slate-700 transition">
-                                    <i data-lucide="arrow-up" class="w-3 h-3"></i>
-                                </button>
-                                <button type="button" data-move-roster-down="${idx}" ${idx === workingEntries.length - 1 ? 'disabled' : ''} title="Move Down"
-                                    class="p-1 rounded-lg bg-white hover:bg-slate-200 disabled:opacity-30 border border-slate-200 text-slate-700 transition">
-                                    <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                                </button>
-                                ${canDelete ? `
-                                    <button type="button" data-delete-roster="${idx}" title="Delete Roster"
-                                        class="p-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-400 hover:text-rose-600 transition">
-                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
-                                    </button>
+                        <div data-select-student="${escapeHtml(name)}" class="roster-student-row ${isActive ? 'is-active' : ''}">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(name)}</div>
+                                ${(incCnt || excCnt) ? `
+                                    <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                                        ${incCnt ? `<span class="text-[9px] font-extrabold px-1.5 rounded-full bg-emerald-100 text-emerald-800">Pair: ${incCnt}</span>` : ''}
+                                        ${excCnt ? `<span class="text-[9px] font-extrabold px-1.5 rounded-full bg-rose-100 text-rose-800">Excl: ${excCnt}</span>` : ''}
+                                    </div>
                                 ` : ''}
                             </div>
+                            <button type="button" data-remove-student="${escapeHtml(name)}" title="Remove ${escapeHtml(name)}" class="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 transition">
+                                <i data-lucide="x" class="w-3 h-3"></i>
+                            </button>
                         </div>
                     `;
                 }).join('');
+            }
 
-                let dragSrcIdx = null;
-                orderList.querySelectorAll('[data-roster-row]').forEach(row => {
-                    row.addEventListener('click', (e) => {
-                        if (e.target.closest('button')) return;
-                        const nextIdx = Number(row.getAttribute('data-roster-row'));
-                        if (nextIdx === selectedIdx) return;
-                        commitCurrentEditorToWorking();
-                        selectedIdx = nextIdx;
-                        syncRosterModalUI();
-                    });
+            if (!selectedStudent) {
+                inspectorEl.innerHTML = `<div class="my-auto text-center text-slate-400 text-xs font-semibold">Select a student on the left to set pairing &amp; exclusion rules.</div>`;
+            } else {
+                const others = current.students.filter(s => s !== selectedStudent);
+                const myRules = current.rules[selectedStudent] || { include: [], exclude: [] };
+                const incSet = new Set(myRules.include);
+                const excSet = new Set(myRules.exclude);
+                const hasAnyRule = myRules.include.length > 0 || myRules.exclude.length > 0;
 
-                    row.addEventListener('dragstart', (e) => {
-                        dragSrcIdx = Number(row.getAttribute('data-roster-row'));
-                        row.classList.add('opacity-50');
-                        if (e.dataTransfer) {
-                            e.dataTransfer.effectAllowed = 'move';
-                            e.dataTransfer.setData('text/plain', String(dragSrcIdx));
-                        }
-                    });
+                inspectorEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(selectedStudent)} — Student Options</div>
+                            <div class="text-[10px] text-slate-500">Rules apply automatically when forming lab groups.</div>
+                        </div>
+                        <button type="button" id="rosterClearStudentRulesBtn" ${hasAnyRule ? '' : 'disabled'} class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 disabled:opacity-35 border border-slate-200 text-[10px] font-bold text-slate-600 hover:text-rose-700 shrink-0 transition">
+                            Clear Rules
+                        </button>
+                    </div>
 
-                    row.addEventListener('dragover', (e) => {
-                        e.preventDefault();
-                        row.classList.add('ring-2', 'ring-teal-500/50');
-                    });
+                    ${others.length === 0 ? `
+                        <div class="text-[11px] text-slate-400 font-semibold py-4 text-center">Add at least one more student to create pairing or exclusion rules.</div>
+                    ` : `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-emerald-800">Pairing Inclusion List (Must Pair With)</span>
+                                <span class="text-[10px] font-bold text-emerald-700">${myRules.include.length} selected</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500">Selected classmates will always be placed in the same lab group.</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${others.map(other => {
+                                    const on = incSet.has(other);
+                                    const isExc = excSet.has(other);
+                                    return `<button type="button" data-toggle-include="${escapeHtml(other)}" class="roster-rule-pill ${on ? 'is-include' : ''} ${isExc ? 'is-conflict-hint' : ''}">${on ? '&#10003; ' : '+ '}${escapeHtml(other)}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>
 
-                    row.addEventListener('dragleave', () => {
-                        row.classList.remove('ring-2', 'ring-teal-500/50');
-                    });
+                        <div class="space-y-1.5 pt-2 border-t border-slate-200/70">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-rose-800">Exclusion List (Keep Apart From)</span>
+                                <span class="text-[10px] font-bold text-rose-700">${myRules.exclude.length} selected</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500">Selected classmates will not be matched into the same lab group.</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${others.map(other => {
+                                    const on = excSet.has(other);
+                                    const isInc = incSet.has(other);
+                                    return `<button type="button" data-toggle-exclude="${escapeHtml(other)}" class="roster-rule-pill ${on ? 'is-exclude' : ''} ${isInc ? 'is-conflict-hint' : ''}">${on ? '&#215; ' : '+ '}${escapeHtml(other)}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>
 
-                    row.addEventListener('drop', (e) => {
-                        e.preventDefault();
-                        row.classList.remove('ring-2', 'ring-teal-500/50');
-                        const targetIdx = Number(row.getAttribute('data-roster-row'));
-                        if (dragSrcIdx === null || dragSrcIdx === targetIdx) return;
-                        commitCurrentEditorToWorking();
-                        const activeObj = workingEntries[selectedIdx];
-                        const [moved] = workingEntries.splice(dragSrcIdx, 1);
-                        workingEntries.splice(targetIdx, 0, moved);
-                        selectedIdx = workingEntries.indexOf(activeObj);
-                        syncRosterModalUI();
-                    });
+                        <p class="text-[10px] text-slate-400 pt-1">Rules sync mutually for both students automatically. Setting Pair removes Exclude for that classmate and vice versa.</p>
+                    `}
+                `;
 
-                    row.addEventListener('dragend', () => {
-                        row.classList.remove('opacity-50', 'ring-2', 'ring-teal-500/50');
-                    });
+                inspectorEl.querySelector('#rosterClearStudentRulesBtn')?.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    current.rules = clearAllRulesForStudent(current.rules, current.students, selectedStudent);
+                    renderStudentRulesPane();
+                    renderPeriodsList();
                 });
 
-                orderList.querySelectorAll('[data-quick-rename-roster]').forEach(btn => {
+                inspectorEl.querySelectorAll('[data-toggle-include]').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        const idx = Number(btn.getAttribute('data-quick-rename-roster'));
-                        if (idx !== selectedIdx) {
-                            commitCurrentEditorToWorking();
-                            selectedIdx = idx;
-                            syncRosterModalUI();
-                        }
-                        highlightAndFocusRename();
+                        const other = btn.getAttribute('data-toggle-include');
+                        const enabled = !incSet.has(other);
+                        current.rules = setStudentRosterRule(current.rules, current.students, selectedStudent, other, 'include', enabled);
+                        renderStudentRulesPane();
+                        renderPeriodsList();
                     });
                 });
 
-                orderList.querySelectorAll('[data-move-roster-up]').forEach(btn => {
+                inspectorEl.querySelectorAll('[data-toggle-exclude]').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        const idx = Number(btn.getAttribute('data-move-roster-up'));
-                        if (idx <= 0) return;
-                        commitCurrentEditorToWorking();
-                        const activeObj = workingEntries[selectedIdx];
-                        [workingEntries[idx - 1], workingEntries[idx]] = [workingEntries[idx], workingEntries[idx - 1]];
-                        selectedIdx = workingEntries.indexOf(activeObj);
-                        syncRosterModalUI();
+                        const other = btn.getAttribute('data-toggle-exclude');
+                        const enabled = !excSet.has(other);
+                        current.rules = setStudentRosterRule(current.rules, current.students, selectedStudent, other, 'exclude', enabled);
+                        renderStudentRulesPane();
+                        renderPeriodsList();
                     });
                 });
+            }
 
-                orderList.querySelectorAll('[data-move-roster-down]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const idx = Number(btn.getAttribute('data-move-roster-down'));
-                        if (idx < 0 || idx >= workingEntries.length - 1) return;
-                        commitCurrentEditorToWorking();
-                        const activeObj = workingEntries[selectedIdx];
-                        [workingEntries[idx], workingEntries[idx + 1]] = [workingEntries[idx + 1], workingEntries[idx]];
-                        selectedIdx = workingEntries.indexOf(activeObj);
-                        syncRosterModalUI();
-                    });
+            studentListEl.querySelectorAll('[data-select-student]').forEach(row => {
+                row.addEventListener('click', (e) => {
+                    if (e.target.closest('[data-remove-student]')) return;
+                    selectedStudent = row.getAttribute('data-select-student') || '';
+                    renderStudentRulesPane();
+                });
+            });
+
+            studentListEl.querySelectorAll('[data-remove-student]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const victim = btn.getAttribute('data-remove-student');
+                    current.students = current.students.filter(s => s !== victim);
+                    current.rules = clearAllRulesForStudent(current.rules, current.students, victim);
+                    if (selectedStudent === victim) selectedStudent = current.students[0] || '';
+                    if (txt) txt.value = current.students.join('\n');
+                    updateCountBadge();
+                    renderStudentRulesPane();
+                    renderPeriodsList();
+                });
+            });
+
+            refreshIcons(studentListEl);
+        };
+
+        const renderPeriodsList = () => {
+            if (!orderList) return;
+            const canDelete = workingEntries.length > 1;
+            orderList.innerHTML = workingEntries.map((entry, idx) => {
+                const isSelected = idx === selectedIdx;
+                const rCnt = countPeriodRosterRules(entry.rules).total;
+                return `
+                    <div draggable="true" data-roster-row="${idx}"
+                         class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-teal-50/90 border-teal-300' : 'bg-slate-50 hover:bg-slate-100 border-slate-200/80'}">
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
+                            <span class="text-slate-400 cursor-grab active:cursor-grabbing shrink-0" title="Drag to reorder">
+                                <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span class="w-4 h-4 rounded-md ${isSelected ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600'} text-[10px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(entry.name)}</span>
+                            <span class="text-[10px] font-semibold text-slate-400 shrink-0">(${entry.students.length}${rCnt ? ` · ${rCnt} rule${rCnt === 1 ? '' : 's'}` : ''})</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-quick-rename-roster="${idx}" title="Rename Roster"
+                                class="p-1 rounded-lg bg-white hover:bg-teal-50 border border-slate-200 text-slate-600 hover:text-teal-700 transition">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                            </button>
+                            <button type="button" data-move-roster-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up"
+                                class="p-1 rounded-lg bg-white hover:bg-slate-200 disabled:opacity-30 border border-slate-200 text-slate-700 transition">
+                                <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                            </button>
+                            <button type="button" data-move-roster-down="${idx}" ${idx === workingEntries.length - 1 ? 'disabled' : ''} title="Move Down"
+                                class="p-1 rounded-lg bg-white hover:bg-slate-200 disabled:opacity-30 border border-slate-200 text-slate-700 transition">
+                                <i data-lucide="arrow-down" class="w-3 h-3"></i>
+                            </button>
+                            ${canDelete ? `
+                                <button type="button" data-delete-roster="${idx}" title="Delete Roster"
+                                    class="p-1 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-400 hover:text-rose-600 transition">
+                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            let dragSrcIdx = null;
+            orderList.querySelectorAll('[data-roster-row]').forEach(row => {
+                row.addEventListener('click', (e) => {
+                    if (e.target.closest('button')) return;
+                    const nextIdx = Number(row.getAttribute('data-roster-row'));
+                    if (nextIdx === selectedIdx) return;
+                    commitCurrentEditorToWorking();
+                    selectedIdx = nextIdx;
+                    selectedStudent = workingEntries[selectedIdx]?.students[0] || '';
+                    syncRosterModalUI();
                 });
 
-                orderList.querySelectorAll('[data-delete-roster]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const idx = Number(btn.getAttribute('data-delete-roster'));
-                        if (workingEntries.length <= 1) return;
-                        commitCurrentEditorToWorking();
-                        const activeObj = workingEntries[selectedIdx];
-                        workingEntries.splice(idx, 1);
-                        const nextIdx = workingEntries.indexOf(activeObj);
-                        selectedIdx = nextIdx !== -1 ? nextIdx : Math.min(idx, workingEntries.length - 1);
-                        syncRosterModalUI();
-                    });
+                row.addEventListener('dragstart', (e) => {
+                    dragSrcIdx = Number(row.getAttribute('data-roster-row'));
+                    row.classList.add('opacity-50');
+                    if (e.dataTransfer) {
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', String(dragSrcIdx));
+                    }
                 });
 
-                refreshIcons();
-            };
+                row.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    row.classList.add('ring-2', 'ring-teal-500/50');
+                });
 
+                row.addEventListener('dragleave', () => {
+                    row.classList.remove('ring-2', 'ring-teal-500/50');
+                });
+
+                row.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    row.classList.remove('ring-2', 'ring-teal-500/50');
+                    const targetIdx = Number(row.getAttribute('data-roster-row'));
+                    if (dragSrcIdx === null || dragSrcIdx === targetIdx) return;
+                    commitCurrentEditorToWorking();
+                    const activeObj = workingEntries[selectedIdx];
+                    const [moved] = workingEntries.splice(dragSrcIdx, 1);
+                    workingEntries.splice(targetIdx, 0, moved);
+                    selectedIdx = workingEntries.indexOf(activeObj);
+                    syncRosterModalUI();
+                });
+
+                row.addEventListener('dragend', () => {
+                    row.classList.remove('opacity-50', 'ring-2', 'ring-teal-500/50');
+                });
+            });
+
+            orderList.querySelectorAll('[data-quick-rename-roster]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-quick-rename-roster'));
+                    if (idx !== selectedIdx) {
+                        commitCurrentEditorToWorking();
+                        selectedIdx = idx;
+                        selectedStudent = workingEntries[selectedIdx]?.students[0] || '';
+                        syncRosterModalUI();
+                    }
+                    highlightAndFocusRename();
+                });
+            });
+
+            orderList.querySelectorAll('[data-move-roster-up]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-move-roster-up'));
+                    if (idx <= 0) return;
+                    commitCurrentEditorToWorking();
+                    const activeObj = workingEntries[selectedIdx];
+                    [workingEntries[idx - 1], workingEntries[idx]] = [workingEntries[idx], workingEntries[idx - 1]];
+                    selectedIdx = workingEntries.indexOf(activeObj);
+                    syncRosterModalUI();
+                });
+            });
+
+            orderList.querySelectorAll('[data-move-roster-down]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-move-roster-down'));
+                    if (idx < 0 || idx >= workingEntries.length - 1) return;
+                    commitCurrentEditorToWorking();
+                    const activeObj = workingEntries[selectedIdx];
+                    [workingEntries[idx], workingEntries[idx + 1]] = [workingEntries[idx + 1], workingEntries[idx]];
+                    selectedIdx = workingEntries.indexOf(activeObj);
+                    syncRosterModalUI();
+                });
+            });
+
+            orderList.querySelectorAll('[data-delete-roster]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-delete-roster'));
+                    if (workingEntries.length <= 1) return;
+                    commitCurrentEditorToWorking();
+                    const activeObj = workingEntries[selectedIdx];
+                    workingEntries.splice(idx, 1);
+                    const nextIdx = workingEntries.indexOf(activeObj);
+                    selectedIdx = nextIdx !== -1 ? nextIdx : Math.min(idx, workingEntries.length - 1);
+                    selectedStudent = workingEntries[selectedIdx]?.students[0] || '';
+                    syncRosterModalUI();
+                });
+            });
+
+            refreshIcons(orderList);
+        };
+
+        const syncRosterModalUI = () => {
+            if (!sel || !renameInp || !txt) return;
+            if (selectedIdx >= workingEntries.length) selectedIdx = Math.max(0, workingEntries.length - 1);
+            const current = workingEntries[selectedIdx];
+
+            sel.innerHTML = workingEntries.map((entry, idx) => {
+                const rCnt = countPeriodRosterRules(entry.rules).total;
+                return `<option value="${idx}" ${idx === selectedIdx ? 'selected' : ''}>${escapeHtml(entry.name)} (${entry.students.length}${rCnt ? ` · ${rCnt} rule${rCnt === 1 ? '' : 's'}` : ''})</option>`;
+            }).join('');
+
+            renameInp.value = current ? current.name : '';
+            txt.value = current ? current.students.join('\n') : '';
+            updateCountBadge();
+
+            document.querySelectorAll('[data-roster-tab]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-roster-tab') === activeTab);
+            });
+            tabStudentsEl?.classList.toggle('hidden', activeTab !== 'students');
+            tabBulkEl?.classList.toggle('hidden', activeTab !== 'bulk');
+            tabPeriodsEl?.classList.toggle('hidden', activeTab !== 'periods');
+
+            renderStudentRulesPane();
+            renderPeriodsList();
+            refreshIcons();
+        };
+
+        const addStudentsFromInput = () => {
+            const current = workingEntries[selectedIdx];
+            if (!current || !addStudentInp) return;
+            const incoming = parseNames(addStudentInp.value);
+            if (!incoming.length) {
+                addStudentInp.focus();
+                return;
+            }
+            const existingSet = new Set(current.students.map(s => s.toLowerCase()));
+            let lastAdded = '';
+            let addedCount = 0;
+            incoming.forEach(name => {
+                if (!existingSet.has(name.toLowerCase())) {
+                    existingSet.add(name.toLowerCase());
+                    current.students.push(name);
+                    lastAdded = name;
+                    addedCount++;
+                }
+            });
+            addStudentInp.value = '';
+            if (lastAdded) selectedStudent = lastAdded;
+            if (txt) txt.value = current.students.join('\n');
+            updateCountBadge();
             syncRosterModalUI();
+            if (addedCount === 0) {
+                showToast('Those student names are already on this roster.');
+            }
+            addStudentInp.focus();
+        };
 
-            sel?.addEventListener('change', (e) => {
+        syncRosterModalUI();
+
+        document.querySelectorAll('[data-roster-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextTab = btn.getAttribute('data-roster-tab');
+                if (!nextTab || nextTab === activeTab) return;
                 commitCurrentEditorToWorking();
-                selectedIdx = Number(e.target.value) || 0;
+                activeTab = nextTab;
                 syncRosterModalUI();
             });
+        });
 
-            renameInp?.addEventListener('input', () => {
-                const current = workingEntries[selectedIdx];
-                if (!current || !sel) return;
-                const typed = renameInp.value.trim();
-                if (typed && sel.options[selectedIdx]) {
-                    sel.options[selectedIdx].textContent = `${typed} (${parseNames(txt?.value).length})`;
-                }
-            });
+        addStudentBtn?.addEventListener('click', addStudentsFromInput);
+        addStudentInp?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addStudentsFromInput();
+            }
+        });
+        searchStudentInp?.addEventListener('input', (e) => {
+            studentSearchQuery = e.target.value;
+            renderStudentRulesPane();
+        });
 
-            renameInp?.addEventListener('blur', () => {
-                commitCurrentEditorToWorking();
-                syncRosterModalUI();
-            });
+        sel?.addEventListener('change', (e) => {
+            commitCurrentEditorToWorking();
+            selectedIdx = Number(e.target.value) || 0;
+            selectedStudent = workingEntries[selectedIdx]?.students[0] || '';
+            syncRosterModalUI();
+        });
 
-            txt?.addEventListener('input', () => {
-                updateCountBadge();
-            });
+        renameInp?.addEventListener('input', () => {
+            const current = workingEntries[selectedIdx];
+            if (!current || !sel) return;
+            const typed = renameInp.value.trim();
+            if (typed && sel.options[selectedIdx]) {
+                const rCnt = countPeriodRosterRules(current.rules).total;
+                sel.options[selectedIdx].textContent = `${typed} (${current.students.length}${rCnt ? ` · ${rCnt} rule${rCnt === 1 ? '' : 's'}` : ''})`;
+            }
+        });
 
-            document.getElementById('focusRenameRosterBtn')?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                highlightAndFocusRename();
-            });
+        renameInp?.addEventListener('blur', () => {
+            commitCurrentEditorToWorking();
+            syncRosterModalUI();
+        });
 
-            document.getElementById('addNewRosterPeriodBtn')?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                commitCurrentEditorToWorking();
-                let nextNum = workingEntries.length + 1;
-                let candidate = `Period ${nextNum}`;
-                while (workingEntries.some(it => it.name.toLowerCase() === candidate.toLowerCase())) {
-                    nextNum += 1;
-                    candidate = `Period ${nextNum}`;
-                }
-                workingEntries.push({
-                    originalName: candidate,
-                    name: candidate,
-                    students: ['Student 1', 'Student 2', 'Student 3', 'Student 4']
-                });
-                selectedIdx = workingEntries.length - 1;
-                syncRosterModalUI();
-                highlightAndFocusRename();
+        txt?.addEventListener('input', () => {
+            updateCountBadge();
+        });
+
+        document.getElementById('focusRenameRosterBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            highlightAndFocusRename();
+        });
+
+        document.getElementById('addNewRosterPeriodBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            commitCurrentEditorToWorking();
+            let nextNum = workingEntries.length + 1;
+            let candidate = `Period ${nextNum}`;
+            while (workingEntries.some(it => it.name.toLowerCase() === candidate.toLowerCase())) {
+                nextNum += 1;
+                candidate = `Period ${nextNum}`;
+            }
+            const defaultStudents = ['Student 1', 'Student 2', 'Student 3', 'Student 4'];
+            workingEntries.push({
+                originalName: candidate,
+                name: candidate,
+                students: defaultStudents,
+                rules: {}
             });
-        }, 20);
+            selectedIdx = workingEntries.length - 1;
+            selectedStudent = defaultStudents[0];
+            syncRosterModalUI();
+            highlightAndFocusRename();
+        });
+    }, 20);
+};
+
+    document.getElementById('manageRostersBtn')?.addEventListener('click', () => {
+        userMenu?.classList.add('hidden');
+        window.openRosterManagerModal();
     });
 
     document.getElementById('newScreenBtn')?.addEventListener('click', () => {
