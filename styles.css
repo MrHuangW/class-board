@@ -189,10 +189,17 @@ html, body {
     min-width: max-content;
     max-width: min(560px, 92vw);
 }
+.textbox-external-toolbar.bell-external-toolbar {
+    bottom: calc(100% + 14px);
+}
 .textbox-external-toolbar.is-below {
     bottom: auto;
     top: calc(100% + 10px);
     transform: translateY(-4px);
+}
+.textbox-external-toolbar.is-right-aligned {
+    left: auto;
+    right: 0;
 }
 .widget-card.is-tb-active .textbox-external-toolbar,
 .widget-card:focus-within .textbox-external-toolbar,
@@ -674,6 +681,27 @@ body.bars-hidden #toastContainer {
     background-color: #fffbeb;
     border-color: #fcd34d;
     color: #92400e;
+}
+.bell-display-root {
+    --bell-scale: 1;
+}
+.bell-period-label {
+    font-size: calc(12px * var(--bell-scale, 1));
+    line-height: 1.2;
+}
+.bell-countdown {
+    font-size: calc(36px * var(--bell-scale, 1));
+    line-height: 1.05;
+    margin-top: calc(2px * var(--bell-scale, 1));
+}
+.bell-progress-track {
+    height: max(4px, calc(7px * var(--bell-scale, 1)));
+    margin-top: calc(7px * var(--bell-scale, 1));
+}
+.bell-next-label {
+    font-size: calc(11px * var(--bell-scale, 1));
+    line-height: 1.25;
+    margin-top: calc(5px * var(--bell-scale, 1));
 }
 .station-timer-row {
     border-radius: 12px;
