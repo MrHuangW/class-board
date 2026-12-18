@@ -703,6 +703,28 @@ body.bars-hidden #toastContainer {
     line-height: 1.25;
     margin-top: calc(5px * var(--bell-scale, 1));
 }
+.bell-lunch-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: calc(2px * var(--bell-scale, 1)) calc(8px * var(--bell-scale, 1));
+    margin-top: calc(4px * var(--bell-scale, 1));
+    border-radius: 9999px;
+    border: 1px solid #fcd34d;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: calc(11px * var(--bell-scale, 1));
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.bell-lunch-badge.hidden {
+    display: none;
+}
 .station-timer-row {
     border-radius: 12px;
     border: 1px solid #e2e8f0;
