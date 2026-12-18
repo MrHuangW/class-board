@@ -887,6 +887,371 @@ function triggerBellAlertIfDue(alertState, schedule, evalInfo, { enabled, minute
     return false;
 }
 
+/* ==========================================================================
+   ROSTER STUDENT RULES (EXCLUSION & PAIRING INCLUSION) + LAB GROUP GENERATOR
+   ========================================================================== */
+function sanitizePeriodRosterRules(students, rawRules) {
+    const cleanStudents = [];
+    const seen = new Set();
+    (Array.isArray(students) ? students : []).forEach(s => {
+        const name = String(s || '').trim();
+        if (name && !seen.has(name)) {
+            seen.add(name);
+            cleanStudents.push(name);
+        }
+    });
+    const validSet = new Set(cleanStudents);
+    const includeMap = {};
+    const excludeMap = {};
+    const ensureSet = (map, k) => {
+        if (!map[k]) map[k] = new Set();
+        return map[k];
+    };
+
+    if (rawRules && typeof rawRules === 'object' && !Array.isArray(rawRules)) {
+        Object.entries(rawRules).forEach(([student, entry]) => {
+            const a = String(student || '').trim();
+            if (!validSet.has(a) || !entry || typeof entry !== 'object') return;
+            const rawInc = Array.isArray(entry.include) ? entry.include : [];
+            const rawExc = Array.isArray(entry.exclude) ? entry.exclude : [];
+            rawInc.forEach(other => {
+                const b = String(other || '').trim();
+                if (!validSet.has(b) || b === a) return;
+                ensureSet(includeMap, a).add(b);
+                ensureSet(includeMap, b).add(a);
+            });
+            rawExc.forEach(other => {
+                const b = String(other || '').trim();
+                if (!validSet.has(b) || b === a) return;
+                ensureSet(excludeMap, a).add(b);
+                ensureSet(excludeMap, b).add(a);
+            });
+        });
+    }
+
+    // Keep include and exclude strictly disjoint (if malformed input has both, exclude wins for safety)
+    Object.keys(excludeMap).forEach(a => {
+        excludeMap[a].forEach(b => {
+            if (includeMap[a]) includeMap[a].delete(b);
+            if (includeMap[b]) includeMap[b].delete(a);
+        });
+    });
+
+    const out = {};
+    cleanStudents.forEach(name => {
+        const inc = includeMap[name] ? Array.from(includeMap[name]).sort((x, y) => x.localeCompare(y)) : [];
+        const exc = excludeMap[name] ? Array.from(excludeMap[name]).sort((x, y) => x.localeCompare(y)) : [];
+        if (inc.length || exc.length) {
+            out[name] = { include: inc, exclude: exc };
+        }
+    });
+    return out;
+}
+
+function getRosterRulesForPeriod(teacher, periodName) {
+    if (!teacher || !teacher.rosters || !periodName) return {};
+    const students = Array.isArray(teacher.rosters[periodName]) ? teacher.rosters[periodName] : [];
+    const allRules = teacher.rosters.__rosterRules;
+    const raw = (allRules && typeof allRules === 'object' && !Array.isArray(allRules)) ? allRules[periodName] : null;
+    return sanitizePeriodRosterRules(students, raw);
+}
+
+function setStudentRosterRule(periodRules, students, studentA, studentB, kind, enabled) {
+    const a = String(studentA || '').trim();
+    const b = String(studentB || '').trim();
+    if (!a || !b || a === b || (kind !== 'include' && kind !== 'exclude')) {
+        return sanitizePeriodRosterRules(students, periodRules);
+    }
+    const clean = sanitizePeriodRosterRules(students, periodRules);
+    const otherKind = kind === 'include' ? 'exclude' : 'include';
+    const ensureEntry = (name) => {
+        if (!clean[name]) clean[name] = { include: [], exclude: [] };
+        return clean[name];
+    };
+    const eA = ensureEntry(a);
+    const eB = ensureEntry(b);
+
+    if (enabled) {
+        if (!eA[kind].includes(b)) eA[kind].push(b);
+        if (!eB[kind].includes(a)) eB[kind].push(a);
+        eA[otherKind] = eA[otherKind].filter(x => x !== b);
+        eB[otherKind] = eB[otherKind].filter(x => x !== a);
+    } else {
+        eA[kind] = eA[kind].filter(x => x !== b);
+        eB[kind] = eB[kind].filter(x => x !== a);
+    }
+    return sanitizePeriodRosterRules(students, clean);
+}
+
+function clearAllRulesForStudent(periodRules, students, studentName) {
+    const target = String(studentName || '').trim();
+    const clean = sanitizePeriodRosterRules(students, periodRules);
+    if (!target) return clean;
+    delete clean[target];
+    Object.keys(clean).forEach(k => {
+        clean[k].include = clean[k].include.filter(x => x !== target);
+        clean[k].exclude = clean[k].exclude.filter(x => x !== target);
+    });
+    return sanitizePeriodRosterRules(students, clean);
+}
+
+function countPeriodRosterRules(periodRules) {
+    let includePairs = 0;
+    let excludePairs = 0;
+    if (!periodRules || typeof periodRules !== 'object') {
+        return { includePairs: 0, excludePairs: 0, total: 0 };
+    }
+    const incSeen = new Set();
+    const excSeen = new Set();
+    Object.entries(periodRules).forEach(([a, entry]) => {
+        if (!entry || typeof entry !== 'object') return;
+        (entry.include || []).forEach(b => {
+            const key = a < b ? `${a}\0${b}` : `${b}\0${a}`;
+            if (!incSeen.has(key)) { incSeen.add(key); includePairs++; }
+        });
+        (entry.exclude || []).forEach(b => {
+            const key = a < b ? `${a}\0${b}` : `${b}\0${a}`;
+            if (!excSeen.has(key)) { excSeen.add(key); excludePairs++; }
+        });
+    });
+    return { includePairs, excludePairs, total: includePairs + excludePairs };
+}
+
+function generateBalancedLabGroups(students, groupSize = 3, periodRules = null) {
+    const uniqueStudents = [];
+    const seen = new Set();
+    (Array.isArray(students) ? students : []).forEach(s => {
+        const name = String(s || '').trim();
+        if (name && !seen.has(name)) {
+            seen.add(name);
+            uniqueStudents.push(name);
+        }
+    });
+    const n = uniqueStudents.length;
+    if (n === 0) {
+        return { groups: [], numGroups: 0, warnings: [], unmetExcludes: [], rulesCount: { includePairs: 0, excludePairs: 0, total: 0 } };
+    }
+
+    const targetSize = Math.max(2, Math.min(8, Number(groupSize) || 3));
+    const numGroups = Math.max(1, Math.ceil(n / targetSize));
+    const cleanRules = sanitizePeriodRosterRules(uniqueStudents, periodRules);
+    const rulesCount = countPeriodRosterRules(cleanRules);
+    const warnings = [];
+
+    const shuffleArr = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
+    // Fast path when no rules exist
+    if (rulesCount.total === 0) {
+        const shuffled = shuffleArr(uniqueStudents);
+        const buckets = Array.from({ length: numGroups }, () => []);
+        shuffled.forEach((student, idx) => buckets[idx % numGroups].push(student));
+        return { groups: buckets, numGroups, warnings: [], unmetExcludes: [], rulesCount };
+    }
+
+    // 1. Build atomic inclusion clusters (connected components on include edges)
+    const visited = new Set();
+    const clusters = [];
+    uniqueStudents.forEach(student => {
+        if (visited.has(student)) return;
+        const comp = [];
+        const queue = [student];
+        visited.add(student);
+        while (queue.length) {
+            const cur = queue.shift();
+            comp.push(cur);
+            const neighbors = cleanRules[cur]?.include || [];
+            neighbors.forEach(nb => {
+                if (!visited.has(nb)) {
+                    visited.add(nb);
+                    queue.push(nb);
+                }
+            });
+        }
+        clusters.push(comp);
+    });
+
+    // Check internal conflicts within a paired cluster (e.g. A paired B, B paired C, A excludes C)
+    const studentClusterIdx = {};
+    clusters.forEach((comp, cIdx) => {
+        comp.forEach(s => { studentClusterIdx[s] = cIdx; });
+    });
+    const internalConflictSeen = new Set();
+    const clusterExcludes = clusters.map(() => new Set());
+    Object.entries(cleanRules).forEach(([a, entry]) => {
+        const cA = studentClusterIdx[a];
+        (entry.exclude || []).forEach(b => {
+            const cB = studentClusterIdx[b];
+            if (cA === undefined || cB === undefined) return;
+            if (cA === cB) {
+                const pairKey = a < b ? `${a}\0${b}` : `${b}\0${a}`;
+                if (!internalConflictSeen.has(pairKey)) {
+                    internalConflictSeen.add(pairKey);
+                    warnings.push(`Conflicting rules: ${a} and ${b} are linked through pairing rules while also excluding each other.`);
+                }
+            } else {
+                clusterExcludes[cA].add(cB);
+                clusterExcludes[cB].add(cA);
+            }
+        });
+    });
+
+    // 2. Compute balanced bucket capacities (expanding if any paired cluster exceeds targetSize)
+    const base = Math.floor(n / numGroups);
+    const extra = n % numGroups;
+    const baseCaps = Array.from({ length: numGroups }, (_, idx) => base + (idx < extra ? 1 : 0));
+    const sortedClusterSizes = clusters.map(c => c.length).sort((a, b) => b - a);
+    const caps = baseCaps.slice();
+    sortedClusterSizes.forEach((sz, idx) => {
+        if (idx < caps.length && sz > caps[idx]) {
+            caps[idx] = sz;
+        }
+    });
+    clusters.forEach(comp => {
+        if (comp.length > targetSize) {
+            warnings.push(`Paired group (${comp.join(', ')}) has ${comp.length} students and was kept together.`);
+        }
+    });
+
+    const countConflictsInBucket = (cIdx, bucketClusterIds) => {
+        let count = 0;
+        const excSet = clusterExcludes[cIdx];
+        for (let i = 0; i < bucketClusterIds.length; i++) {
+            if (excSet.has(bucketClusterIds[i])) count++;
+        }
+        return count;
+    };
+
+    // 3. Multi-restart randomized constraint solver (bounded backtracking + greedy fallback)
+    const TRIALS = 48;
+    let bestSolution = null;
+    let bestScore = Infinity;
+
+    for (let t = 0; t < TRIALS; t++) {
+        const randOrder = shuffleArr(clusters.map((_, idx) => idx));
+        const rankMap = new Map(randOrder.map((cIdx, pos) => [cIdx, pos]));
+        const orderedClusters = clusters.map((_, idx) => idx).sort((a, b) => {
+            if (clusters[b].length !== clusters[a].length) return clusters[b].length - clusters[a].length;
+            if (clusterExcludes[b].size !== clusterExcludes[a].size) return clusterExcludes[b].size - clusterExcludes[a].size;
+            return rankMap.get(a) - rankMap.get(b);
+        });
+
+        const bucketClusters = Array.from({ length: numGroups }, () => []);
+        const bucketSizes = new Array(numGroups).fill(0);
+        const trialCaps = shuffleArr(caps);
+        let nodesVisited = 0;
+        const NODE_LIMIT = 300;
+
+        const backtrack = (pos) => {
+            if (pos === orderedClusters.length) return true;
+            if (++nodesVisited > NODE_LIMIT) return false;
+            const cIdx = orderedClusters[pos];
+            const cSize = clusters[cIdx].length;
+
+            const candidates = shuffleArr(Array.from({ length: numGroups }, (_, b) => b))
+                .filter(b => bucketSizes[b] + cSize <= trialCaps[b] && countConflictsInBucket(cIdx, bucketClusters[b]) === 0)
+                .sort((b1, b2) => bucketSizes[b1] - bucketSizes[b2]);
+
+            for (let i = 0; i < candidates.length; i++) {
+                const b = candidates[i];
+                bucketClusters[b].push(cIdx);
+                bucketSizes[b] += cSize;
+                if (backtrack(pos + 1)) return true;
+                bucketClusters[b].pop();
+                bucketSizes[b] -= cSize;
+            }
+            return false;
+        };
+
+        if (backtrack(0)) {
+            bestSolution = bucketClusters.map(b => b.slice());
+            bestScore = 0;
+            break;
+        }
+
+        const gBuckets = Array.from({ length: numGroups }, () => []);
+        const gSizes = new Array(numGroups).fill(0);
+        let totalConflicts = 0;
+        let totalOverflow = 0;
+
+        orderedClusters.forEach(cIdx => {
+            const cSize = clusters[cIdx].length;
+            let chosenB = 0;
+            let chosenCost = Infinity;
+            const bOrder = shuffleArr(Array.from({ length: numGroups }, (_, b) => b));
+            bOrder.forEach(b => {
+                const conf = countConflictsInBucket(cIdx, gBuckets[b]);
+                const overflow = Math.max(0, gSizes[b] + cSize - trialCaps[b]);
+                const cost = conf * 10000 + overflow * 200 + gSizes[b];
+                if (cost < chosenCost) {
+                    chosenCost = cost;
+                    chosenB = b;
+                }
+            });
+            totalConflicts += countConflictsInBucket(cIdx, gBuckets[chosenB]);
+            gBuckets[chosenB].push(cIdx);
+            gSizes[chosenB] += cSize;
+        });
+
+        gSizes.forEach((sz, b) => {
+            totalOverflow += Math.max(0, sz - trialCaps[b]);
+        });
+        const score = totalConflicts * 10000 + totalOverflow * 200;
+        if (score < bestScore) {
+            bestScore = score;
+            bestSolution = gBuckets;
+            if (score === 0) break;
+        }
+    }
+
+    const finalBuckets = shuffleArr(bestSolution || Array.from({ length: numGroups }, () => []))
+        .map(clusterIds => {
+            const members = [];
+            clusterIds.forEach(cIdx => {
+                clusters[cIdx].forEach(s => members.push(s));
+            });
+            return members;
+        })
+        .filter(g => g.length > 0);
+
+    const unmetExcludes = [];
+    const unmetSeen = new Set();
+    finalBuckets.forEach(group => {
+        for (let i = 0; i < group.length; i++) {
+            const a = group[i];
+            const excList = cleanRules[a]?.exclude || [];
+            for (let j = i + 1; j < group.length; j++) {
+                const b = group[j];
+                if (excList.includes(b)) {
+                    const key = a < b ? `${a}\0${b}` : `${b}\0${a}`;
+                    if (!unmetSeen.has(key)) {
+                        unmetSeen.add(key);
+                        unmetExcludes.push([a, b]);
+                    }
+                }
+            }
+        }
+    });
+    if (unmetExcludes.length > 0) {
+        const pairLabels = unmetExcludes.slice(0, 3).map(([a, b]) => `${a} & ${b}`).join(', ');
+        warnings.push(`Could not separate ${pairLabels}${unmetExcludes.length > 3 ? ` (+${unmetExcludes.length - 3} more)` : ''} with ${numGroups} group${numGroups === 1 ? '' : 's'}.`);
+    }
+
+    return {
+        groups: finalBuckets,
+        numGroups: finalBuckets.length,
+        warnings,
+        unmetExcludes,
+        rulesCount
+    };
+}
+
 function readStorageCache(storageKey, requireNonEmptyTeachers = false) {
     try {
         const raw = localStorage.getItem(storageKey);
