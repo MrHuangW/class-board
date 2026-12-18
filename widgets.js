@@ -3663,6 +3663,12 @@ function renderPickerWidget(widget, bodyEl) {
         ? widget.data.period
         : (periodKeys[0] || 'Period 1');
     const students = rosters[selectedPeriod] || [];
+    const periodRules = typeof getRosterRulesForPeriod === 'function'
+        ? getRosterRulesForPeriod(teacher, selectedPeriod)
+        : {};
+    const rulesCount = typeof countPeriodRosterRules === 'function'
+        ? countPeriodRosterRules(periodRules)
+        : { includePairs: 0, excludePairs: 0, total: 0 };
     const tab = widget.data.tab || 'pick';
     const groupSize = Math.max(2, Math.min(8, Number(widget.data.groupSize) || 3));
     const fontScale = Math.max(0.75, Math.min(3.2, Number(widget.data.fontScale) || 1));
@@ -3683,20 +3689,30 @@ function renderPickerWidget(widget, bodyEl) {
         `;
     } else {
         const groups = Array.isArray(widget.data.groups) ? widget.data.groups : [];
+        const groupWarnings = Array.isArray(widget.data.groupWarnings) ? widget.data.groupWarnings : [];
         const groupFontPx = Math.round(13 * fontScale);
         const groupLabelFontPx = Math.round(15 * fontScale);
         const groupPadY = Math.max(6, Math.round(8 * fontScale));
         const groupPadX = Math.max(8, Math.round(10 * fontScale));
         contentHtml = `
-            <div class="flex items-center justify-between gap-2 my-0.5 shrink-0">
-                <span class="text-[11px] font-bold text-slate-600">Group Size: <strong>${groupSize}</strong></span>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 my-0.5 shrink-0">
+                <span class="text-[11px] font-bold text-slate-600">Size: <strong>${groupSize}</strong></span>
                 <div class="flex items-center gap-1">
+                    <button type="button" data-picker-open-rules title="Edit student pairing &amp; exclusion rules" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[10px] font-bold transition ${rulesCount.total > 0 ? 'bg-teal-50 hover:bg-teal-100 text-teal-800 border-teal-200' : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200'}">
+                        <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+                        <span>${rulesCount.total > 0 ? `${rulesCount.total} rule${rulesCount.total === 1 ? '' : 's'}` : 'Rules'}</span>
+                    </button>
                     <button type="button" data-grp-size="-1" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">-</button>
                     <button type="button" data-grp-size="1" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-extrabold">+</button>
                     <button type="button" data-make-groups class="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold">Make</button>
                 </div>
             </div>
             <div class="flex-1 overflow-y-auto space-y-1.5 pr-0.5 min-h-0">
+                ${groupWarnings.length ? `
+                    <div data-picker-group-warnings class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-800 leading-snug">
+                        ${groupWarnings.map(w => `<div>&#9888; ${escapeHtml(w)}</div>`).join('')}
+                    </div>
+                ` : ''}
                 ${groups.length ? groups.map((g, idx) => `
                     <div class="rounded-xl bg-violet-50/80 border border-violet-100 leading-snug" style="font-size: ${groupFontPx}px; padding: ${groupPadY}px ${groupPadX}px;">
                         <span class="font-extrabold text-violet-800" style="font-size: ${groupLabelFontPx}px;">Lab ${idx + 1}:</span>
@@ -3729,9 +3745,17 @@ function renderPickerWidget(widget, bodyEl) {
     bodyEl.querySelector('[data-picker-period]')?.addEventListener('change', (e) => {
         widget.data.period = e.target.value;
         widget.data.groups = [];
+        widget.data.groupWarnings = [];
         renderPickerWidget(widget, bodyEl);
         refreshIcons();
         scheduleWorkspaceSave();
+    });
+
+    bodyEl.querySelector('[data-picker-open-rules]')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof openRosterManagerModal === 'function') {
+            openRosterManagerModal(selectedPeriod, 'students');
+        }
     });
 
     bodyEl.querySelectorAll('[data-picker-font]').forEach(btn => {
@@ -3785,13 +3809,14 @@ function renderPickerWidget(widget, bodyEl) {
     bodyEl.querySelector('[data-make-groups]')?.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!students.length) return;
-        const shuffled = [...students].sort(() => Math.random() - 0.5);
-        const numGroups = Math.max(1, Math.ceil(shuffled.length / groupSize));
-        const buckets = Array.from({ length: numGroups }, () => []);
-        shuffled.forEach((student, idx) => {
-            buckets[idx % numGroups].push(student);
-        });
-        widget.data.groups = buckets;
+        const result = typeof generateBalancedLabGroups === 'function'
+            ? generateBalancedLabGroups(students, groupSize, periodRules)
+            : { groups: [students.slice()], warnings: [] };
+        widget.data.groups = result.groups;
+        widget.data.groupWarnings = result.warnings || [];
+        if (widget.data.groupWarnings.length > 0) {
+            showToast(widget.data.groupWarnings[0], 4200);
+        }
         renderPickerWidget(widget, bodyEl);
         refreshIcons();
         scheduleWorkspaceSave();
