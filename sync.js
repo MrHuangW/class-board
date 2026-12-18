@@ -700,6 +700,16 @@ function cloneDefaultBellSchedules() {
     return JSON.parse(JSON.stringify(DEFAULT_BELL_SCHEDULES || []));
 }
 
+function sanitizeBellPeriods(rawPeriods) {
+    return (Array.isArray(rawPeriods) ? rawPeriods : [])
+        .filter(p => p && /^\d{2}:\d{2}$/.test(String(p.start || '')) && /^\d{2}:\d{2}$/.test(String(p.end || '')))
+        .map((p, pIdx) => ({
+            label: String(p.label || `Period ${pIdx + 1}`).trim().slice(0, 48) || `Period ${pIdx + 1}`,
+            start: String(p.start),
+            end: String(p.end)
+        }));
+}
+
 function sanitizeBellSchedulesList(rawList) {
     const list = Array.isArray(rawList) ? rawList : [];
     return list
@@ -707,13 +717,8 @@ function sanitizeBellSchedulesList(rawList) {
         .map((sch, idx) => ({
             id: String(sch.id || `sch_${idx + 1}`).slice(0, 60),
             name: String(sch.name || `Schedule ${idx + 1}`).trim().slice(0, 60) || `Schedule ${idx + 1}`,
-            periods: (Array.isArray(sch.periods) ? sch.periods : [])
-                .filter(p => p && /^\d{2}:\d{2}$/.test(String(p.start || '')) && /^\d{2}:\d{2}$/.test(String(p.end || '')))
-                .map((p, pIdx) => ({
-                    label: String(p.label || `Period ${pIdx + 1}`).trim().slice(0, 48) || `Period ${pIdx + 1}`,
-                    start: String(p.start),
-                    end: String(p.end)
-                }))
+            periods: sanitizeBellPeriods(sch.periods),
+            lunches: sanitizeBellPeriods(sch.lunches).slice(0, 6)
         }));
 }
 
@@ -793,6 +798,77 @@ function formatCountdownMMSS(totalSec) {
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+function getActiveLunches(schedule, nowDate = new Date()) {
+    const rawLunches = Array.isArray(schedule?.lunches) ? schedule.lunches : [];
+    if (!rawLunches.length) return [];
+    const nowSec = nowDate.getHours() * 3600 + nowDate.getMinutes() * 60 + nowDate.getSeconds();
+    return rawLunches
+        .map((l) => {
+            const startSec = parseHHMMToSeconds(l?.start);
+            const endSec = parseHHMMToSeconds(l?.end);
+            if (startSec === null || endSec === null || endSec <= startSec) return null;
+            if (nowSec < startSec || nowSec >= endSec) return null;
+            const totalSec = endSec - startSec;
+            const remainingSec = endSec - nowSec;
+            const elapsedSec = nowSec - startSec;
+            return {
+                label: String(l.label || 'Lunch').trim() || 'Lunch',
+                start: l.start,
+                end: l.end,
+                startSec,
+                endSec,
+                remainingSec,
+                totalSec,
+                progressPct: Math.max(0, Math.min(100, (elapsedSec / Math.max(1, totalSec)) * 100))
+            };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.startSec - b.startSec);
+}
+
+function validateBellPeriodList(periods, { checkOverlaps = true } = {}) {
+    const invalidMap = new Map();
+    const overlapWarnings = [];
+    const valid = [];
+    let hasInvalidOrder = false;
+
+    (Array.isArray(periods) ? periods : []).forEach((p, idx) => {
+        const key = p && p.sourceKey !== undefined ? p.sourceKey : idx;
+        const startSec = parseHHMMToSeconds(p?.start);
+        const endSec = parseHHMMToSeconds(p?.end);
+        if (startSec === null || endSec === null || endSec <= startSec) {
+            invalidMap.set(key, 'End time must be after start time (check AM/PM)');
+            hasInvalidOrder = true;
+            return;
+        }
+        valid.push({
+            key,
+            label: String(p?.label || `Period ${idx + 1}`).trim() || `Period ${idx + 1}`,
+            start: p.start,
+            end: p.end,
+            startSec,
+            endSec
+        });
+    });
+
+    if (checkOverlaps) {
+        valid.sort((a, b) => a.startSec - b.startSec || a.endSec - b.endSec);
+        for (let i = 1; i < valid.length; i++) {
+            const prev = valid[i - 1];
+            const cur = valid[i];
+            if (cur.startSec < prev.endSec) {
+                const msg = `${cur.label} (${formatHHMM12h(cur.start)}–${formatHHMM12h(cur.end)}) overlaps with ${prev.label} (${formatHHMM12h(prev.start)}–${formatHHMM12h(prev.end)})`;
+                overlapWarnings.push(msg);
+                if (!invalidMap.has(cur.key)) {
+                    invalidMap.set(cur.key, `Overlaps with ${prev.label}`);
+                }
+            }
+        }
+    }
+
+    return { invalidMap, invalidIndices: invalidMap, overlapWarnings, hasInvalidOrder };
+}
+
 function evaluateBellScheduleState(schedule, nowDate = new Date()) {
     const rawPeriods = Array.isArray(schedule?.periods) ? schedule.periods : [];
     const periods = rawPeriods
@@ -805,9 +881,12 @@ function evaluateBellScheduleState(schedule, nowDate = new Date()) {
         .filter(Boolean)
         .sort((a, b) => a.startSec - b.startSec);
 
+    const activeLunches = getActiveLunches(schedule, nowDate);
+
     if (periods.length === 0) {
         return {
             status: 'empty',
+            activeLunches,
             currentPeriod: null,
             nextPeriod: null,
             periodIndex: -1,
@@ -827,6 +906,7 @@ function evaluateBellScheduleState(schedule, nowDate = new Date()) {
             const elapsedSec = nowSec - p.startSec;
             return {
                 status: 'in-period',
+                activeLunches,
                 currentPeriod: p,
                 nextPeriod: periods[i + 1] || null,
                 periodIndex: i,
@@ -843,6 +923,7 @@ function evaluateBellScheduleState(schedule, nowDate = new Date()) {
             const elapsedSec = isPassing ? (nowSec - prev.endSec) : 0;
             return {
                 status: isPassing ? 'passing' : 'before',
+                activeLunches,
                 currentPeriod: null,
                 nextPeriod: p,
                 periodIndex: i,
@@ -855,6 +936,7 @@ function evaluateBellScheduleState(schedule, nowDate = new Date()) {
 
     return {
         status: 'after',
+        activeLunches,
         currentPeriod: null,
         nextPeriod: null,
         periodIndex: -1,
