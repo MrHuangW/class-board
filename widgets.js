@@ -680,6 +680,8 @@ function openWidgetSettingsPopover(widget, cardEl) {
         const bellAlertOn = Boolean(widget.data.alertEnabled);
         const bellMins = Math.max(0, Math.min(15, Number(widget.data.alertMinutesBefore ?? 2)));
         const bellSound = widget.data.alertSound || 'school-bell';
+        const curScale = Math.max(0.55, Math.min(1.8, Number(widget.data.fontScale) || 1));
+        const curPct = Math.round(curScale * 100);
         const isStaff = canEditSchoolBellSchedules();
         specEl.innerHTML = `
             <div class="space-y-2.5">
@@ -699,6 +701,17 @@ function openWidgetSettingsPopover(widget, cardEl) {
                         `).join('')}
                     </select>
                     <button type="button" id="popBellTestBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 shrink-0 transition">Test</button>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
+                        <span>Text Size</span>
+                        <span id="popBellFontPct" class="tabular-nums text-slate-500">${curPct}%</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" id="popBellFontDecBtn" class="py-1 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold text-slate-700 disabled:opacity-40 transition" ${curScale <= 0.56 ? 'disabled' : ''}>A&#8722;</button>
+                        <button type="button" id="popBellFontResetBtn" class="py-1 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-700 transition">100%</button>
+                        <button type="button" id="popBellFontIncBtn" class="py-1 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-extrabold text-slate-700 disabled:opacity-40 transition" ${curScale >= 1.79 ? 'disabled' : ''}>A+</button>
+                    </div>
                 </div>
                 ${isStaff ? `
                     <button type="button" id="popBellOpenEditorBtn" class="w-full py-1.5 px-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-extrabold transition">
@@ -727,6 +740,26 @@ function openWidgetSettingsPopover(widget, cardEl) {
         });
         specEl.querySelector('#popBellTestBtn')?.addEventListener('click', () => {
             playVolumeAlertSound(widget.data.alertSound || 'school-bell', 85);
+        });
+        const applyPopBellScale = (nextScale) => {
+            const clamped = Math.max(0.55, Math.min(1.8, Math.round(nextScale * 100) / 100));
+            widget.data.fontScale = clamped;
+            if (typeof clampWidgetRect === 'function') clampWidgetRect(widget);
+            cardEl.style.width = `${widget.w}px`;
+            cardEl.style.height = `${widget.h}px`;
+            renderBellScheduleWidget(widget, cardEl.querySelector('.widget-body'));
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+            openWidgetSettingsPopover(widget, cardEl);
+        };
+        specEl.querySelector('#popBellFontDecBtn')?.addEventListener('click', () => {
+            applyPopBellScale((Number(widget.data.fontScale) || 1) - 0.1);
+        });
+        specEl.querySelector('#popBellFontResetBtn')?.addEventListener('click', () => {
+            applyPopBellScale(1);
+        });
+        specEl.querySelector('#popBellFontIncBtn')?.addEventListener('click', () => {
+            applyPopBellScale((Number(widget.data.fontScale) || 1) + 0.1);
         });
         specEl.querySelector('#popBellOpenEditorBtn')?.addEventListener('click', () => {
             closeWidgetSettingsPopover();
@@ -4226,6 +4259,9 @@ function renderBellScheduleWidget(widget, bodyEl) {
     if (typeof widget.data.alertMinutesBefore !== 'number') widget.data.alertMinutesBefore = 2;
     if (!widget.data.alertSound) widget.data.alertSound = 'school-bell';
 
+    const fontScale = Math.max(0.55, Math.min(1.8, Number(widget.data.fontScale) || 1));
+    const fontPct = Math.round(fontScale * 100);
+
     const activeTeacher = getActiveTeacher();
     const activeSchool = activeTeacher?.school || '';
     const { staffProfile, schedules } = getSchoolBellSchedules(activeSchool);
@@ -4242,47 +4278,173 @@ function renderBellScheduleWidget(widget, bodyEl) {
         : `${staffProfile?.school || activeSchool || 'School'} · ${staffProfile?.name || 'Staff'}`;
 
     bodyEl.innerHTML = `
-        <div class="w-full h-full p-3.5 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1.5">
-                <select data-bell-schedule-select class="min-w-0 flex-1 px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-extrabold text-slate-800 outline-none focus:border-teal-500">
-                    ${schedules.map(s => `
-                        <option value="${escapeHtml(s.id)}" ${s.id === activeSchedule?.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>
-                    `).join('')}
-                </select>
-                <button type="button" data-bell-alert-toggle title="Toggle ring before bell" class="inline-flex items-center gap-1 px-2 py-1 rounded-xl border text-[10px] font-extrabold shrink-0 transition ${alertOn ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}">
-                    <i data-lucide="${alertOn ? 'bell' : 'bell-off'}" class="w-3 h-3"></i>
-                    <span>${alertOn ? `${minsBefore}m` : 'Off'}</span>
-                </button>
-                ${canEdit ? `
-                    <button type="button" data-bell-edit title="Edit School Bell Schedules (Staff)" class="px-2 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[10px] font-extrabold shrink-0 transition">Edit</button>
-                ` : `
-                    <button type="button" data-bell-refresh title="Reload School Bell Schedules" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 transition">
-                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                    </button>
-                `}
-            </div>
-
-            <div data-bell-status-card class="my-auto text-center px-2 py-1.5 rounded-2xl border border-transparent transition">
-                <div data-bell-period-label class="text-xs font-extrabold uppercase tracking-wider text-rose-600 truncate">Loading...</div>
-                <div data-bell-countdown class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 tabular-nums leading-tight mt-0.5">--:--</div>
-                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+        <div class="bell-display-root w-full h-full flex flex-col items-center justify-center overflow-hidden" style="--bell-scale: ${fontScale}; padding: clamp(5px, 3%, 14px);">
+            <div data-bell-status-card class="w-full text-center px-2 py-1.5 rounded-2xl border border-transparent transition">
+                <div data-bell-period-label class="bell-period-label font-extrabold uppercase tracking-wider text-rose-600 truncate">Loading...</div>
+                <div data-bell-countdown class="bell-countdown font-black tracking-tight text-slate-900 tabular-nums">--:--</div>
+                <div class="bell-progress-track w-full bg-slate-100 rounded-full overflow-hidden mx-auto">
                     <div data-bell-progress class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
                 </div>
-                <div data-bell-next-label class="text-[11px] font-semibold text-slate-500 mt-1.5 truncate"></div>
-            </div>
-
-            <div class="flex items-center justify-between gap-1.5 text-[10px] text-slate-500 pt-1 border-t border-slate-100" style="padding-right: 18px;">
-                <span class="truncate font-semibold">${escapeHtml(sourceLabel)}</span>
-                ${alertOn ? `
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" data-bell-lead-dec class="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 flex items-center justify-center">−</button>
-                        <span class="font-extrabold text-rose-700 tabular-nums">${minsBefore}m before</span>
-                        <button type="button" data-bell-lead-inc class="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-700 flex items-center justify-center">+</button>
-                    </div>
-                ` : '<span class="shrink-0 text-slate-400 font-semibold">Bell alert off</span>'}
+                <div data-bell-next-label class="bell-next-label font-semibold text-slate-500 truncate"></div>
             </div>
         </div>
     `;
+
+    const cardEl = bodyEl.closest('.widget-card');
+    if (cardEl) {
+        cardEl.querySelectorAll('.textbox-external-toolbar').forEach(tb => tb.remove());
+        const isNearTop = (widget.y || 0) < 152;
+        const { width: vpW } = typeof getBoardViewport === 'function'
+            ? getBoardViewport()
+            : { width: window.innerWidth || 1280 };
+        const isNearRight = (widget.x || 0) + 360 > vpW;
+
+        const toolbarEl = document.createElement('div');
+        toolbarEl.className = `textbox-external-toolbar agenda-external-toolbar bell-external-toolbar ${isNearTop ? 'is-below' : ''} ${isNearRight ? 'is-right-aligned' : ''}`;
+
+        const infoRowHtml = `
+            <div data-bell-info-bar class="flex items-center justify-between gap-2 text-[10px]">
+                <div class="flex items-center gap-1 text-slate-600 min-w-0">
+                    <i data-lucide="bell" class="w-3 h-3 text-rose-500 shrink-0"></i>
+                    <span class="truncate font-bold">${escapeHtml(sourceLabel)}</span>
+                    <span class="text-slate-300 shrink-0">·</span>
+                    <span class="truncate font-semibold text-slate-500">${escapeHtml(activeSchedule?.name || 'Schedule')}</span>
+                </div>
+                <span data-bell-info-status class="px-1.5 py-0.5 rounded-md font-extrabold shrink-0 ${alertOn ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-500'}">
+                    ${alertOn ? `Alert ${minsBefore}m before` : 'Alert off'}
+                </span>
+            </div>
+        `;
+
+        const controlsRowHtml = `
+            <div data-bell-controls-bar class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">
+                <div class="flex items-center gap-1 min-w-0">
+                    <select data-bell-schedule-select title="Select Bell Schedule" class="max-w-[140px] truncate px-1.5 py-0.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[10px] font-extrabold text-slate-800 outline-none focus:border-teal-500 cursor-pointer">
+                        ${schedules.map(s => `
+                            <option value="${escapeHtml(s.id)}" ${s.id === activeSchedule?.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>
+                        `).join('')}
+                    </select>
+                    <button type="button" data-bell-alert-toggle title="Toggle ring before bell" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg border text-[10px] font-extrabold shrink-0 transition ${alertOn ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}">
+                        <i data-lucide="${alertOn ? 'bell' : 'bell-off'}" class="w-3 h-3"></i>
+                        <span>${alertOn ? `${minsBefore}m` : 'Off'}</span>
+                    </button>
+                    ${alertOn ? `
+                        <div class="flex items-center gap-0.5 shrink-0">
+                            <button type="button" data-bell-lead-dec title="Decrease alert lead minutes" class="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700 flex items-center justify-center">&#8722;</button>
+                            <button type="button" data-bell-lead-inc title="Increase alert lead minutes" class="w-5 h-5 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-extrabold text-slate-700 flex items-center justify-center">+</button>
+                        </div>
+                    ` : ''}
+                    ${canEdit ? `
+                        <button type="button" data-bell-edit title="Edit School Bell Schedules (Staff)" class="px-1.5 py-0.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[10px] font-extrabold shrink-0 transition">Edit</button>
+                    ` : `
+                        <button type="button" data-bell-refresh title="Reload School Bell Schedules" class="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 shrink-0 transition">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        </button>
+                    `}
+                </div>
+                <div class="flex items-center gap-0.5 pl-1 border-l border-slate-200 shrink-0">
+                    <button type="button" data-bell-font-dec title="Smaller Text (${fontPct}%)" class="px-1.5 h-5 rounded-md hover:bg-slate-100 disabled:opacity-35 text-[10px] font-extrabold text-slate-700 transition" ${fontScale <= 0.56 ? 'disabled' : ''}>A&#8722;</button>
+                    <span data-bell-font-pct class="text-[9px] font-bold text-slate-400 tabular-nums px-0.5">${fontPct}%</span>
+                    <button type="button" data-bell-font-inc title="Larger Text (${fontPct}%)" class="px-1.5 h-5 rounded-md hover:bg-slate-100 disabled:opacity-35 text-[10px] font-extrabold text-slate-700 transition" ${fontScale >= 1.79 ? 'disabled' : ''}>A+</button>
+                </div>
+            </div>
+        `;
+
+        toolbarEl.innerHTML = `${infoRowHtml}${controlsRowHtml}`;
+        cardEl.appendChild(toolbarEl);
+
+        const activateThisBell = () => {
+            document.querySelectorAll('.widget-card.is-tb-active').forEach(c => {
+                if (c !== cardEl) c.classList.remove('is-tb-active');
+            });
+            const { width: curVw } = typeof getBoardViewport === 'function'
+                ? getBoardViewport()
+                : { width: window.innerWidth || 1280 };
+            toolbarEl.classList.toggle('is-below', (widget.y || 0) < 152);
+            toolbarEl.classList.toggle('is-right-aligned', (widget.x || 0) + 360 > curVw);
+            cardEl.classList.add('is-tb-active');
+        };
+
+        if (!cardEl.dataset.bellActivationBound) {
+            cardEl.dataset.bellActivationBound = '1';
+            cardEl.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('[data-widget-close-btn]')) return;
+                activateThisBell();
+            });
+        }
+        toolbarEl.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+        const changeBellFontScale = (delta) => {
+            const nextScale = Math.max(0.55, Math.min(1.8, Math.round((fontScale + delta) * 100) / 100));
+            widget.data.fontScale = nextScale;
+            if (typeof clampWidgetRect === 'function') clampWidgetRect(widget);
+            cardEl.style.width = `${widget.w}px`;
+            cardEl.style.height = `${widget.h}px`;
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+        };
+
+        toolbarEl.querySelector('[data-bell-schedule-select]')?.addEventListener('change', (e) => {
+            e.stopPropagation();
+            widget.data.scheduleId = e.target.value;
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+        });
+
+        toolbarEl.querySelector('[data-bell-alert-toggle]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            widget.data.alertEnabled = !widget.data.alertEnabled;
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+        });
+
+        toolbarEl.querySelector('[data-bell-lead-dec]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            widget.data.alertMinutesBefore = Math.max(0, minsBefore - 1);
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+        });
+
+        toolbarEl.querySelector('[data-bell-lead-inc]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            widget.data.alertMinutesBefore = Math.min(15, minsBefore + 1);
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            scheduleWorkspaceSave();
+        });
+
+        toolbarEl.querySelector('[data-bell-edit]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cur = getSchoolBellSchedules(getActiveTeacher()?.school || '');
+            openBellScheduleEditorModal(cur.staffProfile, cur.schedules);
+        });
+
+        toolbarEl.querySelector('[data-bell-refresh]')?.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await ensureSchoolBellSchedulesLoaded(getActiveTeacher()?.school || '', true);
+            renderBellScheduleWidget(widget, bodyEl);
+            refreshIcons(cardEl);
+            showToast('Refreshed school bell schedules.');
+        });
+
+        toolbarEl.querySelector('[data-bell-font-dec]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            changeBellFontScale(-0.1);
+        });
+
+        toolbarEl.querySelector('[data-bell-font-inc]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            changeBellFontScale(0.1);
+        });
+
+        if (cardEl.classList.contains('is-tb-active')) {
+            activateThisBell();
+        }
+    }
 
     const statusCardEl = bodyEl.querySelector('[data-bell-status-card]');
     const periodLabelEl = bodyEl.querySelector('[data-bell-period-label]');
@@ -4362,56 +4524,10 @@ function renderBellScheduleWidget(widget, bodyEl) {
         ensureSchoolBellSchedulesLoaded(activeSchool).then(() => {
             if (bodyEl.isConnected) {
                 renderBellScheduleWidget(widget, bodyEl);
-                refreshIcons(bodyEl);
+                refreshIcons(cardEl || bodyEl);
             }
         });
     }
-
-    bodyEl.querySelector('[data-bell-schedule-select]')?.addEventListener('change', (e) => {
-        e.stopPropagation();
-        widget.data.scheduleId = e.target.value;
-        renderBellScheduleWidget(widget, bodyEl);
-        refreshIcons();
-        scheduleWorkspaceSave();
-    });
-
-    bodyEl.querySelector('[data-bell-alert-toggle]')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        widget.data.alertEnabled = !widget.data.alertEnabled;
-        renderBellScheduleWidget(widget, bodyEl);
-        refreshIcons();
-        scheduleWorkspaceSave();
-    });
-
-    bodyEl.querySelector('[data-bell-lead-dec]')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        widget.data.alertMinutesBefore = Math.max(0, minsBefore - 1);
-        renderBellScheduleWidget(widget, bodyEl);
-        refreshIcons();
-        scheduleWorkspaceSave();
-    });
-
-    bodyEl.querySelector('[data-bell-lead-inc]')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        widget.data.alertMinutesBefore = Math.min(15, minsBefore + 1);
-        renderBellScheduleWidget(widget, bodyEl);
-        refreshIcons();
-        scheduleWorkspaceSave();
-    });
-
-    bodyEl.querySelector('[data-bell-edit]')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const cur = getSchoolBellSchedules(getActiveTeacher()?.school || '');
-        openBellScheduleEditorModal(cur.staffProfile, cur.schedules);
-    });
-
-    bodyEl.querySelector('[data-bell-refresh]')?.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        await ensureSchoolBellSchedulesLoaded(getActiveTeacher()?.school || '', true);
-        renderBellScheduleWidget(widget, bodyEl);
-        refreshIcons();
-        showToast('Refreshed school bell schedules.');
-    });
 }
 
 /* 13. SCIENCE QUICK-REFERENCE CARD (Periodic Table, Polyatomic Ions, Physics Constants) */
