@@ -4192,13 +4192,11 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                         <input id="bellEdScheduleNameInput" type="text" value="${escapeHtml(cur.name)}" maxlength="60" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-bold text-slate-800" />
                     </div>
 
-                    ${(hasAnyBadOrder || pVal.overlapWarnings.length > 0) ? `
-                        <div id="bellEdValidationBanner" class="px-3 py-2 rounded-xl border text-[11px] font-bold ${hasAnyBadOrder ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800'}">
-                            ${hasAnyBadOrder
-                                ? 'One or more periods or lunches end before they start — check AM/PM before saving.'
-                                : `Overlap detected: ${escapeHtml(pVal.overlapWarnings[0])}${pVal.overlapWarnings.length > 1 ? ` (+${pVal.overlapWarnings.length - 1} more)` : ''}`}
-                        </div>
-                    ` : ''}
+                    <div id="bellEdValidationBanner" class="${(hasAnyBadOrder || pVal.overlapWarnings.length > 0) ? '' : 'hidden '}px-3 py-2 rounded-xl border text-[11px] font-bold ${hasAnyBadOrder ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800'}">
+                        ${hasAnyBadOrder
+                            ? 'One or more periods or lunches end before they start — check AM/PM before saving.'
+                            : (pVal.overlapWarnings.length > 0 ? `Overlap detected: ${escapeHtml(pVal.overlapWarnings[0])}${pVal.overlapWarnings.length > 1 ? ` (+${pVal.overlapWarnings.length - 1} more)` : ''}` : '')}
+                    </div>
 
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between">
@@ -4210,7 +4208,7 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                                 const errText = pVal.invalidMap.get(pIdx) || '';
                                 const isBadOrder = errText.includes('AM/PM');
                                 return `
-                                    <div class="p-2 rounded-xl border ${isBadOrder ? 'bg-rose-50 border-rose-300' : (errText ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200/80')}">
+                                    <div data-bell-p-row="${pIdx}" class="p-2 rounded-xl border ${isBadOrder ? 'bg-rose-50 border-rose-300' : (errText ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200/80')}">
                                         <div class="flex items-center gap-1.5">
                                             <input type="text" data-bell-p-label="${pIdx}" value="${escapeHtml(p.label)}" placeholder="Period name" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-800 outline-none focus:border-teal-500" />
                                             <input type="time" data-bell-p-start="${pIdx}" value="${escapeHtml(p.start)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 outline-none" />
@@ -4220,7 +4218,7 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                                                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
                                             </button>
                                         </div>
-                                        ${errText ? `<div class="text-[10px] font-bold mt-1 ${isBadOrder ? 'text-rose-700' : 'text-amber-800'}">${escapeHtml(errText)}</div>` : ''}
+                                        <div data-bell-p-err="${pIdx}" class="${errText ? '' : 'hidden '}text-[10px] font-bold mt-1 ${isBadOrder ? 'text-rose-700' : 'text-amber-800'}">${escapeHtml(errText)}</div>
                                     </div>
                                 `;
                             }).join('')}
@@ -4243,7 +4241,7 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                             ` : cur.lunches.map((l, lIdx) => {
                                 const errText = lVal.invalidMap.get(lIdx) || '';
                                 return `
-                                    <div class="p-2 rounded-xl border ${errText ? 'bg-rose-50 border-rose-300' : 'bg-amber-50/60 border-amber-200/80'}">
+                                    <div data-bell-l-row="${lIdx}" class="p-2 rounded-xl border ${errText ? 'bg-rose-50 border-rose-300' : 'bg-amber-50/60 border-amber-200/80'}">
                                         <div class="flex items-center gap-1.5">
                                             <input type="text" data-bell-l-label="${lIdx}" value="${escapeHtml(l.label)}" placeholder="e.g., A Lunch" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-amber-200 font-bold text-slate-800 outline-none focus:border-teal-500" />
                                             <input type="time" data-bell-l-start="${lIdx}" value="${escapeHtml(l.start)}" class="px-2 py-1 rounded-lg bg-white border border-amber-200 font-bold text-slate-700 outline-none" />
@@ -4253,7 +4251,7 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                                                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
                                             </button>
                                         </div>
-                                        ${errText ? `<div class="text-[10px] font-bold mt-1 text-rose-700">${escapeHtml(errText)}</div>` : ''}
+                                        <div data-bell-l-err="${lIdx}" class="${errText ? '' : 'hidden '}text-[10px] font-bold mt-1 text-rose-700">${escapeHtml(errText)}</div>
                                     </div>
                                 `;
                             }).join('')}
@@ -4309,6 +4307,49 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                 if (lbl !== undefined) lItem.label = lbl.trim() || `${String.fromCharCode(65 + lIdx)} Lunch`;
                 if (s) lItem.start = s;
                 if (e) lItem.end = e;
+            });
+        };
+
+        const updateEditorValidationUI = () => {
+            syncCurrentInputs();
+            const nextPVal = validateBellPeriodList(cur.periods.map((p, idx) => ({ ...p, sourceKey: idx })), { checkOverlaps: true });
+            const nextLVal = validateBellPeriodList(cur.lunches.map((l, idx) => ({ ...l, sourceKey: idx })), { checkOverlaps: false });
+            const badOrder = nextPVal.hasInvalidOrder || nextLVal.hasInvalidOrder;
+            const showBanner = badOrder || nextPVal.overlapWarnings.length > 0;
+
+            const banner = document.getElementById('bellEdValidationBanner');
+            if (banner) {
+                banner.className = `${showBanner ? '' : 'hidden '}px-3 py-2 rounded-xl border text-[11px] font-bold ${badOrder ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800'}`;
+                banner.textContent = badOrder
+                    ? 'One or more periods or lunches end before they start — check AM/PM before saving.'
+                    : (nextPVal.overlapWarnings.length > 0 ? `Overlap detected: ${nextPVal.overlapWarnings[0]}${nextPVal.overlapWarnings.length > 1 ? ` (+${nextPVal.overlapWarnings.length - 1} more)` : ''}` : '');
+            }
+
+            cur.periods.forEach((_, pIdx) => {
+                const errText = nextPVal.invalidMap.get(pIdx) || '';
+                const isBadOrder = errText.includes('AM/PM');
+                const row = document.querySelector(`[data-bell-p-row="${pIdx}"]`);
+                if (row) {
+                    row.className = `p-2 rounded-xl border ${isBadOrder ? 'bg-rose-50 border-rose-300' : (errText ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200/80')}`;
+                }
+                const errEl = document.querySelector(`[data-bell-p-err="${pIdx}"]`);
+                if (errEl) {
+                    errEl.className = `${errText ? '' : 'hidden '}text-[10px] font-bold mt-1 ${isBadOrder ? 'text-rose-700' : 'text-amber-800'}`;
+                    errEl.textContent = errText;
+                }
+            });
+
+            cur.lunches.forEach((_, lIdx) => {
+                const errText = nextLVal.invalidMap.get(lIdx) || '';
+                const row = document.querySelector(`[data-bell-l-row="${lIdx}"]`);
+                if (row) {
+                    row.className = `p-2 rounded-xl border ${errText ? 'bg-rose-50 border-rose-300' : 'bg-amber-50/60 border-amber-200/80'}`;
+                }
+                const errEl = document.querySelector(`[data-bell-l-err="${lIdx}"]`);
+                if (errEl) {
+                    errEl.className = `${errText ? '' : 'hidden '}text-[10px] font-bold mt-1 text-rose-700`;
+                    errEl.textContent = errText;
+                }
             });
         };
 
@@ -4374,10 +4415,8 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                 });
             });
             document.querySelectorAll('[data-bell-p-start], [data-bell-p-end], [data-bell-l-start], [data-bell-l-end]').forEach(inp => {
-                inp.addEventListener('change', () => {
-                    syncCurrentInputs();
-                    renderEditor();
-                });
+                inp.addEventListener('input', updateEditorValidationUI);
+                inp.addEventListener('change', updateEditorValidationUI);
             });
         }, 20);
     };
