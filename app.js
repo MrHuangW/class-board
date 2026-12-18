@@ -104,14 +104,21 @@ function isScrollableTextWidget(type) {
     return type === 'agenda' || type === 'textbox';
 }
 
-function getMinWidgetSize(type) {
+function getMinWidgetSize(type, widget = null) {
     const key = String(type || '').toLowerCase();
+    if (key === 'bellschedule' && widget) {
+        const fs = Math.max(0.55, Math.min(1.8, Number(widget.data?.fontScale) || 1));
+        return {
+            w: Math.max(120, Math.round(170 * fs)),
+            h: Math.max(76, Math.round(115 * fs))
+        };
+    }
     return MIN_WIDGET_SIZES[key] || { w: 200, h: 160 };
 }
 
 function clampWidgetRect(widget) {
     if (!widget) return;
-    const minSz = getMinWidgetSize(widget.type);
+    const minSz = getMinWidgetSize(widget.type, widget);
     const { width: vw, height: vh } = getBoardViewport();
     const maxW = Math.max(minSz.w, vw - 16);
     const maxH = Math.max(minSz.h, vh - 76);
@@ -2092,7 +2099,7 @@ function addWidgetToActiveScreen(type) {
     const teacherAgendas = teacher ? ensureTeacherAgendas(teacher) : [];
 
     const defaults = {
-        bellschedule: { w: 285, h: 255, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { scheduleId: '', alertEnabled: false, alertMinutesBefore: 2, alertSound: 'school-bell' } },
+        bellschedule: { w: 245, h: 155, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { scheduleId: '', alertEnabled: false, alertMinutesBefore: 2, alertSound: 'school-bell', fontScale: 1 } },
         calendar: { w: 220, h: 235, style: { bgColor: '#fdba74', opacity: 0.98, radius: 22 }, data: { viewMode: 'auto' } },
         timer: { w: 280, h: 235, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { durationSec: 300, remainingSec: 300, chime: true } },
         clock: { w: 265, h: 175, style: { bgColor: '#ffffff', opacity: 0.96, radius: 22 }, data: { mode: 'auto', is24h: false, showSeconds: true, bellScheduleId: '', bellAlertEnabled: false, bellAlertMinutesBefore: 2, bellAlertSound: 'school-bell' } },
@@ -2249,9 +2256,14 @@ function mountWidgetElement(widget) {
         widget.y = Math.max(0, Math.min(maxY, snapped.y));
         el.style.left = `${widget.x}px`;
         el.style.top = `${widget.y}px`;
-        if (widget.type === 'textbox' || widget.type === 'agenda') {
-            const thresholdY = widget.type === 'agenda' ? 152 : 108;
-            el.querySelector('.textbox-external-toolbar')?.classList.toggle('is-below', widget.y < thresholdY);
+        if (widget.type === 'textbox' || widget.type === 'agenda' || widget.type === 'bellschedule') {
+            const thresholdY = widget.type === 'textbox' ? 108 : 152;
+            const tb = el.querySelector('.textbox-external-toolbar');
+            tb?.classList.toggle('is-below', widget.y < thresholdY);
+            if (widget.type === 'bellschedule') {
+                const { width: vw } = getBoardViewport();
+                tb?.classList.toggle('is-right-aligned', widget.x + 360 > vw);
+            }
         }
     };
 
@@ -2347,7 +2359,7 @@ function mountWidgetElement(widget) {
         const { width: vw, height: vh } = getBoardViewport();
         const dx = (e.clientX - rStartX) / scale;
         const dy = (e.clientY - rStartY) / scale;
-        const minSz = getMinWidgetSize(widget.type);
+        const minSz = getMinWidgetSize(widget.type, widget);
         const maxW = Math.max(minSz.w, vw - widget.x - 10);
         const maxH = Math.max(minSz.h, vh - widget.y - 10);
 
