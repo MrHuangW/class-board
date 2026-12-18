@@ -1909,15 +1909,18 @@ function renderClockWidget(widget, bodyEl) {
                     const minsBefore = Math.max(0, Math.min(15, Number(widget.data.bellAlertMinutesBefore ?? 2)));
                     const alertOn = Boolean(widget.data.bellAlertEnabled);
                     const alertTag = alertOn ? ` · Bell ${minsBefore}m` : '';
+                    const lunchTag = (Array.isArray(info.activeLunches) && info.activeLunches.length > 0)
+                        ? ` · ${info.activeLunches.map(l => `${l.label} ${formatCountdownMMSS(l.remainingSec)}`).join(' · ')}`
+                        : '';
                     let txt = '';
                     if (info.status === 'in-period') {
-                        txt = `${info.currentPeriod.label} · ${formatCountdownMMSS(info.remainingSec)}${alertTag}`;
+                        txt = `${info.currentPeriod.label} · ${formatCountdownMMSS(info.remainingSec)}${lunchTag}${alertTag}`;
                     } else if (info.status === 'passing') {
-                        txt = `Passing · ${formatCountdownMMSS(info.remainingSec)} to ${info.nextPeriod?.label || 'Next'}`;
+                        txt = `Passing · ${formatCountdownMMSS(info.remainingSec)} to ${info.nextPeriod?.label || 'Next'}${lunchTag}`;
                     } else if (info.status === 'before') {
-                        txt = `Starts ${formatCountdownMMSS(info.remainingSec)} · ${info.nextPeriod?.label || sch.name}`;
+                        txt = `Starts ${formatCountdownMMSS(info.remainingSec)} · ${info.nextPeriod?.label || sch.name}${lunchTag}`;
                     } else {
-                        txt = `${sch.name} · Done`;
+                        txt = `${sch.name} · Done${lunchTag}`;
                     }
                     clockEls.bellPill.textContent = txt;
                     clockEls.bellPill.classList.remove('hidden');
@@ -4144,9 +4147,25 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
     if (!working.length) working = cloneDefaultBellSchedules();
     let selectedIdx = 0;
 
+    const nextFmtPair = (periodsList) => {
+        const last = periodsList[periodsList.length - 1];
+        if (last && parseHHMMToSeconds(last.end) !== null) {
+            const startSec = Math.min(23 * 3600, parseHHMMToSeconds(last.end) + 5 * 60);
+            const endSec = Math.min(23 * 3600 + 55 * 60, startSec + 50 * 60);
+            const fmt = (sec) => `${String(Math.floor(sec / 3600)).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}`;
+            return { start: fmt(startSec), end: fmt(endSec) };
+        }
+        return { start: '08:00', end: '08:50' };
+    };
+
     const renderEditor = () => {
         const cur = working[selectedIdx] || working[0];
+        if (!Array.isArray(cur.lunches)) cur.lunches = [];
         const schoolLabel = staffProfile?.school || state.selectedSchool || 'Your School';
+
+        const pVal = validateBellPeriodList(cur.periods.map((p, idx) => ({ ...p, sourceKey: idx })), { checkOverlaps: true });
+        const lVal = validateBellPeriodList(cur.lunches.map((l, idx) => ({ ...l, sourceKey: idx })), { checkOverlaps: false });
+        const hasAnyBadOrder = pVal.hasInvalidOrder || lVal.hasInvalidOrder;
 
         openModal({
             title: `Bell Schedules — ${staffProfile?.name || 'Staff'} (${schoolLabel})`,
@@ -4173,32 +4192,96 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                         <input id="bellEdScheduleNameInput" type="text" value="${escapeHtml(cur.name)}" maxlength="60" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 focus:border-teal-500 outline-none font-bold text-slate-800" />
                     </div>
 
-                    <div class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5" id="bellEdPeriodsList">
-                        ${cur.periods.map((p, pIdx) => `
-                            <div class="flex items-center gap-1.5 p-2 rounded-xl bg-slate-50 border border-slate-200/80">
-                                <input type="text" data-bell-p-label="${pIdx}" value="${escapeHtml(p.label)}" placeholder="Period name" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-800 outline-none focus:border-teal-500" />
-                                <input type="time" data-bell-p-start="${pIdx}" value="${escapeHtml(p.start)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 outline-none" />
-                                <span class="text-slate-400 font-bold">–</span>
-                                <input type="time" data-bell-p-end="${pIdx}" value="${escapeHtml(p.end)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 outline-none" />
-                                <button type="button" data-bell-p-del="${pIdx}" class="p-1 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition" title="Remove Period">
-                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                                </button>
+                    ${(hasAnyBadOrder || pVal.overlapWarnings.length > 0) ? `
+                        <div id="bellEdValidationBanner" class="px-3 py-2 rounded-xl border text-[11px] font-bold ${hasAnyBadOrder ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-800'}">
+                            ${hasAnyBadOrder
+                                ? 'One or more periods or lunches end before they start — check AM/PM before saving.'
+                                : `Overlap detected: ${escapeHtml(pVal.overlapWarnings[0])}${pVal.overlapWarnings.length > 1 ? ` (+${pVal.overlapWarnings.length - 1} more)` : ''}`}
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-700">Periods</span>
+                            <button type="button" id="bellEdAddPeriodBtn" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition">+ Add Period</button>
+                        </div>
+                        <div class="space-y-1.5 overflow-y-auto pr-0.5" style="max-height: 210px;" id="bellEdPeriodsList">
+                            ${cur.periods.map((p, pIdx) => {
+                                const errText = pVal.invalidMap.get(pIdx) || '';
+                                const isBadOrder = errText.includes('AM/PM');
+                                return `
+                                    <div class="p-2 rounded-xl border ${isBadOrder ? 'bg-rose-50 border-rose-300' : (errText ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200/80')}">
+                                        <div class="flex items-center gap-1.5">
+                                            <input type="text" data-bell-p-label="${pIdx}" value="${escapeHtml(p.label)}" placeholder="Period name" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-800 outline-none focus:border-teal-500" />
+                                            <input type="time" data-bell-p-start="${pIdx}" value="${escapeHtml(p.start)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 outline-none" />
+                                            <span class="text-slate-400 font-bold">–</span>
+                                            <input type="time" data-bell-p-end="${pIdx}" value="${escapeHtml(p.end)}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 outline-none" />
+                                            <button type="button" data-bell-p-del="${pIdx}" class="p-1 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition" title="Remove Period">
+                                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+                                        ${errText ? `<div class="text-[10px] font-bold mt-1 ${isBadOrder ? 'text-rose-700' : 'text-amber-800'}">${escapeHtml(errText)}</div>` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-slate-200/80 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-slate-800">Lunches (Optional — A / B / C)</div>
+                                <div class="text-[10px] text-slate-500">Active lunches display automatically underneath the countdown time.</div>
                             </div>
-                        `).join('')}
+                            ${cur.lunches.length < 6 ? `
+                                <button type="button" id="bellEdAddLunchBtn" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold transition shrink-0">+ Add Lunch</button>
+                            ` : ''}
+                        </div>
+                        <div class="space-y-1.5" id="bellEdLunchesList">
+                            ${cur.lunches.length === 0 ? `
+                                <div class="text-[11px] text-slate-400 py-2 px-3 rounded-xl bg-slate-50 border border-slate-200/70 font-semibold">No lunch labels configured — click + Add Lunch to add A, B, or C Lunch.</div>
+                            ` : cur.lunches.map((l, lIdx) => {
+                                const errText = lVal.invalidMap.get(lIdx) || '';
+                                return `
+                                    <div class="p-2 rounded-xl border ${errText ? 'bg-rose-50 border-rose-300' : 'bg-amber-50/60 border-amber-200/80'}">
+                                        <div class="flex items-center gap-1.5">
+                                            <input type="text" data-bell-l-label="${lIdx}" value="${escapeHtml(l.label)}" placeholder="e.g., A Lunch" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-white border border-amber-200 font-bold text-slate-800 outline-none focus:border-teal-500" />
+                                            <input type="time" data-bell-l-start="${lIdx}" value="${escapeHtml(l.start)}" class="px-2 py-1 rounded-lg bg-white border border-amber-200 font-bold text-slate-700 outline-none" />
+                                            <span class="text-slate-400 font-bold">–</span>
+                                            <input type="time" data-bell-l-end="${lIdx}" value="${escapeHtml(l.end)}" class="px-2 py-1 rounded-lg bg-white border border-amber-200 font-bold text-slate-700 outline-none" />
+                                            <button type="button" data-bell-l-del="${lIdx}" class="p-1 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition" title="Remove Lunch">
+                                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+                                        ${errText ? `<div class="text-[10px] font-bold mt-1 text-rose-700">${escapeHtml(errText)}</div>` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
                     </div>
 
                     <div class="flex items-center justify-between pt-1">
                         <span class="text-[11px] text-slate-500">All teachers in <strong>${escapeHtml(schoolLabel)}</strong> can load these schedules.</span>
-                        <button type="button" id="bellEdAddPeriodBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">+ Add Period</button>
                     </div>
                 </div>
             `,
             onConfirm: () => {
                 syncCurrentInputs();
-                const hasEmpty = working.some(s => !s.periods || s.periods.length === 0);
-                if (hasEmpty) {
-                    showToast('Each schedule needs at least one valid period (start before end).');
-                    return false;
+                for (const sch of working) {
+                    const baseInvalid = validateBellPeriodList(sch.periods.map((p, idx) => ({ ...p, sourceKey: idx })), { checkOverlaps: true });
+                    if (baseInvalid.hasInvalidOrder) {
+                        showToast(`Fix invalid AM/PM time range in "${sch.name}" before saving.`);
+                        return false;
+                    }
+                    const lunchInvalid = validateBellPeriodList((sch.lunches || []).map((l, idx) => ({ ...l, sourceKey: idx })), { checkOverlaps: false });
+                    if (lunchInvalid.hasInvalidOrder) {
+                        showToast(`Fix invalid AM/PM lunch time in "${sch.name}" before saving.`);
+                        return false;
+                    }
+                    if (!sch.periods || sch.periods.length === 0) {
+                        showToast(`"${sch.name}" needs at least one valid period.`);
+                        return false;
+                    }
                 }
                 const saved = saveSchoolBellSchedules(working, staffProfile);
                 if (saved) {
@@ -4219,6 +4302,14 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                 if (s) p.start = s;
                 if (e) p.end = e;
             });
+            cur.lunches.forEach((lItem, lIdx) => {
+                const lbl = document.querySelector(`[data-bell-l-label="${lIdx}"]`)?.value;
+                const s = document.querySelector(`[data-bell-l-start="${lIdx}"]`)?.value;
+                const e = document.querySelector(`[data-bell-l-end="${lIdx}"]`)?.value;
+                if (lbl !== undefined) lItem.label = lbl.trim() || `${String.fromCharCode(65 + lIdx)} Lunch`;
+                if (s) lItem.start = s;
+                if (e) lItem.end = e;
+            });
         };
 
         setTimeout(() => {
@@ -4234,7 +4325,8 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                 working.push({
                     id: uid('sch'),
                     name: `Schedule ${working.length + 1}`,
-                    periods: [{ label: 'Period 1', start: '08:00', end: '08:50' }]
+                    periods: [{ label: 'Period 1', start: '08:00', end: '08:50' }],
+                    lunches: []
                 });
                 selectedIdx = working.length - 1;
                 renderEditor();
@@ -4247,17 +4339,8 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
             });
             document.getElementById('bellEdAddPeriodBtn')?.addEventListener('click', () => {
                 syncCurrentInputs();
-                const last = cur.periods[cur.periods.length - 1];
-                let nextStart = '08:00';
-                let nextEnd = '08:50';
-                if (last && parseHHMMToSeconds(last.end) !== null) {
-                    const startSec = Math.min(23 * 3600, parseHHMMToSeconds(last.end) + 5 * 60);
-                    const endSec = Math.min(23 * 3600 + 55 * 60, startSec + 50 * 60);
-                    const fmt = (sec) => `${String(Math.floor(sec / 3600)).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}`;
-                    nextStart = fmt(startSec);
-                    nextEnd = fmt(endSec);
-                }
-                cur.periods.push({ label: `Period ${cur.periods.length + 1}`, start: nextStart, end: nextEnd });
+                const { start, end } = nextFmtPair(cur.periods);
+                cur.periods.push({ label: `Period ${cur.periods.length + 1}`, start, end });
                 renderEditor();
             });
             document.querySelectorAll('[data-bell-p-del]').forEach(btn => {
@@ -4269,6 +4352,30 @@ function openBellScheduleEditorModal(staffProfile, initialSchedules) {
                     }
                     const pIdx = Number(btn.getAttribute('data-bell-p-del'));
                     cur.periods.splice(pIdx, 1);
+                    renderEditor();
+                });
+            });
+            document.getElementById('bellEdAddLunchBtn')?.addEventListener('click', () => {
+                syncCurrentInputs();
+                if (cur.lunches.length >= 6) return;
+                const letter = String.fromCharCode(65 + cur.lunches.length);
+                const preset = cur.lunches.length === 0
+                    ? { start: '11:21', end: '11:51' }
+                    : (cur.lunches.length === 1 ? { start: '12:26', end: '12:56' } : { start: '12:00', end: '12:30' });
+                cur.lunches.push({ label: `${letter} Lunch`, start: preset.start, end: preset.end });
+                renderEditor();
+            });
+            document.querySelectorAll('[data-bell-l-del]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    syncCurrentInputs();
+                    const lIdx = Number(btn.getAttribute('data-bell-l-del'));
+                    cur.lunches.splice(lIdx, 1);
+                    renderEditor();
+                });
+            });
+            document.querySelectorAll('[data-bell-p-start], [data-bell-p-end], [data-bell-l-start], [data-bell-l-end]').forEach(inp => {
+                inp.addEventListener('change', () => {
+                    syncCurrentInputs();
                     renderEditor();
                 });
             });
@@ -4307,6 +4414,7 @@ function renderBellScheduleWidget(widget, bodyEl) {
             <div data-bell-status-card class="w-full text-center px-2 py-1.5 rounded-2xl border border-transparent transition">
                 <div data-bell-period-label class="bell-period-label font-extrabold uppercase tracking-wider text-rose-600 truncate">Loading...</div>
                 <div data-bell-countdown class="bell-countdown font-black tracking-tight text-slate-900 tabular-nums">--:--</div>
+                <div data-bell-lunch-badge class="bell-lunch-badge hidden"></div>
                 <div class="bell-progress-track w-full bg-slate-100 rounded-full overflow-hidden mx-auto">
                     <div data-bell-progress class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
                 </div>
@@ -4474,6 +4582,7 @@ function renderBellScheduleWidget(widget, bodyEl) {
     const statusCardEl = bodyEl.querySelector('[data-bell-status-card]');
     const periodLabelEl = bodyEl.querySelector('[data-bell-period-label]');
     const countdownEl = bodyEl.querySelector('[data-bell-countdown]');
+    const lunchBadgeEl = bodyEl.querySelector('[data-bell-lunch-badge]');
     const progressEl = bodyEl.querySelector('[data-bell-progress]');
     const nextLabelEl = bodyEl.querySelector('[data-bell-next-label]');
     const alertState = { lastKey: '' };
@@ -4485,6 +4594,17 @@ function renderBellScheduleWidget(widget, bodyEl) {
         if (!sch) return;
 
         const info = evaluateBellScheduleState(sch, now);
+        if (lunchBadgeEl) {
+            if (Array.isArray(info.activeLunches) && info.activeLunches.length > 0) {
+                lunchBadgeEl.textContent = info.activeLunches
+                    .map(l => `${l.label} · ${formatCountdownMMSS(l.remainingSec)} left`)
+                    .join(' · ');
+                lunchBadgeEl.classList.remove('hidden');
+            } else {
+                lunchBadgeEl.textContent = '';
+                lunchBadgeEl.classList.add('hidden');
+            }
+        }
         const leadSec = minsBefore * 60;
         const isWarn = alertOn && info.status === 'in-period' && info.remainingSec <= Math.max(60, leadSec);
 
