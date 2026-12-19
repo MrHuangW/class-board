@@ -505,10 +505,18 @@ function buildDefaultSeedData() {
 function buildGuestLocalSeedData() {
     const localAgenda = {
         id: 'ag_local_guest_1',
-        title: 'Classroom Warm-Up & Goals',
+        title: 'Science Department Hub',
         updatedAt: new Date().toISOString(),
-        content: '<h2>Today\'s Classroom Board</h2><p><strong>Local Sandbox Mode:</strong> Changes here are saved only on this computer.</p><ul><li>Review daily warm-up prompt</li><li>Check timer and lab work mode</li><li>Enter staff password to load your teacher profile</li></ul>'
+        content: '<h2>Science Department Hub</h2><p>Welcome to my <strong><u>FREE</u></strong>, yet <strong><u>PREMIUM</u></strong> class screen.</p><p>Please click on the profile in the upper left then hit &quot;Add Teacher&quot; to create your own profile.</p><p><br></p><p>Use this shared Staff profile for shared bell schedules, and substitute plans, or switch to your personal teacher profile in the top-left menu.</p><ul><li>Check shared lab prep &amp; safety reminders</li><li>Clone or preview teammate agendas anytime</li><li>Pin your own profile as Default Startup on your classroom computer</li></ul>'
     };
+    const localScreen = createBoardScreen({
+        id: 'screen_local_guest_1',
+        teacherId: 'local_guest',
+        name: 'Local Classroom Board',
+        initialAgendaId: localAgenda.id
+    });
+    const agendaWidget = localScreen.widgets.find(w => w.type === 'agenda');
+    if (agendaWidget) agendaWidget.h = 380;
     return {
         teachers: [
             {
@@ -522,14 +530,7 @@ function buildGuestLocalSeedData() {
                 agendas: [localAgenda]
             }
         ],
-        screens: [
-            createBoardScreen({
-                id: 'screen_local_guest_1',
-                teacherId: 'local_guest',
-                name: 'Local Classroom Board',
-                initialAgendaId: localAgenda.id
-            })
-        ]
+        screens: [localScreen]
     };
 }
 
